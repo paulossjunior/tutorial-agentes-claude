@@ -1,0 +1,29 @@
+name: Exige registro
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  registro:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Procura o registro da tarefa
+        env:
+          BASE: ${{ github.base_ref }}
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          case "$BRANCH" in
+            agente/*) ;;
+            *) echo "Branch comum, registro não exigido."; exit 0 ;;
+          esac
+          if git diff --name-only --diff-filter=A "origin/$BASE...HEAD" |
+            grep -E '^docs/registros/.+\.md$'; then
+            echo "Registro encontrado."
+          else
+            echo "::error::Falta docs/registros/AAAA-MM-DD-issue-N.md"
+            exit 1
+          fi

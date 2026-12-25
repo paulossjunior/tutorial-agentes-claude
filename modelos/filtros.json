@@ -1,0 +1,12 @@
+[
+  {
+    "event": "issues",
+    "actions": ["labeled"],
+    "conditions": [
+      { "path": "label.name", "op": "equals", "value": "agente" },
+      { "path": "issue.state", "op": "equals", "value": "open" },
+      { "path": "repository.full_name", "op": "equals", "value": "SEU-USUARIO/SEU-REPO" },
+      { "path": "sender.login", "op": "in", "values": ["SEU-USUARIO"] }
+    ]
+  }
+]
