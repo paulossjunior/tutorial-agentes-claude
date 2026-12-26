@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instale os programas: parada 2 de 10</title>
+<meta name="description" content="Parada 2 de 10 do tutorial Seu primeiro agente no servidor: instale os programas.">
+<script>try{if(localStorage.getItem('tema')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="barra"><nav class="in" aria-label="Principal"><a class="casa" href="index.html">Agentes com Claude</a><a href="index.html">Mapa de estudos</a><a href="tutorial.html" aria-current=page>Tutorial</a><a href="guias.html">Guias</a><a href="referencia.html">Referência</a><a href="explicacao.html">Explicação</a><button id="tema" type="button">Tema escuro</button></nav></header>
+<div class="in folha tres"><nav class="lado" aria-label="Paradas do tutorial"><b><a href="tutorial.html">Seu primeiro agente</a></b><ol><li data-p="1"><a href="parada-01.html">1. Crie o servidor</a></li><li data-p="2"><a href="parada-02.html" aria-current=page>2. Instale os programas</a></li><li data-p="3"><a href="parada-03.html">3. Crie a conta do agente</a></li><li data-p="4"><a href="parada-04.html">4. Ligue o Multica</a></li><li data-p="5"><a href="parada-05.html">5. Instale o Claude Code</a></li><li data-p="6"><a href="parada-06.html">6. Prepare um projeto de teste</a></li><li data-p="7"><a href="parada-07.html">7. Conecte o servidor ao Multica</a></li><li data-p="8"><a href="parada-08.html">8. Crie o agente</a></li><li data-p="9"><a href="parada-09.html">9. Faça a primeira tarefa</a></li><li data-p="10"><a href="parada-10.html">10. Ligue o relógio</a></li><li><a href="limpeza.html">Encerre e limpe</a></li></ol><p class="andou"></p></nav><main class="passo"><p class="mig"><a href="tutorial.html">Tutorial</a> / Parada 2 de 10</p><h1>Instale os programas</h1><p>Continue na janela do servidor, como administrador.</p><progress max="10" value="0" aria-label="Paradas concluídas"></progress><p><b>Nesta parada, você vai:</b></p><ul class="metas"><li>Instalar as ferramentas comuns, o Docker e o GitHub CLI</li><li>Fechar as portas que não vai usar</li></ul><div id="faltam" class="dados" hidden></div><h2 id="s1">Instale o básico</h2><p>Atualize o sistema e instale as ferramentas comuns:</p><figure class="cmd adm"><figcaption>No servidor, como administrador</figcaption><pre>sudo apt update
+sudo apt upgrade -y
+sudo apt install -y ca-certificates curl git gnupg make openssl ufw</pre></figure><h2 id="s2">Instale o Docker</h2><p>Ele vai rodar o Multica:</p><figure class="cmd adm"><figcaption>No servidor, como administrador</figcaption><pre>sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+sudo tee /etc/apt/sources.list.d/docker.sources &lt;&lt;EOF
+Types: deb
+URIs: https://download.docker.com/linux/ubuntu
+Suites: $(. /etc/os-release &amp;&amp; echo "$VERSION_CODENAME")
+Components: stable
+Architectures: $(dpkg --print-architecture)
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
+sudo apt update
+sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+sudo usermod -aG docker "$(id -un)"</pre></figure><h2 id="s3">Instale o GitHub CLI</h2><p>O agente usa este programa para ler issues e abrir pull requests:</p><figure class="cmd adm"><figcaption>No servidor, como administrador</figcaption><pre>sudo curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg \
+  -o /etc/apt/keyrings/githubcli-archive-keyring.gpg
+sudo chmod go+r /etc/apt/keyrings/githubcli-archive-keyring.gpg
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" |
+  sudo tee /etc/apt/sources.list.d/github-cli.list
+sudo apt update
+sudo apt install -y gh</pre></figure><h2 id="s4">Feche as portas</h2><p>Só a do SSH, por onde você entra, fica aberta:</p><figure class="cmd adm"><figcaption>No servidor, como administrador</figcaption><pre>sudo ufw allow 22/tcp
+sudo ufw --force enable</pre></figure><h2 id="s5">Teste o Docker</h2><p>Saia com <code>exit</code>, entre de novo para a permissão do Docker valer, e teste:</p><figure class="cmd adm"><figcaption>No servidor, como administrador</figcaption><pre>docker run --rm hello-world</pre></figure><div class="veja"><b>Você deve ver</b><pre>Hello from Docker!</pre></div><label class="feita"><input type="checkbox" id="ok2">Concluí esta parada</label><div class="vai"><a class="botao" href="parada-01.html">Anterior</a><a class="botao pri" href="parada-03.html">Próxima: Crie a conta do agente</a></div></main><nav class="toc" aria-label="Nesta página"><b>Nesta página</b><a href="#s1">Instale o básico</a><a href="#s2">Instale o Docker</a><a href="#s3">Instale o GitHub CLI</a><a href="#s4">Feche as portas</a><a href="#s5">Teste o Docker</a></nav></div>
+<footer class="rodape"><div class="in"><p>Conferido em 26 de dezembro de 2026. Os comandos vêm da documentação e do código oficiais, mas o fluxo completo ainda não foi executado em um servidor real.</p><p><a href="https://github.com/paulossjunior/tutorial-agentes-claude">Código do site e arquivos de modelo</a></p></div></footer>
+<script src="site.js"></script>
+</body>
+</html>

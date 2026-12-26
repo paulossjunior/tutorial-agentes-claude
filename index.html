@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mapa de estudos Claude</title>
-<meta name="claude:search" content="Mapa de estudos em português para desenvolver com Claude Code, API do Claude, MCP, CrewAI e LangChain, com um site de apoio para montar um servidor de agentes com Multica: tutorial em dez paradas, guias, referência e explicação. Mostra sete etapas em 16 semanas como um mapa de metrô amarelo, com caixas para marcar o progresso. Também: roadmap, trilha, documentação Diátaxis.">
+<meta name="claude:search" content="Mapa de estudos em português para desenvolver com Claude Code, API do Claude, MCP, CrewAI e LangChain, com um site de apoio para montar um servidor de agentes com Multica: tutorial em dez paradas, guias, referência e explicação. Mostra sete etapas em 16 semanas como um mapa de metrô, com caixas para marcar o progresso. Também: roadmap, trilha, documentação Diátaxis.">
 <meta name="description" content="Trilha de estudos em português e tutorial para transformar issues do GitHub em pull requests documentados, com Claude Code e Multica no seu servidor.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap">
+<script>try{if(localStorage.getItem('tema')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="mapa.css">
-<script>{const r={"tutorial":"tutorial.html","periodico":"tutorial.html","minimo":"referencia.html#servidor","conheca":"explicacao.html#multica","escolha":"explicacao.html#escolha","qual":"explicacao.html#busca","operar":"guias.html#atualizar","p1":"tutorial.html#p2","p2":"tutorial.html#p4","p3":"tutorial.html#p5","p4":"guias.html#aprovacao","p5":"guias.html#webhook","p6":"guias.html#webhook","p7":"guias.html#webhook","b1":"tutorial.html","b2":"referencia.html#etiquetas","b3":"referencia.html#arquivos","b4":"tutorial.html#p10","b5":"tutorial.html#p9","b6":"explicacao.html#registro"},go=()=>{const u=r[location.hash.slice(1)];if(u)location.replace(u)};go();addEventListener("hashchange",go)}</script>
+<script>{const r={"tutorial":"tutorial.html","periodico":"tutorial.html","minimo":"referencia.html#servidor","conheca":"explicacao.html#multica","escolha":"explicacao.html#escolha","qual":"explicacao.html#busca","operar":"guias.html#atualizar","p1":"parada-02.html","p2":"parada-04.html","p3":"parada-05.html","p4":"guias.html#aprovacao","p5":"guias.html#webhook","p6":"guias.html#webhook","p7":"guias.html#webhook","b1":"tutorial.html","b2":"referencia.html#etiquetas","b3":"referencia.html#arquivos","b4":"parada-10.html","b5":"parada-09.html","b6":"explicacao.html#registro"},go=()=>{const u=r[location.hash.slice(1)];if(u)location.replace(u)};go();addEventListener("hashchange",go)}</script>
 </head>
 <body>
-<nav class="placa" aria-label="Principal"><div class="in"><a class="casa" href="index.html">Agentes com Claude</a><a href="index.html" aria-current=page>Mapa de estudos</a><a href="tutorial.html">Tutorial</a><a href="guias.html">Guias</a><a href="referencia.html">Referência</a><a href="explicacao.html">Explicação</a></div></nav>
+<header class="barra"><nav class="in" aria-label="Principal"><a class="casa" href="index.html">Agentes com Claude</a><a href="index.html" aria-current=page>Mapa de estudos</a><a href="tutorial.html">Tutorial</a><a href="guias.html">Guias</a><a href="referencia.html">Referência</a><a href="explicacao.html">Explicação</a><button id="tema" type="button">Tema escuro</button></nav></header>
 <header class="topo"><div class="in">
 <h1>De usar o Claude a ter agentes no seu servidor</h1>
 <p>Sete etapas em 16 semanas, cerca de 5 horas por semana, só com fontes oficiais. Cada etapa termina com um projeto. Toque em uma estação para ver os cursos.</p>
 <svg id="map" role="group" aria-label="Mapa das sete etapas: Claude Code, Claude Code avançado, API e MCP, depois CrewAI e LangChain, servidor de agentes e projeto final"></svg>
 <div id="prog" role="status"></div>
 </div></header>
-<nav class="portas" aria-label="Servidor de agentes">
+<nav class="in portas" aria-label="Servidor de agentes">
 <a href="tutorial.html"><b>Monte seu agente</b><span>Tutorial: do servidor vazio ao primeiro pull request, em dez paradas</span></a>
 <a href="guias.html"><b>Resolva algo</b><span>Guias para usar, proteger e manter</span></a>
 <a href="referencia.html"><b>Consulte</b><span>Requisitos, comandos e etiquetas</span></a>
@@ -77,18 +77,18 @@ $('fases').innerHTML=F.map((f,i)=>`<section class="fase" id="${f.id}" style="--c
 const done=f=>f.k.filter(k=>S[k[0]]).length;
 const draw=()=>{
  const s=$('map'),w=s.clientWidth;if(!w)return;
- const v=w<620,z=w<820,C={claude:'#c8202f',crew:'#1446c8',lang:'#16140d'},Z=F.length-1;
+ const v=w<620,z=w<820,C={claude:'var(--claude)',crew:'var(--crew)',lang:'var(--lang)'},Z=F.length-1;
  const H=v?566:330,X=v?[24,24,24,24,w*.54,24,24]:[.07,.215,.36,.545,.545,.755,.925].map(a=>Math.max(44,a*w)),Y=v?[30,116,202,308,308,414,510]:[165,165,165,70,240,165,165];
  const path=(a,b)=>{const x=X[a],y=Y[a],p=X[b],q=Y[b],g=(p-x)*.24;
   if(v)return x===p?`M${x} ${y}V${q}`:p>x?`M${x} ${y}V${y+24}L${p} ${q-26}V${q}`:`M${x} ${y}V${y+26}L${p} ${q-24}V${q}`;
   return y===q?`M${x} ${y}H${p}`:`M${x} ${y}H${x+g}L${p-g} ${q}H${p}`};
- const ln=(a,b,c)=>`<path d="${path(a,b)}" fill="none" stroke="${C[c]}" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>`;
+ const ln=(a,b,c)=>`<path d="${path(a,b)}" fill="none" style="stroke:${C[c]}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>`;
  s.setAttribute('height',H);s.setAttribute('viewBox',`0 0 ${w} ${H}`);
  s.innerHTML=ln(2,4,'lang')+ln(4,5,'lang')+ln(2,3,'crew')+ln(3,5,'crew')+ln(0,1,'claude')+ln(1,2,'claude')+ln(5,6,'claude')+F.map((f,i)=>{
-  const x=X[i],y=Y[i],n=done(f),t=f.k.length,e=i===Z,r=e?20:16,col=e?'#16140d':C[f.c],m=f.m||f.n,fs=!v&&z?16:17;
+  const x=X[i],y=Y[i],n=done(f),t=f.k.length,e=i===Z,r=e?20:16,col=e?'var(--ink)':C[f.c],m=f.m||f.n,fs=!v&&z?16:17;
   const tx=v?x+28:x,ty=v?y-(m.length>1?10:2):y+(e?46:42),an=v?'start':'middle';
-  const lab=m.map((q,j)=>`<text x="${tx}" y="${ty+j*19}" text-anchor="${an}" font-size="${fs}" font-weight="800">${q}</text>`).join('');
-  return `<a href="#${f.id}" aria-label="Etapa ${i+1}: ${f.n.join(' ')}, ${n} de ${t} concluídos"><rect x="${v?x-22:x-46}" y="${y-24}" width="${v?(i===3||i===4?w*.46:w-10):92}" height="${v?56:112}" fill="transparent"/><circle cx="${x}" cy="${y}" r="${r}" fill="${n===t?col:'#fff'}" stroke="${col}" stroke-width="6"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="16" font-weight="800" style="fill:${n===t?'#fff':'#16140d'}">${i+1}</text>${lab}<text x="${tx}" y="${ty+m.length*19}" text-anchor="${an}" font-size="${!v&&z?13:14}">${f.w}</text></a>`}).join('');
+  const lab=m.map((q,j)=>`<text x="${tx}" y="${ty+j*19}" text-anchor="${an}" font-size="${fs}" font-weight="600" class="nome">${q}</text>`).join('');
+  return `<a href="#${f.id}" aria-label="Etapa ${i+1}: ${f.n.join(' ')}, ${n} de ${t} concluídos"><rect x="${v?x-22:x-46}" y="${y-24}" width="${v?(i===3||i===4?w*.46:w-10):92}" height="${v?56:112}" fill="transparent"/><circle cx="${x}" cy="${y}" r="${r}" style="fill:${n===t?col:'var(--bg)'};stroke:${col}" stroke-width="4"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="15" font-weight="600" style="fill:${n===t?'var(--bg)':'var(--ink)'}">${i+1}</text>${lab}<text x="${tx}" y="${ty+m.length*19}" text-anchor="${an}" font-size="${!v&&z?13:14}" class="fraco">${f.w}</text></a>`}).join('');
  const n=F.reduce((a,f)=>a+done(f),0),t=F.reduce((a,f)=>a+f.k.length,0);
  const nx=F.find(f=>done(f)<f.k.length);
  $('prog').textContent=nx?`${n} de ${t} itens concluídos. Próximo: ${nx.k.find(k=>!S[k[0]])[1]}.`:`Todos os ${t} itens concluídos.`;
@@ -101,5 +101,6 @@ document.querySelectorAll('[data-k]').forEach(e=>{
 draw();let lw=0;const ro=new ResizeObserver(()=>{const w=$('map').clientWidth;if(w!==lw){lw=w;draw()}});ro.observe($('map'));
 }
 </script>
+<script src="site.js"></script>
 </body>
 </html>

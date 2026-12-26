@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crie o agente: parada 8 de 10</title>
+<meta name="description" content="Parada 8 de 10 do tutorial Seu primeiro agente no servidor: crie o agente.">
+<script>try{if(localStorage.getItem('tema')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="barra"><nav class="in" aria-label="Principal"><a class="casa" href="index.html">Agentes com Claude</a><a href="index.html">Mapa de estudos</a><a href="tutorial.html" aria-current=page>Tutorial</a><a href="guias.html">Guias</a><a href="referencia.html">Referência</a><a href="explicacao.html">Explicação</a><button id="tema" type="button">Tema escuro</button></nav></header>
+<div class="in folha tres"><nav class="lado" aria-label="Paradas do tutorial"><b><a href="tutorial.html">Seu primeiro agente</a></b><ol><li data-p="1"><a href="parada-01.html">1. Crie o servidor</a></li><li data-p="2"><a href="parada-02.html">2. Instale os programas</a></li><li data-p="3"><a href="parada-03.html">3. Crie a conta do agente</a></li><li data-p="4"><a href="parada-04.html">4. Ligue o Multica</a></li><li data-p="5"><a href="parada-05.html">5. Instale o Claude Code</a></li><li data-p="6"><a href="parada-06.html">6. Prepare um projeto de teste</a></li><li data-p="7"><a href="parada-07.html">7. Conecte o servidor ao Multica</a></li><li data-p="8"><a href="parada-08.html" aria-current=page>8. Crie o agente</a></li><li data-p="9"><a href="parada-09.html">9. Faça a primeira tarefa</a></li><li data-p="10"><a href="parada-10.html">10. Ligue o relógio</a></li><li><a href="limpeza.html">Encerre e limpe</a></li></ol><p class="andou"></p></nav><main class="passo"><p class="mig"><a href="tutorial.html">Tutorial</a> / Parada 8 de 10</p><h1>Crie o agente</h1><p>O agente é um nome, um modelo e um conjunto de regras.</p><progress max="10" value="0" aria-label="Paradas concluídas"></progress><p><b>Nesta parada, você vai:</b></p><ul class="metas"><li>Ler as regras do agente</li><li>Criar o agente no Multica</li></ul><div id="faltam" class="dados" hidden></div><h2 id="s1">Leia as regras</h2><p>As regras do agente estão em um arquivo pronto. Baixe e leia; são poucas linhas:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>cd ~
+curl -fsSLO https://raw.githubusercontent.com/paulossjunior/tutorial-agentes-claude/main/modelos/agente.md
+cat agente.md</pre></figure><h2 id="s2">Crie o agente</h2><p>Diga ao Multica qual repositório usar e crie o agente:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>cd ~
+multica repo add https://github.com/SEU-USUARIO/SEU-REPO
+multica agent create --name "Dev" --runtime-id ID-DO-RUNTIME \
+  --instructions-file agente.md --max-concurrent-tasks 1 --output table</pre></figure><div class="veja"><b>Você deve ver</b><p>A linha começa assim:</p><pre>Agent created: Dev</pre></div><label class="feita"><input type="checkbox" id="ok8">Concluí esta parada</label><div class="vai"><a class="botao" href="parada-07.html">Anterior</a><a class="botao pri" href="parada-09.html">Próxima: Faça a primeira tarefa</a></div></main><nav class="toc" aria-label="Nesta página"><b>Nesta página</b><a href="#s1">Leia as regras</a><a href="#s2">Crie o agente</a></nav></div>
+<footer class="rodape"><div class="in"><p>Conferido em 26 de dezembro de 2026. Os comandos vêm da documentação e do código oficiais, mas o fluxo completo ainda não foi executado em um servidor real.</p><p><a href="https://github.com/paulossjunior/tutorial-agentes-claude">Código do site e arquivos de modelo</a></p></div></footer>
+<script src="site.js"></script>
+</body>
+</html>

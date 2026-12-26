@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prepare um projeto de teste: parada 6 de 10</title>
+<meta name="description" content="Parada 6 de 10 do tutorial Seu primeiro agente no servidor: prepare um projeto de teste.">
+<script>try{if(localStorage.getItem('tema')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="barra"><nav class="in" aria-label="Principal"><a class="casa" href="index.html">Agentes com Claude</a><a href="index.html">Mapa de estudos</a><a href="tutorial.html" aria-current=page>Tutorial</a><a href="guias.html">Guias</a><a href="referencia.html">Referência</a><a href="explicacao.html">Explicação</a><button id="tema" type="button">Tema escuro</button></nav></header>
+<div class="in folha tres"><nav class="lado" aria-label="Paradas do tutorial"><b><a href="tutorial.html">Seu primeiro agente</a></b><ol><li data-p="1"><a href="parada-01.html">1. Crie o servidor</a></li><li data-p="2"><a href="parada-02.html">2. Instale os programas</a></li><li data-p="3"><a href="parada-03.html">3. Crie a conta do agente</a></li><li data-p="4"><a href="parada-04.html">4. Ligue o Multica</a></li><li data-p="5"><a href="parada-05.html">5. Instale o Claude Code</a></li><li data-p="6"><a href="parada-06.html" aria-current=page>6. Prepare um projeto de teste</a></li><li data-p="7"><a href="parada-07.html">7. Conecte o servidor ao Multica</a></li><li data-p="8"><a href="parada-08.html">8. Crie o agente</a></li><li data-p="9"><a href="parada-09.html">9. Faça a primeira tarefa</a></li><li data-p="10"><a href="parada-10.html">10. Ligue o relógio</a></li><li><a href="limpeza.html">Encerre e limpe</a></li></ol><p class="andou"></p></nav><main class="passo"><p class="mig"><a href="tutorial.html">Tutorial</a> / Parada 6 de 10</p><h1>Prepare um projeto de teste</h1><p>O agente vai treinar em um repositório pequeno, criado só para isso.</p><progress max="10" value="0" aria-label="Paradas concluídas"></progress><p><b>Nesta parada, você vai:</b></p><ul class="metas"><li>Criar o repositório e o token do agente</li><li>Escrever um programa com um teste</li><li>Criar as etiquetas que organizam a fila</li></ul><div id="faltam" class="dados" hidden></div><h2 id="s1">Crie o repositório</h2><p>No GitHub, <a href="https://github.com/new">crie um repositório</a> com o nome que você preencheu no <a href="tutorial.html#dados">início do tutorial</a>. Marque <b>Private</b> e <b>Add README</b>.</p>
+<h2 id="s2">Crie o token do agente</h2><p>O token é a senha do agente no GitHub. <a href="https://github.com/settings/personal-access-tokens/new">Crie um token</a> assim:</p>
+<div class="scroll"><table><tbody><tr><td>Expiration</td><td>30 dias</td></tr><tr><td>Repository access</td><td>Only select repositories: só o repositório de teste</td></tr><tr><td>Permissions</td><td>Contents, Issues e Pull requests: <b>Read and write</b></td></tr></tbody></table></div>
+<p>Entre com ele. Na pergunta sobre autenticação, escolha <b>Paste an authentication token</b>:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>gh auth login --hostname github.com --git-protocol https
+gh auth setup-git
+git config --global user.name "Agente"
+git config --global user.email "agente@example.com"</pre></figure><h2 id="s3">Crie o programa</h2><p>Este bloco cria um programa pequeno, com um teste, e as instruções do projeto:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>gh repo clone SEU-USUARIO/SEU-REPO ~/projeto
+cd ~/projeto
+cat &gt; ola.py &lt;&lt;'EOF'
+def saudacao(nome):
+    return f"Olá, {nome}!"
+
+
+if __name__ == "__main__":
+    print(saudacao("mundo"))
+EOF
+cat &gt; test_ola.py &lt;&lt;'EOF'
+import unittest
+
+from ola import saudacao
+
+
+class TesteSaudacao(unittest.TestCase):
+    def test_usa_o_nome(self):
+        self.assertEqual(saudacao("mundo"), "Olá, mundo!")
+EOF
+cat &gt; CLAUDE.md &lt;&lt;'EOF'
+Projeto em Python 3, sem dependências.
+Rode os testes com: python3 -m unittest
+EOF
+mkdir -p docs/registros
+curl -fsSLo docs/registros/MODELO.md https://raw.githubusercontent.com/paulossjunior/tutorial-agentes-claude/main/modelos/registro-modelo.md
+python3 -m unittest</pre></figure><div class="veja"><b>Você deve ver</b><pre>Ran 1 test in 0.000s
+
+OK</pre></div><h2 id="s4">Envie para o GitHub</h2><p>Envie os arquivos e crie as etiquetas que organizam a fila:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>cd ~/projeto
+git add . &amp;&amp; git commit -m "Projeto de teste" &amp;&amp; git push
+gh label create agente --force --color F7C92F --description "Na fila do agente"
+gh label create agente-fazendo --force --color 1446C8 --description "Em andamento"
+gh label create agente-feito --force --color 1A7F37 --description "Pull request pronto para revisão"
+gh label create agente-duvida --force --color C8202F --description "Parou e precisa de você"</pre></figure><div class="veja"><b>Você deve ver</b><p>No GitHub, os arquivos no repositório e as quatro etiquetas em Issues, Labels.</p></div><label class="feita"><input type="checkbox" id="ok6">Concluí esta parada</label><div class="vai"><a class="botao" href="parada-05.html">Anterior</a><a class="botao pri" href="parada-07.html">Próxima: Conecte o servidor ao Multica</a></div></main><nav class="toc" aria-label="Nesta página"><b>Nesta página</b><a href="#s1">Crie o repositório</a><a href="#s2">Crie o token do agente</a><a href="#s3">Crie o programa</a><a href="#s4">Envie para o GitHub</a></nav></div>
+<footer class="rodape"><div class="in"><p>Conferido em 26 de dezembro de 2026. Os comandos vêm da documentação e do código oficiais, mas o fluxo completo ainda não foi executado em um servidor real.</p><p><a href="https://github.com/paulossjunior/tutorial-agentes-claude">Código do site e arquivos de modelo</a></p></div></footer>
+<script src="site.js"></script>
+</body>
+</html>

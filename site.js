@@ -27,23 +27,47 @@ all('.cmd').forEach(f=>{
 all('pre[data-src]').forEach(async p=>{
   try{const r=await fetch(p.dataset.src);if(!r.ok)return;p.textContent=(await r.text()).trimEnd();mark(p);fill()}catch(e){}
 });
-all('input[data-v]').forEach(e=>{
+const ligar=e=>{
   e.value=S.v[e.dataset.v]||'';
   e.addEventListener('input',()=>{
     const x=e.value.trim();S.v[e.dataset.v]=x;e.classList.toggle('ruim',!!x&&!good(x));e.setAttribute('aria-invalid',!!x&&!good(x));
     all(`input[data-v="${e.dataset.v}"]`).forEach(o=>{if(o!==e)o.value=e.value});save();fill()});
-});
+};
+
+// Dados que os comandos desta página usam e que o aluno ainda não preencheu.
+const R={user:'Seu usuário do GitHub',repo:'Nome do repositório de teste',mail:'Seu e-mail',ip:'IP do servidor',adm:'Usuário administrador',rt:'ID do runtime',ap:'ID da automação'};
+const alvo=document.getElementById('faltam');
+if(alvo){
+  const usa=new Set(all('var[data-v]').map(e=>e.dataset.v)),tem=new Set(all('input[data-v]').map(e=>e.dataset.v));
+  const f=Object.keys(R).filter(k=>usa.has(k)&&!tem.has(k)&&!(S.v[k]&&good(S.v[k])));
+  if(f.length){
+    alvo.innerHTML='<p><b>Os comandos desta página precisam destes dados:</b></p><div class="campos">'+f.map(k=>`<label class="campo">${R[k]}<input data-v="${k}" autocomplete="off" autocapitalize="off" spellcheck="false"></label>`).join('')+'</div>';
+    alvo.hidden=false}
+}
+all('input[data-v]').forEach(ligar);
 fill();
 
-const ch=all('.feita input'),li=all('.trilho li');
-const draw=()=>{
-  ch.forEach((c,i)=>li[i].classList.toggle('ok',c.checked));
-  const n=ch.filter(c=>c.checked).length;
-  if(ch.length)document.getElementById('andou').textContent=n===ch.length?'Você chegou ao fim da linha.':`${n} de ${ch.length} paradas concluídas`};
-ch.forEach(c=>{c.checked=!!S.p[c.id];c.addEventListener('change',()=>{S.p[c.id]=c.checked;save();draw()})});
+// Progresso: uma marca por parada, em todas as páginas do tutorial.
+const N=10,draw=()=>{
+  all('[data-p]').forEach(l=>l.classList.toggle('ok',!!S.p['ok'+l.dataset.p]));
+  let n=0,prox=0;for(let i=1;i<=N;i++){if(S.p['ok'+i])n++;else prox=prox||i}
+  all('progress').forEach(e=>e.value=n);
+  all('.andou').forEach(e=>e.textContent=n===N?'Você concluiu as dez paradas.':`${n} de ${N} paradas concluídas`);
+  const c=document.getElementById('comecar');
+  if(c&&n){c.textContent=prox?`Continuar na parada ${prox}`:'Encerrar e limpar';c.href=prox?`parada-${String(prox).padStart(2,'0')}.html`:'limpeza.html'}};
+all('.feita input').forEach(c=>{c.checked=!!S.p[c.id];c.addEventListener('change',()=>{S.p[c.id]=c.checked;save();draw()})});
 draw();
+
+// Seção visível no menu lateral das páginas longas.
+const li=all('.sec a');
 if(li.length){
-  const st=all('.parada'),io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)li.forEach((l,i)=>l.classList.toggle('aqui',st[i]===e.target))}),{rootMargin:'-15% 0px -75% 0px'});
-  st.forEach(s=>io.observe(s))}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)li.forEach(a=>a.classList.toggle('aqui',a.hash==='#'+e.target.id))}),{rootMargin:'-10% 0px -80% 0px'});
+  all('.bloco').forEach(s=>io.observe(s))}
+
+const bt=document.getElementById('tema'),raiz=document.documentElement;
+const nome=()=>bt.textContent=raiz.dataset.theme==='dark'?'Tema claro':'Tema escuro';
+if(bt){nome();bt.addEventListener('click',()=>{
+  raiz.dataset.theme=raiz.dataset.theme==='dark'?'light':'dark';
+  try{localStorage.setItem('tema',raiz.dataset.theme)}catch(e){}nome()})}
 all('.stack').forEach(t=>{const h=all('th',t).map(x=>x.textContent);all('tbody tr',t).forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''))});
 }

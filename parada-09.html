@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faça a primeira tarefa: parada 9 de 10</title>
+<meta name="description" content="Parada 9 de 10 do tutorial Seu primeiro agente no servidor: faça a primeira tarefa.">
+<script>try{if(localStorage.getItem('tema')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="barra"><nav class="in" aria-label="Principal"><a class="casa" href="index.html">Agentes com Claude</a><a href="index.html">Mapa de estudos</a><a href="tutorial.html" aria-current=page>Tutorial</a><a href="guias.html">Guias</a><a href="referencia.html">Referência</a><a href="explicacao.html">Explicação</a><button id="tema" type="button">Tema escuro</button></nav></header>
+<div class="in folha tres"><nav class="lado" aria-label="Paradas do tutorial"><b><a href="tutorial.html">Seu primeiro agente</a></b><ol><li data-p="1"><a href="parada-01.html">1. Crie o servidor</a></li><li data-p="2"><a href="parada-02.html">2. Instale os programas</a></li><li data-p="3"><a href="parada-03.html">3. Crie a conta do agente</a></li><li data-p="4"><a href="parada-04.html">4. Ligue o Multica</a></li><li data-p="5"><a href="parada-05.html">5. Instale o Claude Code</a></li><li data-p="6"><a href="parada-06.html">6. Prepare um projeto de teste</a></li><li data-p="7"><a href="parada-07.html">7. Conecte o servidor ao Multica</a></li><li data-p="8"><a href="parada-08.html">8. Crie o agente</a></li><li data-p="9"><a href="parada-09.html" aria-current=page>9. Faça a primeira tarefa</a></li><li data-p="10"><a href="parada-10.html">10. Ligue o relógio</a></li><li><a href="limpeza.html">Encerre e limpe</a></li></ol><p class="andou"></p></nav><main class="passo"><p class="mig"><a href="tutorial.html">Tutorial</a> / Parada 9 de 10</p><h1>Faça a primeira tarefa</h1><p>Tudo pronto. Hora do primeiro pedido.</p><progress max="10" value="0" aria-label="Paradas concluídas"></progress><p><b>Nesta parada, você vai:</b></p><ul class="metas"><li>Criar a automação que busca issues</li><li>Pedir uma mudança ao agente</li><li>Revisar o que ele entregou</li></ul><div id="faltam" class="dados" hidden></div><h2 id="s1">Crie a automação</h2><p>O roteiro diz ao agente o que fazer em cada busca. Baixe já com os seus dados e crie a automação:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>cd ~
+curl -fsSL https://raw.githubusercontent.com/paulossjunior/tutorial-agentes-claude/main/modelos/runbook-periodico.md |
+  sed 's/SEU[-]USUARIO/SEU-USUARIO/g; s/SEU[-]REPO/SEU-REPO/g' &gt; runbook-periodico.md
+multica autopilot create --title "Buscar issues novas" --agent "Dev" \
+  --mode run_only --description "$(cat runbook-periodico.md)" --output table</pre></figure><p>A resposta mostra um código entre parênteses. Copie para cá:</p><label class="campo so" for="f-ap">ID da automação<input id="f-ap" data-v="ap" autocomplete="off" spellcheck="false"></label><h2 id="s2">Faça o pedido</h2><p>Escreva seu primeiro pedido e mande o agente buscar agora:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>gh issue create --repo SEU-USUARIO/SEU-REPO --label agente \
+  --title "Cumprimentar pelo nome informado" \
+  --body "Ao rodar python3 ola.py Ana, o programa deve imprimir Olá, Ana! Sem nome, continua imprimindo Olá, mundo! Inclua testes."
+multica autopilot trigger ID-DA-AUTOMACAO --output table</pre></figure><p>Abra a issue no GitHub e acompanhe. A etiqueta muda para <code>agente-fazendo</code> e, no fim, para <code>agente-feito</code>.</p><div class="veja"><b>Você deve ver</b><p>Um comentário do agente com o link do pull request. Dentro dele, o código, os testes e um arquivo novo em <code>docs/registros/</code>.</p></div><h2 id="s3">Revise a entrega</h2><p>Leia o registro e as mudanças. Se estiver certo, selecione <b>Merge pull request</b>. Você acabou de revisar o trabalho do seu agente.</p><label class="feita"><input type="checkbox" id="ok9">Concluí esta parada</label><div class="vai"><a class="botao" href="parada-08.html">Anterior</a><a class="botao pri" href="parada-10.html">Próxima: Ligue o relógio</a></div></main><nav class="toc" aria-label="Nesta página"><b>Nesta página</b><a href="#s1">Crie a automação</a><a href="#s2">Faça o pedido</a><a href="#s3">Revise a entrega</a></nav></div>
+<footer class="rodape"><div class="in"><p>Conferido em 26 de dezembro de 2026. Os comandos vêm da documentação e do código oficiais, mas o fluxo completo ainda não foi executado em um servidor real.</p><p><a href="https://github.com/paulossjunior/tutorial-agentes-claude">Código do site e arquivos de modelo</a></p></div></footer>
+<script src="site.js"></script>
+</body>
+</html>

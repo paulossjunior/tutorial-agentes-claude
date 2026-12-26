@@ -11,7 +11,7 @@ A documentação segue o [Diátaxis](https://diataxis.fr): uma página para cada
 | Página | Para quando você quer |
 |---|---|
 | [Mapa de estudos](https://paulossjunior.github.io/tutorial-agentes-claude/) | Planejar: sete etapas em 16 semanas, com cursos e documentação oficiais |
-| [Tutorial](https://paulossjunior.github.io/tutorial-agentes-claude/tutorial.html) | Aprender fazendo: do servidor vazio ao primeiro pull request, em dez paradas |
+| [Tutorial](https://paulossjunior.github.io/tutorial-agentes-claude/tutorial.html) | Aprender fazendo: do servidor vazio ao primeiro pull request, em dez paradas, uma por página |
 | [Guias](https://paulossjunior.github.io/tutorial-agentes-claude/guias.html) | Resolver: usar em um projeto seu, exigir registro, webhook, pausar, atualizar |
 | [Referência](https://paulossjunior.github.io/tutorial-agentes-claude/referencia.html) | Consultar: requisitos, portas, etiquetas, horários e comandos |
 | [Explicação](https://paulossjunior.github.io/tutorial-agentes-claude/explicacao.html) | Entender: por que funciona assim, segurança e alternativas |
@@ -39,7 +39,7 @@ Antes de usar, troque `multica.example.com`, `SEU-USUARIO` e `SEU-REPO`. Os coma
 
 ## Editar o site
 
-São páginas HTML sem etapa de build. O estilo comum está em `site.css`, e o do mapa em `mapa.css`. `site.js` copia comandos, preenche os dados do aluno e guarda o progresso no navegador. As páginas leem os arquivos de `modelos/` na hora; edite só o arquivo.
+São páginas HTML sem etapa de build. O tutorial começa em `tutorial.html`, segue de `parada-01.html` a `parada-10.html` e termina em `limpeza.html`. O estilo comum está em `site.css`, com valores do [Fluent 2](https://fluent2.microsoft.design) da Microsoft (licença MIT), e o do mapa em `mapa.css`. `site.js` copia comandos, preenche os dados do aluno e guarda o progresso no navegador. As páginas leem os arquivos de `modelos/` na hora; edite só o arquivo.
 
 Para ver as mudanças, rode na pasta do projeto e abra `http://localhost:4173`:
 
