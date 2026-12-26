@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mapa de estudos Claude</title>
-<meta name="claude:search" content="Mapa de estudos e tutorial em português para desenvolver com Claude Code, API do Claude, MCP, CrewAI e LangChain e montar um servidor de agentes com Multica. Mostra sete etapas em 16 semanas como um mapa de metrô amarelo, com caixas para marcar o progresso, e um passo a passo em que uma issue do GitHub vira pull request documentado. Também: roadmap, trilha, guia de instalação.">
+<meta name="claude:search" content="Mapa de estudos e tutorial em português para desenvolver com Claude Code, API do Claude, MCP, CrewAI e LangChain e montar um servidor de agentes com Multica. Mostra sete etapas em 16 semanas como um mapa de metrô amarelo, com caixas para marcar o progresso, e dois passo a passos em que issues do GitHub, recebidas por webhook ou buscadas periodicamente, viram pull requests documentados. Também: roadmap, trilha, guia de instalação.">
 <meta name="description" content="Trilha de estudos em português e tutorial para transformar issues do GitHub em pull requests documentados, com Claude Code e Multica no seu servidor.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
 <style>
@@ -69,7 +69,7 @@ table{border-collapse:collapse;width:100%;margin:0 0 16px;font-size:16px}th,td{t
 <body>
 <header><div class="in">
 <h1>De usar o Claude a ter agentes no seu servidor</h1>
-<p>Sete etapas em 16 semanas, cerca de 5 horas por semana. Cada etapa termina com um projeto. Só fontes oficiais de cada ferramenta. Toque em uma estação para ver os cursos ou vá direto ao <a href="#tutorial">tutorial do servidor</a>.</p>
+<p>Sete etapas em 16 semanas, cerca de 5 horas por semana. Cada etapa termina com um projeto. Só fontes oficiais de cada ferramenta. Toque em uma estação para ver os cursos ou vá direto aos tutoriais do Multica: <a href="#tutorial">issue por webhook</a> ou <a href="#periodico">busca periódica</a>.</p>
 <svg id="map" role="group" aria-label="Mapa das sete etapas: Claude Code, Claude Code avançado, API e MCP, depois CrewAI e LangChain, servidor de agentes e projeto final"></svg>
 <div id="prog" role="status"></div>
 </div></header>
@@ -88,13 +88,13 @@ table{border-collapse:collapse;width:100%;margin:0 0 16px;font-size:16px}th,td{t
 <h2>Antes de começar</h2>
 <div class="notas">
 <div><h3>Python</h3><p>Necessário a partir da etapa 3. Se ainda não domina funções, classes, JSON e ambientes virtuais, estude isso durante as etapas 1 e 2.</p></div>
-<div><h3>Custos</h3><p>O Claude Code pede plano pago ou conta de API. As etapas 3, 4, 5 e 7 consomem API, cobrada por uso: defina um limite de gasto antes. A etapa 6 também pede um servidor e um domínio.</p></div>
+<div><h3>Custos</h3><p>O Claude Code pede plano pago ou conta de API. As etapas 3, 4, 5 e 7 consomem API, cobrada por uso: defina um limite de gasto antes. A etapa 6 também pede um <a href="#minimo">servidor de 2 vCPU e 8 GB</a> e, no caminho com webhook, um domínio.</p></div>
 <div><h3>Ritmo semanal</h3><p>Duas sessões de curso e uma de prática. Se atrasar, corte vídeo, não o projeto. Os prazos são uma estimativa deste plano, não dos cursos.</p></div>
 </div>
 </section>
 <section id="tutorial" class="tut">
-<h2>Servidor de agentes: da issue ao registro</h2>
-<p class="lead">Você abre uma issue, aplica a etiqueta <code>agente</code> e recebe um pull request com o código e a documentação do que foi feito. Tudo roda no seu servidor; só o GitHub e o modelo do Claude ficam fora. Os arquivos usados aqui estão <a href="https://github.com/paulossjunior/tutorial-agentes-claude/tree/main/modelos">prontos para baixar</a>.</p>
+<h2>Tutorial 1: servidor de agentes com Multica</h2>
+<p class="lead">Você abre uma issue, aplica a etiqueta <code>agente</code> e recebe um pull request com o código e a documentação do que foi feito. Tudo roda no seu servidor; só o GitHub e o modelo do Claude ficam fora. Os arquivos usados aqui estão <a href="https://github.com/paulossjunior/tutorial-agentes-claude/tree/main/modelos">prontos para baixar</a>. Prefere que o servidor procure as issues sozinho, sem domínio nem webhook? Vá ao <a href="#periodico">tutorial 2</a>.</p>
 <ol class="fluxo">
 <li><b>Issue</b>Você aplica a etiqueta</li>
 <li><b>Webhook</b>O GitHub avisa o servidor</li>
@@ -103,7 +103,29 @@ table{border-collapse:collapse;width:100%;margin:0 0 16px;font-size:16px}th,td{t
 <li><b>Pull request</b>Código e registro juntos</li>
 <li><b>Você</b>Revisa e faz o merge</li>
 </ol>
-<nav class="scroll" aria-label="Passos do tutorial"><a href="#escolha">Multica ou Orca</a><a href="#p1">Servidor</a><a href="#p2">Multica</a><a href="#p3">Agente</a><a href="#p4">Repositório</a><a href="#p5">Automação</a><a href="#p6">Webhook</a><a href="#p7">Primeiro teste</a><a href="#operar">Operar</a></nav>
+<nav class="scroll" aria-label="Passos do tutorial"><a href="#conheca">O que é o Multica</a><a href="#escolha">Multica ou Orca</a><a href="#minimo">Servidor mínimo</a><a href="#p1">Preparar</a><a href="#p2">Instalar o Multica</a><a href="#p3">Agente</a><a href="#p4">Repositório</a><a href="#p5">Automação</a><a href="#p6">Webhook</a><a href="#p7">Primeiro teste</a><a href="#operar">Operar</a></nav>
+
+<div class="passo" id="conheca"><h3>O que é o Multica</h3><div>
+<p>O <a href="https://github.com/multica-ai/multica">Multica</a> é um quadro de tarefas em que agentes de IA trabalham ao lado de pessoas. Ele não escreve código: recebe o pedido, coloca na fila, chama o Claude Code e guarda o histórico. Neste tutorial, todas as peças ficam no mesmo servidor:</p>
+<div class="scroll"><table>
+<thead><tr><th>Peça</th><th>O que faz</th><th>Como roda</th></tr></thead>
+<tbody>
+<tr><td>Site e API</td><td>Mostram o quadro e recebem o webhook do GitHub</td><td>Docker, portas internas 3000 e 8080</td></tr>
+<tr><td>PostgreSQL</td><td>Guarda tarefas, comentários e execuções</td><td>Docker, sem porta aberta</td></tr>
+<tr><td>Caddy</td><td>Recebe a internet com HTTPS e repassa ao Multica</td><td>Serviço do sistema, portas 80 e 443</td></tr>
+<tr><td>Daemon</td><td>Pega a tarefa da fila e inicia o Claude Code</td><td>Usuário <code>multica</code></td></tr>
+<tr><td>Claude Code</td><td>Lê o projeto, muda o código e roda os testes</td><td>Usuário <code>multica</code></td></tr>
+</tbody></table></div>
+<p>Cinco termos aparecem nas telas e nos comandos:</p>
+<div class="scroll"><table><tbody>
+<tr><td>Espaço de trabalho</td><td>Onde ficam seus agentes, tarefas e configurações</td></tr>
+<tr><td>Agente</td><td>Nome, instruções e modelo. Só trabalha quando é acionado</td></tr>
+<tr><td>Runtime</td><td>Um computador conectado com uma ferramenta de código. Aqui, seu servidor com o Claude Code</td></tr>
+<tr><td>Automação</td><td>Regra que aciona o agente. Na CLI, chama-se <code>autopilot</code></td></tr>
+<tr><td>Execução</td><td>Cada vez que o agente trabalha em uma tarefa. Terminar a execução não significa que a tarefa está pronta</td></tr>
+</tbody></table></div>
+<p>Para se aprofundar, leia <a href="https://multica.ai/docs/pt-BR/how-multica-works">como o Multica funciona</a> e os <a href="https://multica.ai/docs/pt-BR/concepts">conceitos principais</a>.</p>
+</div></div>
 
 <div class="passo" id="escolha"><h3>Use o Multica; o Orca é a alternativa</h3><div>
 <div class="scroll"><table>
@@ -118,9 +140,87 @@ table{border-collapse:collapse;width:100%;margin:0 0 16px;font-size:16px}th,td{t
 <p>O Orca compensa se você trabalha sozinho e não quer expor o servidor. O caminho dele: <a href="https://github.com/stablyai/orca/blob/main/docs/site/content/docs/remote-servers.mdx"><code>orca serve</code> no Linux</a>, <code>orca auth login</code> e o <a href="https://github.com/stablyai/orca/blob/main/docs/site/content/docs/bots/connectors.mdx">conector do GitHub</a>. Se quiser só <code>@claude</code> em issues, sem painel, a <a href="https://code.claude.com/docs/pt/github-actions">Claude Code GitHub Action</a> é mais simples.</p>
 </div></div>
 
+<div class="passo" id="minimo"><h3>O servidor mínimo</h3><div>
+<p>Crie uma máquina virtual (VPS) em qualquer provedor. O mínimo atende uma tarefa por vez em projetos pequenos e médios:</p>
+<div class="scroll"><table>
+<thead><tr><th>Item</th><th>Mínimo</th><th>Com folga</th><th>Por quê</th></tr></thead>
+<tbody>
+<tr><td>Sistema</td><td>Ubuntu Server 24.04 LTS, 64 bits</td><td>O mesmo</td><td>Aceito pelo Docker e pelo Claude Code, em x64 ou ARM64</td></tr>
+<tr><td>Memória</td><td>8 GB</td><td>16 GB</td><td>O Claude Code pede 4 GB ou mais. Multica, sistema e testes do projeto usam o resto</td></tr>
+<tr><td>Processador</td><td>2 vCPU</td><td>4 vCPU</td><td>Compilar e testar é o que mais pesa</td></tr>
+<tr><td>Disco</td><td>40 GB SSD</td><td>80 GB SSD</td><td>Imagens Docker, banco, repositórios e dependências</td></tr>
+<tr><td>Rede</td><td>IPv4 público fixo</td><td>O mesmo</td><td>O GitHub precisa alcançar o servidor</td></tr>
+<tr><td>Portas</td><td>22, 80 e 443</td><td>As mesmas</td><td>SSH, emissão do certificado e HTTPS</td></tr>
+<tr><td>Domínio</td><td>Um subdomínio</td><td>O mesmo</td><td>O certificado HTTPS é emitido para ele</td></tr>
+</tbody></table></div>
+<p>Não precisa de GPU: o modelo roda na Anthropic. Hospedagem compartilhada não serve, porque você precisa de acesso de administrador. Evite 4 GB de memória: é o que o Claude Code pede sozinho.</p>
+<p><b>De onde vêm os números.</b> Os 4 GB são o <a href="https://code.claude.com/docs/pt/setup">requisito oficial do Claude Code</a>. O Multica não publica um mínimo; a <a href="https://github.com/multica-ai/multica/blob/main/deploy/helm/multica/values.yaml">configuração oficial para Kubernetes</a> reserva 768 MB para site, API e banco e limita os três a 3 GB. Processador, disco e o total de 8 GB são estimativas deste tutorial.</p>
+<p>Ao criar a máquina no painel do provedor:</p>
+<ol>
+<li>Escolha a imagem Ubuntu Server 24.04 LTS e o tamanho da tabela.</li>
+<li>Cadastre sua chave SSH pública. Se ainda não tem uma, crie com <code>ssh-keygen -t ed25519</code> no seu computador.</li>
+<li>Se o provedor tiver firewall próprio, libere a entrada nas portas 22, 80 e 443.</li>
+<li>Anote o IP público. No seu domínio, crie um registro <b>A</b> de <code>multica.example.com</code> para esse IP.</li>
+<li>Entre com <code>ssh USUARIO@IP</code>. O usuário costuma ser <code>ubuntu</code> ou <code>root</code>.</li>
+</ol>
+</div></div>
+
 <div class="passo" id="p1"><h3>Passo 1. Prepare o servidor</h3><div>
-<p>Você precisa de um Linux com <a href="https://docs.docker.com/engine/install/">Docker</a>, Git, Make, curl, OpenSSL, <a href="https://caddyserver.com/docs/install">Caddy</a> e <a href="https://github.com/cli/cli/blob/trunk/docs/install_linux.md">GitHub CLI</a>, e de um domínio apontado para ele. Como ponto de partida, 4 vCPU e 8 GB de memória; é uma estimativa, seus testes definem o tamanho real.</p>
-<p>Crie um usuário separado para o agente, com sua chave SSH pública. Rode como administrador:</p>
+<p>Confira a máquina e o domínio. O último comando deve mostrar o IP do servidor:</p>
+<pre data-c>nproc
+free -h
+df -h /
+getent ahostsv4 multica.example.com</pre>
+<p>Atualize o sistema e instale as ferramentas básicas:</p>
+<pre data-c>sudo apt update
+sudo apt upgrade -y
+sudo apt install -y ca-certificates curl git gnupg make openssl ufw</pre>
+<p>Instale o Docker pelo <a href="https://docs.docker.com/engine/install/ubuntu/">repositório oficial</a>:</p>
+<pre data-c>sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+sudo tee /etc/apt/sources.list.d/docker.sources &lt;&lt;EOF
+Types: deb
+URIs: https://download.docker.com/linux/ubuntu
+Suites: $(. /etc/os-release &amp;&amp; echo "$VERSION_CODENAME")
+Components: stable
+Architectures: $(dpkg --print-architecture)
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
+sudo apt update
+sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+sudo usermod -aG docker "$(id -un)"</pre>
+<p>Instale o <a href="https://github.com/cli/cli/blob/trunk/docs/install_linux.md">GitHub CLI</a>:</p>
+<pre data-c>sudo curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg \
+  -o /etc/apt/keyrings/githubcli-archive-keyring.gpg
+sudo chmod go+r /etc/apt/keyrings/githubcli-archive-keyring.gpg
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" |
+  sudo tee /etc/apt/sources.list.d/github-cli.list
+sudo apt update
+sudo apt install -y gh</pre>
+<p>Instale o <a href="https://caddyserver.com/docs/install">Caddy</a>, que cuida do HTTPS:</p>
+<pre data-c>sudo apt install -y debian-keyring debian-archive-keyring apt-transport-https
+curl -1sLf https://dl.cloudsmith.io/public/caddy/stable/gpg.key |
+  sudo gpg --dearmor --yes -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+curl -1sLf https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt |
+  sudo tee /etc/apt/sources.list.d/caddy-stable.list
+sudo chmod o+r /usr/share/keyrings/caddy-stable-archive-keyring.gpg \
+  /etc/apt/sources.list.d/caddy-stable.list
+sudo apt update
+sudo apt install -y caddy</pre>
+<p>Ligue o firewall. Se o seu SSH não usa a porta 22, libere a porta certa antes do último comando, ou você perde o acesso:</p>
+<pre data-c>sudo ufw allow 22/tcp
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+sudo ufw --force enable</pre>
+<p>Saia do SSH e entre de novo, para a permissão do Docker valer. Depois confira:</p>
+<pre data-c>docker run --rm hello-world
+docker compose version
+caddy version
+gh --version
+sudo ufw status</pre>
+<p>Instale também o que o seu projeto usa, como Node.js, Python ou Go. O usuário do agente não tem <code>sudo</code> e não consegue instalar pacotes do sistema.</p>
+<p>Por fim, crie um usuário separado para o agente, com sua chave SSH pública:</p>
 <pre data-c>sudo adduser --disabled-password --gecos "" multica
 sudo install -d -m 700 -o multica -g multica /home/multica/.ssh
 sudo install -m 600 -o multica -g multica ~/.ssh/authorized_keys /home/multica/.ssh/authorized_keys
@@ -129,12 +229,12 @@ sudo loginctl enable-linger multica</pre>
 </div></div>
 
 <div class="passo" id="p2"><h3>Passo 2. Suba o Multica</h3><div>
-<p>Ainda como administrador:</p>
+<p>Ainda como administrador, baixe e inicie os contêineres. O comando <code>make selfhost</code> cria o arquivo <code>.env</code> com senhas aleatórias:</p>
 <pre data-c>git clone --depth 1 https://github.com/multica-ai/multica.git
 cd multica
 make selfhost
 curl -fsS http://localhost:8080/readyz</pre>
-<p>Ajuste estas linhas no <code>.env</code>. A última limita o acesso ao seu e-mail:</p>
+<p>Abra o arquivo com <code>nano .env</code> e ajuste estas linhas. A última limita o acesso ao seu e-mail:</p>
 <pre data-c>FRONTEND_ORIGIN=https://multica.example.com
 MULTICA_APP_URL=https://multica.example.com
 MULTICA_PUBLIC_URL=https://multica.example.com
@@ -341,7 +441,160 @@ git pull --ff-only
 make selfhost</pre>
 <p><b>Custo.</b> Cada etiqueta aplicada consome seu plano ou sua API. Comece com uma tarefa por vez e acompanhe o uso.</p>
 <p><b>Repositório público.</b> O texto de uma issue pode tentar manipular o agente. Leia a issue e os comentários antes de aplicar a etiqueta, e mantenha o filtro por usuário.</p>
-<p><b>Fontes:</b> <a href="https://multica.ai/docs/pt-BR/self-host-quickstart">instalação própria</a>, <a href="https://multica.ai/docs/pt-BR/autopilots">automações</a>, <a href="https://multica.ai/docs/pt-BR/security-model">segurança</a> e <a href="https://multica.ai/docs/pt-BR/cli">CLI</a> do Multica. Conferido em 25 de dezembro de 2026; os projetos mudam rápido.</p>
+<p><b>Fontes:</b> <a href="https://multica.ai/docs/pt-BR/self-host-quickstart">instalação própria</a>, <a href="https://multica.ai/docs/pt-BR/autopilots">automações</a>, <a href="https://multica.ai/docs/pt-BR/security-model">segurança</a> e <a href="https://multica.ai/docs/pt-BR/cli">CLI</a> do Multica. Conferido em 26 de dezembro de 2026; os projetos mudam rápido. Os comandos vêm da documentação oficial, mas o fluxo completo ainda não foi executado em um servidor real.</p>
+</div></div>
+</section>
+
+<section id="periodico" class="tut">
+<h2>Tutorial 2: o Multica busca as tarefas sozinho</h2>
+<p class="lead">De tempos em tempos, o Multica procura issues novas no GitHub, executa uma por rodada e registra o que foi feito. O servidor só faz conexões de saída: não precisa de domínio, webhook nem porta aberta para a internet, além do SSH.</p>
+<ol class="fluxo">
+<li><b>Relógio</b>A automação dispara</li>
+<li><b>Busca</b>Procura a etiqueta <code>agente</code></li>
+<li><b>Reserva</b>Marca a issue como em andamento</li>
+<li><b>Claude Code</b>Implementa e testa</li>
+<li><b>Registro</b>Documenta e abre o pull request</li>
+<li><b>Você</b>Revisa e faz o merge</li>
+</ol>
+<nav class="scroll" aria-label="Passos do tutorial 2"><a href="#qual">Qual usar</a><a href="#b1">Base</a><a href="#b2">Etiquetas</a><a href="#b3">Roteiro</a><a href="#b4">Agendamento</a><a href="#b5">Teste</a><a href="#b6">Registro e ajustes</a></nav>
+
+<div class="passo" id="qual"><h3>Webhook ou busca periódica</h3><div>
+<div class="scroll"><table>
+<thead><tr><th>Critério</th><th>Tutorial 1: webhook</th><th>Tutorial 2: periódico</th></tr></thead>
+<tbody>
+<tr><td>Início</td><td>Em segundos</td><td>Na próxima rodada</td></tr>
+<tr><td>Rede</td><td>Domínio, HTTPS e portas 80 e 443</td><td>Só SSH</td></tr>
+<tr><td>Se o servidor cair</td><td>Você reenvia o evento pelo GitHub</td><td>A issue espera a próxima rodada</td></tr>
+<tr><td>Custo sem tarefas</td><td>Nenhum</td><td>Cada rodada vazia ainda usa um pouco do seu plano ou API</td></tr>
+</tbody></table></div>
+<p>Para aprender, comece por este. Use só um dos dois em cada repositório: juntos, eles podem executar a mesma issue duas vezes.</p>
+</div></div>
+
+<div class="passo" id="b1"><h3>Passo 1. Monte a base</h3><div>
+<p>Use o mesmo <a href="#minimo">servidor mínimo</a> e siga os passos 1 a 4 do tutorial 1, com estas diferenças:</p>
+<div class="scroll"><table>
+<thead><tr><th>Tutorial 1</th><th>O que muda aqui</th></tr></thead>
+<tbody>
+<tr><td>Servidor mínimo</td><td>Dispense o domínio e as portas 80 e 443</td></tr>
+<tr><td><a href="#p1">Passo 1</a></td><td>Pule a conferência do domínio e o Caddy. No firewall, libere só o SSH</td></tr>
+<tr><td><a href="#p2">Passo 2</a></td><td>No <code>.env</code>, mude só <code>ACCESS_ALLOWED_EMAILS</code>. Pule o Caddy e o teste do endereço público. Entre no Multica pelo túnel, abaixo</td></tr>
+<tr><td><a href="#p3">Passo 3</a></td><td>Troque o <code>multica setup</code> pelo comando abaixo</td></tr>
+<tr><td><a href="#p4">Passo 4</a></td><td>Igual</td></tr>
+<tr><td>Passos 5 e 6</td><td>Pule. Eles são do webhook</td></tr>
+</tbody></table></div>
+<p>Para abrir o Multica, crie um túnel. Rode no <b>seu computador</b>, deixe a janela aberta e acesse <code>http://localhost:3000</code>:</p>
+<pre data-c>ssh -L 3000:localhost:3000 -L 8080:localhost:8080 USUARIO@IP-DO-SERVIDOR</pre>
+<p>Com o túnel aberto, conecte o servidor. Rode como usuário <code>multica</code>, abra o endereço mostrado e cole o código no terminal:</p>
+<pre data-c>multica setup self-host --remote
+multica daemon autostart enable
+multica daemon status</pre>
+</div></div>
+
+<div class="passo" id="b2"><h3>Passo 2. Crie as etiquetas</h3><div>
+<p>As etiquetas são a memória do processo. É por elas que o agente sabe o que é novo e o que já foi feito:</p>
+<pre data-c>REPO=SEU-USUARIO/SEU-REPO
+gh label create agente --repo $REPO --force --color F7C92F --description "Na fila do agente"
+gh label create agente-fazendo --repo $REPO --force --color 1446C8 --description "Em andamento"
+gh label create agente-feito --repo $REPO --force --color 1A7F37 --description "Pull request pronto para revisão"
+gh label create agente-duvida --repo $REPO --force --color C8202F --description "Parou e precisa de você"</pre>
+<p>Você aplica somente <code>agente</code>; as outras são do agente. Se ele parar com <code>agente-duvida</code>, responda na issue, remova essa etiqueta e aplique <code>agente</code> de novo.</p>
+<p class="alerta"><b>Não use <code>agente</code> em modelos de issue.</b> O GitHub aplicaria a etiqueta a issues abertas por qualquer pessoa. O roteiro também confere quem etiquetou, mas isso é uma instrução ao agente, não um bloqueio.</p>
+</div></div>
+
+<div class="passo" id="b3"><h3>Passo 3. Escreva o roteiro</h3><div>
+<p>Este é o texto que o agente lê em cada rodada. Troque <code>SEU-USUARIO</code> e <code>SEU-REPO</code> e salve em <code>runbook-periodico.md</code>, no usuário <code>multica</code>:</p>
+<pre data-c data-f="runbook-periodico.md">Procure trabalho novo no repositório SEU-USUARIO/SEU-REPO e execute no
+máximo uma issue por rodada. N é o número da issue escolhida.
+
+1. Pegue a issue mais antiga da fila:
+
+   gh issue list --repo SEU-USUARIO/SEU-REPO --state open --label agente \
+     --limit 200 --json number,createdAt \
+     --jq 'sort_by(.createdAt) | .[0].number // empty'
+
+   Se não vier nada, responda "Nenhuma tarefa nova" e encerre a rodada.
+
+2. Veja quem aplicou a etiqueta por último:
+
+   gh api repos/SEU-USUARIO/SEU-REPO/issues/N/events --paginate \
+     --jq '.[] | select(.event=="labeled" and .label.name=="agente") | .actor.login' |
+     tail -1
+
+   Se não for SEU-USUARIO, siga o item "Se precisar parar".
+
+3. Reserve a issue, para outra rodada não pegá-la, e comente que começou:
+
+   gh issue edit N --repo SEU-USUARIO/SEU-REPO \
+     --remove-label agente --add-label agente-fazendo
+
+4. Baixe o projeto com
+   `multica repo checkout https://github.com/SEU-USUARIO/SEU-REPO`.
+   Leia a issue e os comentários com `gh issue view N --comments`.
+5. Use a branch `agente/issue-N`. Se ela ou um pull request já existir,
+   continue de onde parou. Se não, crie a partir da branch principal.
+6. Implemente a mudança, com testes, e rode a suíte do projeto.
+7. Crie `docs/registros/AAAA-MM-DD-issue-N.md` seguindo
+   `docs/registros/MODELO.md`. Descreva o que aconteceu de fato.
+8. Atualize o README ou a documentação se o uso do projeto mudou.
+9. Faça commit e push da branch. Abra um pull request com `Closes #N`.
+10. Comente na issue: link do pull request, resumo em até cinco linhas,
+    resultado dos testes e o que ficou pendente.
+11. Troque a etiqueta `agente-fazendo` por `agente-feito`.
+
+Se precisar parar (pedido ambíguo, falta de acesso ou erro sem solução):
+comente na issue o motivo e suas perguntas, deixe somente a etiqueta
+`agente-duvida` entre as etiquetas do agente e encerre.
+
+Não faça merge. Uma pessoa revisa e decide.</pre>
+</div></div>
+
+<div class="passo" id="b4"><h3>Passo 4. Agende a busca</h3><div>
+<p>O modo <code>run_only</code> evita criar uma tarefa no quadro a cada rodada vazia. O GitHub já é a sua fila:</p>
+<pre data-c>multica autopilot create --title "Buscar issues novas" --agent "Dev" \
+  --mode run_only --description "$(cat runbook-periodico.md)"</pre>
+<p>Copie o <code>id</code> da resposta e defina o horário. Este exemplo roda a cada 30 minutos, das 8h às 18h30, de segunda a sexta:</p>
+<pre data-c>multica autopilot trigger-add ID-DA-AUTOMACAO \
+  --cron "*/30 8-18 * * 1-5" --timezone America/Sao_Paulo</pre>
+<div class="scroll"><table>
+<thead><tr><th>Frequência</th><th>Cron</th><th>Rodadas</th></tr></thead>
+<tbody>
+<tr><td>A cada 30 minutos, em horário comercial</td><td><code>*/30 8-18 * * 1-5</code></td><td>22 por dia útil</td></tr>
+<tr><td>A cada hora, sempre</td><td><code>0 * * * *</code></td><td>24 por dia</td></tr>
+<tr><td>Uma vez por noite</td><td><code>0 2 * * *</code></td><td>1 por dia</td></tr>
+</tbody></table></div>
+<p>Cada rodada resolve no máximo uma issue. Se houver cinco na fila, são pelo menos cinco rodadas.</p>
+</div></div>
+
+<div class="passo" id="b5"><h3>Passo 5. Teste sem esperar o relógio</h3><div>
+<p>Crie uma issue pequena e dispare uma rodada:</p>
+<pre data-c>gh issue create --repo SEU-USUARIO/SEU-REPO --label agente \
+  --title "Adicionar comando --version" \
+  --body "O programa deve imprimir a versão e sair com código 0. Inclua um teste."
+multica autopilot trigger ID-DA-AUTOMACAO
+multica autopilot runs ID-DA-AUTOMACAO</pre>
+<p>Deu certo quando a issue passa de <code>agente</code> para <code>agente-fazendo</code> e termina em <code>agente-feito</code>, com um pull request aberto. Dispare outra vez: com a fila vazia, a resposta deve ser "Nenhuma tarefa nova".</p>
+</div></div>
+
+<div class="passo" id="b6"><h3>Onde fica o que foi feito</h3><div>
+<div class="scroll"><table>
+<thead><tr><th>Lugar</th><th>O que registra</th></tr></thead>
+<tbody>
+<tr><td><code>docs/registros/</code></td><td>Pedido, mudanças, decisões, testes e pendências. Entra no projeto com o merge</td></tr>
+<tr><td>Pull request</td><td>O código e a ligação com a issue</td></tr>
+<tr><td>Issue</td><td>Início, resumo final e dúvidas do agente</td></tr>
+<tr><td>Multica</td><td>Histórico de todas as rodadas, inclusive vazias e com falha</td></tr>
+</tbody></table></div>
+<p>A verificação <code>exige-registro.yml</code>, do <a href="#p4">passo 4 do tutorial 1</a>, reprova o pull request que chegar sem registro.</p>
+<div class="scroll"><table>
+<thead><tr><th>Situação</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr><td>Rodada ignorada</td><td>O modo <code>run_only</code> exige o runtime ligado. Veja <code>multica daemon status</code></td></tr>
+<tr><td>Issue presa em <code>agente-fazendo</code></td><td>A rodada foi interrompida. Troque a etiqueta por <code>agente</code></td></tr>
+<tr><td>Pausar tudo</td><td><code>multica autopilot update ID-DA-AUTOMACAO --status paused</code></td></tr>
+<tr><td>Voltar a rodar</td><td><code>multica autopilot update ID-DA-AUTOMACAO --status active</code></td></tr>
+<tr><td>Mudar o roteiro</td><td><code>multica autopilot update ID-DA-AUTOMACAO --description "$(cat runbook-periodico.md)"</code></td></tr>
+</tbody></table></div>
+<p>Backup, custos e segurança seguem <a href="#operar">as mesmas regras do tutorial 1</a>. <b>Fontes:</b> <a href="https://multica.ai/docs/pt-BR/autopilots">automações</a>, <a href="https://multica.ai/docs/pt-BR/cli">CLI</a> e <a href="https://multica.ai/docs/pt-BR/daemon-runtimes">runtimes</a> do Multica, e <a href="https://cli.github.com/manual/gh_issue_list">manual do GitHub CLI</a>. Conferido em 26 de dezembro de 2026. Assim como o tutorial 1, este fluxo ainda não foi executado em um servidor real.</p>
 </div></div>
 </section>
 </main>
@@ -365,8 +618,8 @@ const F=[
  k:[['lc','Introduction to LangChain',L+'foundation-introduction-to-langchain-python','LangChain Academy, inglês, 1h30 de vídeo'],['lg','Introduction to LangGraph',L+'intro-to-langgraph','LangChain Academy, inglês, 6h de vídeo'],['pers','Persistence',G+'langgraph/persistence','Documentação do LangChain, inglês'],['hitl','Human-in-the-loop',G+'langchain/human-in-the-loop','Documentação do LangChain, inglês'],['chat','Usar o Claude no LangChain',G+'integrations/chat/anthropic','Documentação do LangChain, inglês']],
  p:'Crie um assistente que consulta documentos, guarda estado entre conversas e pede sua aprovação antes de agir.',ok:'O agente para, espera aprovação e retoma do ponto certo, mesmo após reiniciar.'},
 {id:'servidor',c:'claude',n:['Servidor','de agentes'],w:'Semanas 13 e 14',why:'Abrir uma issue no GitHub e receber o código pronto para revisão, com registro do que foi feito.',
- k:[['srv','Instalar o Multica no seu servidor','https://multica.ai/docs/pt-BR/self-host-quickstart','Documentação do Multica, português'],['aut','Automações e webhooks','https://multica.ai/docs/pt-BR/autopilots','Documentação do Multica, português'],['seg','Modelo de segurança','https://multica.ai/docs/pt-BR/security-model','Documentação do Multica, português'],['gha','Claude Code GitHub Actions',D+'github-actions','Alternativa mais simples. Documentação da Anthropic, português']],
- p:'Siga o <a href="#tutorial">tutorial do servidor</a>, no fim desta página, com um repositório privado de teste.',ok:'Você etiqueta uma issue e, sem tocar no servidor, recebe um pull request com testes e registro.'},
+ k:[['conc','Conceitos principais do Multica','https://multica.ai/docs/pt-BR/concepts','Documentação do Multica, português'],['srv','Instalar o Multica no seu servidor','https://multica.ai/docs/pt-BR/self-host-quickstart','Documentação do Multica, português'],['aut','Automações e webhooks','https://multica.ai/docs/pt-BR/autopilots','Documentação do Multica, português'],['seg','Modelo de segurança','https://multica.ai/docs/pt-BR/security-model','Documentação do Multica, português'],['gha','Claude Code GitHub Actions',D+'github-actions','Alternativa mais simples. Documentação da Anthropic, português']],
+ p:'Crie o <a href="#minimo">servidor mínimo</a> e siga o tutorial <a href="#tutorial">com webhook</a> ou o <a href="#periodico">periódico</a>, no fim desta página, com um repositório privado de teste.',ok:'Você etiqueta uma issue e, sem tocar no servidor, recebe um pull request com testes e registro.'},
 {id:'projeto-final',c:'claude',n:['Projeto','final'],w:'Semanas 15 e 16',why:'Juntar tudo e medir a qualidade, não só ver funcionar.',
  k:[['crit','Defina critérios de sucesso e crie avaliações',T+'test-and-evaluate/develop-tests','Documentação da Anthropic, português'],['evals','Improving Agents with Evals',L+'improving-agents-with-evals','LangChain Academy, inglês, 2h'],['smith','Intro to LangSmith',L+'intro-to-langsmith','Opcional. LangChain Academy, inglês, 7h30 de vídeo']],
  p:'Resolva um problema real seu com agentes. Desenvolva com issues no seu servidor de agentes, use o framework que preferiu e publique no GitHub.',ok:'Há pelo menos 20 casos de teste, a taxa de acerto está no README e outra pessoa consegue executar.'}];
