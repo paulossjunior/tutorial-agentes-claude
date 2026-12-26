@@ -6,10 +6,17 @@ Trilha de estudos em português, do primeiro uso do Claude Code a um servidor qu
 
 ## O que há aqui
 
-- **Mapa de estudos:** sete etapas em 16 semanas, com cursos e documentação oficiais, projetos práticos e critérios para avançar. O progresso fica salvo no navegador.
-- **[Tutorial 1](https://paulossjunior.github.io/tutorial-agentes-claude/#tutorial):** o que é o Multica, o servidor mínimo e a instalação com Claude Code. A issue chega por webhook.
-- **[Tutorial 2](https://paulossjunior.github.io/tutorial-agentes-claude/#periodico):** o Multica busca issues novas periodicamente, sem domínio nem webhook, e registra o que foi feito.
-- **`modelos/`:** os arquivos usados no tutorial.
+A documentação segue o [Diátaxis](https://diataxis.fr): uma página para cada necessidade.
+
+| Página | Para quando você quer |
+|---|---|
+| [Mapa de estudos](https://paulossjunior.github.io/tutorial-agentes-claude/) | Planejar: sete etapas em 16 semanas, com cursos e documentação oficiais |
+| [Tutorial](https://paulossjunior.github.io/tutorial-agentes-claude/tutorial.html) | Aprender fazendo: do servidor vazio ao primeiro pull request, em dez paradas |
+| [Guias](https://paulossjunior.github.io/tutorial-agentes-claude/guias.html) | Resolver: usar em um projeto seu, exigir registro, webhook, pausar, atualizar |
+| [Referência](https://paulossjunior.github.io/tutorial-agentes-claude/referencia.html) | Consultar: requisitos, portas, etiquetas, horários e comandos |
+| [Explicação](https://paulossjunior.github.io/tutorial-agentes-claude/explicacao.html) | Entender: por que funciona assim, segurança e alternativas |
+
+Os arquivos usados no servidor ficam em `modelos/`:
 
 | Arquivo | Onde usar |
 |---|---|
@@ -21,20 +28,7 @@ Trilha de estudos em português, do primeiro uso do Claude Code a um servidor qu
 | [`registro-modelo.md`](modelos/registro-modelo.md) | `docs/registros/MODELO.md`, no seu projeto |
 | [`exige-registro.yml`](modelos/exige-registro.yml) | `.github/workflows/`, no seu projeto |
 
-Antes de usar, troque `multica.example.com`, `SEU-USUARIO` e `SEU-REPO`.
-
-## Servidor mínimo
-
-| Item | Mínimo | Com folga |
-|---|---|---|
-| Sistema | Ubuntu Server 24.04 LTS, 64 bits | O mesmo |
-| Memória | 8 GB | 16 GB |
-| Processador | 2 vCPU | 4 vCPU |
-| Disco | 40 GB SSD | 80 GB SSD |
-| Rede, com webhook | IPv4 público fixo, portas 22, 80 e 443, um subdomínio | O mesmo |
-| Rede, com busca periódica | Acesso por SSH | O mesmo |
-
-O Claude Code pede 4 GB ou mais de memória. O Multica não publica um mínimo; os demais números são estimativas para uma tarefa por vez. Veja [como criar e preparar a máquina](https://paulossjunior.github.io/tutorial-agentes-claude/#minimo).
+Antes de usar, troque `multica.example.com`, `SEU-USUARIO` e `SEU-REPO`. Os comandos do site fazem essa troca.
 
 ## Como funciona
 
@@ -45,6 +39,12 @@ O Claude Code pede 4 GB ou mais de memória. O Multica não publica um mínimo; 
 
 ## Editar o site
 
-O site é um único arquivo, [`index.html`](index.html), sem etapa de build. Abra-o no navegador para ver as mudanças. Os modelos aparecem também dentro da página: ao alterar um, altere o outro.
+São páginas HTML sem etapa de build. O estilo comum está em `site.css`, e o do mapa em `mapa.css`. `site.js` copia comandos, preenche os dados do aluno e guarda o progresso no navegador. As páginas leem os arquivos de `modelos/` na hora; edite só o arquivo.
+
+Para ver as mudanças, rode na pasta do projeto e abra `http://localhost:4173`:
+
+```bash
+python3 -m http.server 4173 --bind 127.0.0.1
+```
 
 Conteúdo conferido em 26 de dezembro de 2026. O fluxo completo ainda não foi executado em um servidor real; confira a documentação oficial de cada ferramenta.

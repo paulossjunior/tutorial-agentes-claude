@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seu primeiro agente</title>
+<meta name="description" content="Tutorial em dez paradas: do servidor vazio a um agente que busca issues no GitHub e entrega pull requests documentados.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav class="placa" aria-label="Principal"><div class="in"><a class="casa" href="index.html">Agentes com Claude</a><a href="index.html">Mapa de estudos</a><a href="tutorial.html" aria-current=page>Tutorial</a><a href="guias.html">Guias</a><a href="referencia.html">Referência</a><a href="explicacao.html">Explicação</a></div></nav>
+<header class="topo"><div class="in"><h1>Seu primeiro agente no servidor</h1>
+<p>Em dez paradas, você sai de um servidor vazio e chega a um agente que procura issues no GitHub, escreve o código e entrega um pull request com o registro do que fez. Reserve uma tarde.</p>
+<svg class="largo" viewBox="0 0 1200 400" role="img" aria-label="Linha de metrô: a issue sai do GitHub, cruza a internet até o Multica no servidor, passa por Claude Code, testes e registro, e volta ao GitHub como pull request, até você.">
+<path d="M0 0H515V400H0Z" fill="#fbdc74"/><path d="M515 0H1200V400H515Z" fill="#efb91b"/>
+<path d="M470 0H560C525 70 600 140 565 210S520 330 562 400H472C430 330 510 280 475 210S435 70 470 0Z" fill="#6cc0e4"/><path d="M505 24C485 80 552 140 522 205S482 320 510 380" fill="none" stroke="#a5daf0" stroke-width="5" stroke-linecap="round"/>
+<text x="28" y="40" font-size="24" font-weight="800">GitHub</text><text x="1172" y="40" text-anchor="end" font-size="24" font-weight="800">Seu servidor</text>
+<g fill="none" stroke="#16140d" stroke-width="4"><path d="M446 120H596M446 146H596M446 280H596M446 306H596"/></g>
+<path d="M230 133H1010Q1080 133 1080 213T1010 293H120" fill="none" stroke="#c8202f" stroke-width="14" stroke-linejoin="round"/>
+<g><rect x="372" y="116" width="92" height="34" rx="9" fill="#16140d"/><path d="M448 116h7a9 9 0 0 1 9 9v16a9 9 0 0 1-9 9h-7z" fill="#5b5748"/><g fill="#fbe9a8"><rect x="382" y="124" width="14" height="11" rx="2"/><rect x="402" y="124" width="14" height="11" rx="2"/><rect x="422" y="124" width="14" height="11" rx="2"/></g></g><circle cx="230" cy="133" r="15" fill="#fff" stroke="#c8202f" stroke-width="7"/><text x="230" y="85" text-anchor="middle" font-size="21" font-weight="800">Issue</text><text x="230" y="105" text-anchor="middle" font-size="16">com a etiqueta agente</text><circle cx="700" cy="133" r="15" fill="#fff" stroke="#c8202f" stroke-width="7"/><text x="700" y="85" text-anchor="middle" font-size="21" font-weight="800">Multica</text><text x="700" y="105" text-anchor="middle" font-size="16">busca a cada 30 min</text><circle cx="930" cy="133" r="15" fill="#fff" stroke="#c8202f" stroke-width="7"/><text x="930" y="85" text-anchor="middle" font-size="21" font-weight="800">Claude Code</text><text x="930" y="105" text-anchor="middle" font-size="16">muda o código</text><circle cx="930" cy="293" r="15" fill="#fff" stroke="#c8202f" stroke-width="7"/><text x="930" y="337" text-anchor="middle" font-size="21" font-weight="800">Testes</text><text x="930" y="358" text-anchor="middle" font-size="16">confirmam</text><circle cx="700" cy="293" r="15" fill="#fff" stroke="#c8202f" stroke-width="7"/><text x="700" y="337" text-anchor="middle" font-size="21" font-weight="800">Registro</text><text x="700" y="358" text-anchor="middle" font-size="16">diz o que foi feito</text><circle cx="350" cy="293" r="15" fill="#fff" stroke="#c8202f" stroke-width="7"/><text x="350" y="337" text-anchor="middle" font-size="21" font-weight="800">Pull request</text><text x="350" y="358" text-anchor="middle" font-size="16">chega pronto</text><circle cx="120" cy="293" r="19" fill="#fff" stroke="#16140d" stroke-width="7"/><text x="120" y="337" text-anchor="middle" font-size="21" font-weight="800">Você</text><text x="120" y="358" text-anchor="middle" font-size="16">revisa e aceita</text></svg><svg class="alto" viewBox="0 0 360 480" role="img" aria-label="Linha de metrô entre o GitHub e o seu servidor: issue, Multica, Claude Code, testes, registro, pull request e você.">
+<path d="M0 0H360V190H0Z" fill="#fbdc74"/><path d="M0 190H360V480H0Z" fill="#efb91b"/><path d="M0 154C60 178 120 138 180 160S300 182 360 158V218C300 242 240 198 180 220S60 238 0 214Z" fill="#6cc0e4"/>
+<text x="16" y="28" font-size="18" font-weight="800">GitHub</text><text x="16" y="464" font-size="18" font-weight="800">Seu servidor</text>
+<g stroke="#16140d" stroke-width="3"><path d="M22 146V232M44 146V232M190 146V232M212 146V232"/></g>
+<path d="M33 112V372Q33 410 71 410H163Q201 410 201 372V62" fill="none" stroke="#c8202f" stroke-width="11"/>
+<g><rect x="19" y="160" width="28" height="56" rx="7" fill="#16140d"/><g fill="#fbe9a8"><rect x="26" y="168" width="14" height="9" rx="2"/><rect x="26" y="183" width="14" height="9" rx="2"/><rect x="26" y="198" width="14" height="9" rx="2"/></g></g><circle cx="33" cy="112" r="12" fill="#fff" stroke="#c8202f" stroke-width="6"/><text x="56" y="111" font-size="17" font-weight="800">Issue</text><text x="56" y="129" font-size="13.5">etiqueta agente</text><circle cx="33" cy="268" r="12" fill="#fff" stroke="#c8202f" stroke-width="6"/><text x="56" y="267" font-size="17" font-weight="800">Multica</text><text x="56" y="285" font-size="13.5">a cada 30 min</text><circle cx="33" cy="346" r="12" fill="#fff" stroke="#c8202f" stroke-width="6"/><text x="56" y="345" font-size="17" font-weight="800">Claude Code</text><text x="56" y="363" font-size="13.5">muda o código</text><circle cx="201" cy="346" r="12" fill="#fff" stroke="#c8202f" stroke-width="6"/><text x="224" y="345" font-size="17" font-weight="800">Testes</text><text x="224" y="363" font-size="13.5">confirmam</text><circle cx="201" cy="268" r="12" fill="#fff" stroke="#c8202f" stroke-width="6"/><text x="224" y="267" font-size="17" font-weight="800">Registro</text><text x="224" y="285" font-size="13.5">o que foi feito</text><circle cx="201" cy="130" r="12" fill="#fff" stroke="#c8202f" stroke-width="6"/><text x="224" y="129" font-size="17" font-weight="800">Pull request</text><text x="224" y="147" font-size="13.5">chega pronto</text><circle cx="201" cy="62" r="15" fill="#fff" stroke="#16140d" stroke-width="6"/><text x="224" y="61" font-size="17" font-weight="800">Você</text><text x="224" y="79" font-size="13.5">revisa e aceita</text></svg></div></header>
+<main class="in linha"><nav class="trilho" aria-label="Paradas do tutorial"><ol><li><a href="#p1"><i>1</i>Crie o servidor</a></li><li><a href="#p2"><i>2</i>Instale os programas</a></li><li><a href="#p3"><i>3</i>Crie a conta do agente</a></li><li><a href="#p4"><i>4</i>Ligue o Multica</a></li><li><a href="#p5"><i>5</i>Instale o Claude Code</a></li><li><a href="#p6"><i>6</i>Prepare um projeto de teste</a></li><li><a href="#p7"><i>7</i>Conecte o servidor ao Multica</a></li><li><a href="#p8"><i>8</i>Crie o agente</a></li><li><a href="#p9"><i>9</i>Faça a primeira tarefa</a></li><li><a href="#p10"><i>10</i>Ligue o relógio</a></li></ol><p id="andou" role="status"></p></nav>
+<div><section class="dados"><h2>Antes de embarcar</h2>
+<p>Você precisa de uma conta no GitHub, de um plano pago do Claude ou conta de API e de um provedor de servidores (VPS), que cobra pela máquina. Não precisa saber Docker nem ter domínio.</p>
+<p>Preencha uma vez e os comandos desta página já saem com os seus dados. Eles ficam só neste navegador.</p>
+<div class="campos">
+<label class="campo" for="f-user">Seu usuário do GitHub<input id="f-user" data-v="user" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<label class="campo" for="f-repo">Nome do repositório de teste<input id="f-repo" data-v="repo" autocomplete="off" autocapitalize="off" spellcheck="false"><small>Sugestão: meu-primeiro-agente</small></label>
+<label class="campo" for="f-mail">Seu e-mail<input id="f-mail" data-v="mail" type="email" autocomplete="off" spellcheck="false"></label>
+<label class="campo" for="f-ip">IP do servidor<input id="f-ip" data-v="ip" autocomplete="off" spellcheck="false"><small>Você descobre na parada 1</small></label>
+<label class="campo" for="f-adm">Usuário administrador<input id="f-adm" data-v="adm" autocomplete="off" autocapitalize="off" spellcheck="false"><small>Costuma ser root ou ubuntu; o provedor informa</small></label>
+</div></section><section class="parada" id="p1"><h2><span>1</span>Crie o servidor</h2><p>Vamos começar pela máquina onde o agente vai morar. Primeiro, crie a chave que abre a porta dela. Aperte Enter em todas as perguntas; se ele avisar que a chave já existe, responda <code>n</code> e siga.</p><figure class="cmd pc"><figcaption>No seu computador</figcaption><pre>ssh-keygen -t ed25519</pre></figure><p>Mostre a parte pública da chave e copie a linha inteira:</p><figure class="cmd pc"><figcaption>No seu computador</figcaption><pre>cat ~/.ssh/id_ed25519.pub</pre></figure><p>No painel do seu provedor, crie uma máquina virtual (VPS) assim:</p>
+<div class="scroll"><table><tbody><tr><td>Sistema</td><td>Ubuntu Server 24.04 LTS</td></tr><tr><td>Processador</td><td>2 vCPU</td></tr><tr><td>Memória</td><td>8 GB</td></tr><tr><td>Disco</td><td>40 GB SSD</td></tr><tr><td>Chave SSH</td><td>A linha que você copiou</td></tr></tbody></table></div>
+<p>Quando ela ligar, preencha o IP no quadro acima e entre. Na primeira vez, responda <code>yes</code>:</p><figure class="cmd pc"><figcaption>No seu computador</figcaption><pre>ssh USUARIO-ADM@IP-DO-SERVIDOR</pre></figure><figure class="cmd adm"><figcaption>No servidor, como administrador</figcaption><pre>nproc
+free -h</pre></figure><div class="veja"><b>Você deve ver</b><p style="margin-bottom:0px">O número <code>2</code> e, na linha <code>Mem</code>, um total perto de 8 GB. Você está dentro do servidor.</p></div><label class="feita"><input type="checkbox" id="ok1">Concluí esta parada</label></section><section class="parada" id="p2"><h2><span>2</span>Instale os programas</h2><p>Continue na mesma janela. Primeiro, o básico:</p><figure class="cmd adm"><figcaption>No servidor, como administrador</figcaption><pre>sudo apt update
+sudo apt upgrade -y
+sudo apt install -y ca-certificates curl git gnupg make openssl ufw</pre></figure><p>Agora o Docker, que vai rodar o Multica:</p><figure class="cmd adm"><figcaption>No servidor, como administrador</figcaption><pre>sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+sudo tee /etc/apt/sources.list.d/docker.sources &lt;&lt;EOF
+Types: deb
+URIs: https://download.docker.com/linux/ubuntu
+Suites: $(. /etc/os-release &amp;&amp; echo "$VERSION_CODENAME")
+Components: stable
+Architectures: $(dpkg --print-architecture)
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
+sudo apt update
+sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+sudo usermod -aG docker "$(id -un)"</pre></figure><p>E o GitHub CLI, que o agente usa para ler issues e abrir pull requests:</p><figure class="cmd adm"><figcaption>No servidor, como administrador</figcaption><pre>sudo curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg \
+  -o /etc/apt/keyrings/githubcli-archive-keyring.gpg
+sudo chmod go+r /etc/apt/keyrings/githubcli-archive-keyring.gpg
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" |
+  sudo tee /etc/apt/sources.list.d/github-cli.list
+sudo apt update
+sudo apt install -y gh</pre></figure><p>Feche todas as portas, menos a do SSH:</p><figure class="cmd adm"><figcaption>No servidor, como administrador</figcaption><pre>sudo ufw allow 22/tcp
+sudo ufw --force enable</pre></figure><p>Saia com <code>exit</code>, entre de novo para a permissão do Docker valer, e teste:</p><figure class="cmd adm"><figcaption>No servidor, como administrador</figcaption><pre>docker run --rm hello-world</pre></figure><div class="veja"><b>Você deve ver</b><pre>Hello from Docker!</pre></div><label class="feita"><input type="checkbox" id="ok2">Concluí esta parada</label></section><section class="parada" id="p3"><h2><span>3</span>Crie a conta do agente</h2><p>O agente terá uma conta só dele, sem poder de administrador. Ele vai se chamar <code>multica</code> e usar a mesma chave que você:</p><figure class="cmd adm"><figcaption>No servidor, como administrador</figcaption><pre>sudo adduser --disabled-password --gecos "" multica
+sudo install -d -m 700 -o multica -g multica /home/multica/.ssh
+sudo install -m 600 -o multica -g multica ~/.ssh/authorized_keys /home/multica/.ssh/authorized_keys
+sudo loginctl enable-linger multica</pre></figure><p>Abra uma <b>segunda janela</b> de terminal no seu computador e entre com a conta nova:</p><figure class="cmd pc"><figcaption>No seu computador</figcaption><pre>ssh multica@IP-DO-SERVIDOR</pre></figure><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>whoami</pre></figure><div class="veja"><b>Você deve ver</b><pre>multica</pre></div><p>Deixe as duas janelas abertas. A cor de cada comando mostra em qual delas rodar. O porquê dessa separação está em <a href="explicacao.html#seguranca">como o agente fica contido</a>.</p><label class="feita"><input type="checkbox" id="ok3">Concluí esta parada</label></section><section class="parada" id="p4"><h2><span>4</span>Ligue o Multica</h2><p>Volte à janela do administrador. Baixe o Multica e inicie:</p><figure class="cmd adm"><figcaption>No servidor, como administrador</figcaption><pre>git clone --depth 1 https://github.com/multica-ai/multica.git ~/multica
+cd ~/multica
+make selfhost</pre></figure><div class="veja"><b>Você deve ver</b><p style="margin-bottom:8px">Entre as últimas linhas:</p><pre>✓ Multica is running!</pre></div><p>Permita a entrada só do seu e-mail e aplique:</p><figure class="cmd adm"><figcaption>No servidor, como administrador</figcaption><pre>cd ~/multica
+sed -i 's/^ACCESS_ALLOWED_EMAILS=.*/ACCESS_ALLOWED_EMAILS=voce@example.com/' .env
+docker compose -f docker-compose.selfhost.yml up -d</pre></figure><p>O Multica não está aberto para a internet. Para chegar até ele, abra uma <b>terceira janela</b> e crie um túnel. Ela fica parada, sem mostrar nada; deixe assim:</p><figure class="cmd pc"><figcaption>No seu computador</figcaption><pre>ssh -N -L 3000:localhost:3000 -L 8080:localhost:8080 USUARIO-ADM@IP-DO-SERVIDOR</pre></figure><p>No navegador, acesse <code>http://localhost:3000</code> e informe seu e-mail. O código de entrada aparece no servidor:</p><figure class="cmd adm"><figcaption>No servidor, como administrador</figcaption><pre>cd ~/multica
+docker compose -f docker-compose.selfhost.yml logs backend | grep "Verification code" | tail -1</pre></figure><p>Digite o código e crie seu espaço de trabalho.</p><div class="veja"><b>Você deve ver</b><p style="margin-bottom:0px">O quadro de tarefas do Multica, ainda vazio.</p></div><label class="feita"><input type="checkbox" id="ok4">Concluí esta parada</label></section><section class="parada" id="p5"><h2><span>5</span>Instale o Claude Code</h2><p>Vá para a janela da conta <code>multica</code>. Instale e faça login pelo endereço que ele mostrar:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>mkdir -p ~/.local/bin
+export PATH="$HOME/.local/bin:$PATH"
+curl -fsSL https://claude.ai/install.sh | bash
+claude auth login</pre></figure><p>Peça uma resposta simples:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>claude -p "Responda apenas: ok"</pre></figure><div class="veja"><b>Você deve ver</b><pre>ok</pre></div><label class="feita"><input type="checkbox" id="ok5">Concluí esta parada</label></section><section class="parada" id="p6"><h2><span>6</span>Prepare um projeto de teste</h2><p>No GitHub, <a href="https://github.com/new">crie um repositório</a> com o nome que você preencheu no quadro. Marque <b>Private</b> e <b>Add README</b>.</p>
+<p>Depois, <a href="https://github.com/settings/personal-access-tokens/new">crie um token</a> para o agente:</p>
+<div class="scroll"><table><tbody><tr><td>Expiration</td><td>30 dias</td></tr><tr><td>Repository access</td><td>Only select repositories: só o repositório de teste</td></tr><tr><td>Permissions</td><td>Contents, Issues e Pull requests: <b>Read and write</b></td></tr></tbody></table></div>
+<p>Entre com ele. Na pergunta sobre autenticação, escolha <b>Paste an authentication token</b>:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>gh auth login --hostname github.com --git-protocol https
+gh auth setup-git
+git config --global user.name "Agente"
+git config --global user.email "agente@example.com"</pre></figure><p>Agora crie um programa pequeno, com um teste, e as instruções do projeto:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>gh repo clone SEU-USUARIO/SEU-REPO ~/projeto
+cd ~/projeto
+cat &gt; ola.py &lt;&lt;'EOF'
+def saudacao(nome):
+    return f"Olá, {nome}!"
+
+
+if __name__ == "__main__":
+    print(saudacao("mundo"))
+EOF
+cat &gt; test_ola.py &lt;&lt;'EOF'
+import unittest
+
+from ola import saudacao
+
+
+class TesteSaudacao(unittest.TestCase):
+    def test_usa_o_nome(self):
+        self.assertEqual(saudacao("mundo"), "Olá, mundo!")
+EOF
+cat &gt; CLAUDE.md &lt;&lt;'EOF'
+Projeto em Python 3, sem dependências.
+Rode os testes com: python3 -m unittest
+EOF
+mkdir -p docs/registros
+curl -fsSLo docs/registros/MODELO.md https://raw.githubusercontent.com/paulossjunior/tutorial-agentes-claude/main/modelos/registro-modelo.md
+python3 -m unittest</pre></figure><div class="veja"><b>Você deve ver</b><pre>Ran 1 test in 0.000s
+
+OK</pre></div><p>Envie para o GitHub e crie as etiquetas que organizam a fila:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>cd ~/projeto
+git add . &amp;&amp; git commit -m "Projeto de teste" &amp;&amp; git push
+gh label create agente --force --color F7C92F --description "Na fila do agente"
+gh label create agente-fazendo --force --color 1446C8 --description "Em andamento"
+gh label create agente-feito --force --color 1A7F37 --description "Pull request pronto para revisão"
+gh label create agente-duvida --force --color C8202F --description "Parou e precisa de você"</pre></figure><div class="veja"><b>Você deve ver</b><p style="margin-bottom:0px">No GitHub, os arquivos no repositório e as quatro etiquetas em Issues, Labels.</p></div><label class="feita"><input type="checkbox" id="ok6">Concluí esta parada</label></section><section class="parada" id="p7"><h2><span>7</span>Conecte o servidor ao Multica</h2><p>Com o túnel ainda aberto, instale o programa do Multica e conecte. Abra no navegador o endereço que ele mostrar, aprove e cole o código no terminal:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>export MULTICA_BIN_DIR="$HOME/.local/bin"
+curl -fsSL https://raw.githubusercontent.com/multica-ai/multica/main/scripts/install.sh | bash
+multica setup self-host --remote</pre></figure><p>Faça a conexão voltar sozinha quando o servidor reiniciar e confira:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>multica daemon autostart enable
+multica daemon status
+multica runtime list</pre></figure><div class="veja"><b>Você deve ver</b><p style="margin-bottom:0px"><code>running</code> no estado do daemon e, na lista, uma linha com <code>claude</code> e <code>online</code>.</p></div><p>Copie o <code>ID</code> dessa linha para cá. Ele entra no próximo comando:</p><label class="campo so" for="f-rt">ID do runtime<input id="f-rt" data-v="rt" autocomplete="off" spellcheck="false"></label><label class="feita"><input type="checkbox" id="ok7">Concluí esta parada</label></section><section class="parada" id="p8"><h2><span>8</span>Crie o agente</h2><p>As regras do agente estão em um arquivo pronto. Baixe e leia; são poucas linhas:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>cd ~
+curl -fsSLO https://raw.githubusercontent.com/paulossjunior/tutorial-agentes-claude/main/modelos/agente.md
+cat agente.md</pre></figure><p>Diga ao Multica qual repositório usar e crie o agente:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>cd ~
+multica repo add https://github.com/SEU-USUARIO/SEU-REPO
+multica agent create --name "Dev" --runtime-id ID-DO-RUNTIME \
+  --instructions-file agente.md --max-concurrent-tasks 1 --output table</pre></figure><div class="veja"><b>Você deve ver</b><p style="margin-bottom:8px">A linha começa assim:</p><pre>Agent created: Dev</pre></div><label class="feita"><input type="checkbox" id="ok8">Concluí esta parada</label></section><section class="parada" id="p9"><h2><span>9</span>Faça a primeira tarefa</h2><p>O roteiro diz ao agente o que fazer em cada busca. Baixe já com os seus dados e crie a automação:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>cd ~
+curl -fsSL https://raw.githubusercontent.com/paulossjunior/tutorial-agentes-claude/main/modelos/runbook-periodico.md |
+  sed 's/SEU[-]USUARIO/SEU-USUARIO/g; s/SEU[-]REPO/SEU-REPO/g' &gt; runbook-periodico.md
+multica autopilot create --title "Buscar issues novas" --agent "Dev" \
+  --mode run_only --description "$(cat runbook-periodico.md)" --output table</pre></figure><p>A resposta mostra um código entre parênteses. Copie para cá:</p><label class="campo so" for="f-ap">ID da automação<input id="f-ap" data-v="ap" autocomplete="off" spellcheck="false"></label><p>Escreva seu primeiro pedido e mande o agente buscar agora:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>gh issue create --repo SEU-USUARIO/SEU-REPO --label agente \
+  --title "Cumprimentar pelo nome informado" \
+  --body "Ao rodar python3 ola.py Ana, o programa deve imprimir Olá, Ana! Sem nome, continua imprimindo Olá, mundo! Inclua testes."
+multica autopilot trigger ID-DA-AUTOMACAO --output table</pre></figure><p>Abra a issue no GitHub e acompanhe. A etiqueta muda para <code>agente-fazendo</code> e, no fim, para <code>agente-feito</code>.</p><div class="veja"><b>Você deve ver</b><p style="margin-bottom:0px">Um comentário do agente com o link do pull request. Dentro dele, o código, os testes e um arquivo novo em <code>docs/registros/</code>.</p></div><p>Leia o registro e as mudanças. Se estiver certo, clique em <b>Merge pull request</b>. Você acabou de revisar o trabalho do seu agente.</p><label class="feita"><input type="checkbox" id="ok9">Concluí esta parada</label></section><section class="parada" id="p10"><h2><span>10</span>Ligue o relógio</h2><p>Falta só tirar você do meio. Faça o Multica procurar issues a cada 30 minutos, das 8h às 18h30, de segunda a sexta:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>multica autopilot trigger-add ID-DA-AUTOMACAO \
+  --cron "*/30 8-18 * * 1-5" --timezone America/Sao_Paulo --output table
+multica autopilot trigger-list ID-DA-AUTOMACAO</pre></figure><div class="veja"><b>Você deve ver</b><p style="margin-bottom:0px">Na coluna <code>NEXT_RUN</code>, o horário da próxima busca.</p></div><p>Pronto: crie uma issue, aplique a etiqueta <code>agente</code> e feche o computador. O pull request estará esperando você.</p>
+<p>Cada busca usa um pouco do seu plano, mesmo sem tarefa nova. Quando terminar de estudar, <a href="guias.html#pausar">pause a automação</a>.</p>
+<h3>Para onde ir agora</h3>
+<ul><li>Resolver algo específico, como <a href="guias.html#projeto">usar em um projeto seu</a>: <a href="guias.html">guias</a>.</li><li>Conferir um comando, uma etiqueta ou uma porta: <a href="referencia.html">referência</a>.</li><li>Entender por que funciona assim: <a href="explicacao.html">explicação</a>.</li></ul><label class="feita"><input type="checkbox" id="ok10">Concluí esta parada</label></section></div></main>
+<footer class="rodape"><div class="in"><p>Conferido em 26 de dezembro de 2026. Os comandos vêm da documentação e do código oficiais, mas o fluxo completo ainda não foi executado em um servidor real.</p><p><a href="https://github.com/paulossjunior/tutorial-agentes-claude">Código do site e arquivos de modelo</a></p></div></footer>
+<script src="site.js"></script>
+</body>
+</html>
