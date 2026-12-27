@@ -55,11 +55,24 @@ Conteúdo conferido em 27 de dezembro de 2026. Os programas da equipe foram exec
 
 ## Histórico de mudanças
 
-**Versão atual: 1.5.0.** O número aparece no rodapé do site.
+**Versão atual: 1.6.0.** O número aparece no rodapé do site.
 
 O primeiro número muda quando o caminho do aluno muda e quem já começou precisa refazer algum passo. O segundo, quando entra conteúdo novo. O terceiro, quando só há correções. A 1.0.0 é a primeira versão numerada; as anteriores receberam número depois, a partir dos commits.
 
 Cada item leva ao commit; a [lista completa](https://github.com/paulossjunior/tutorial-agentes-claude/commits/main) está no GitHub.
+
+### 1.6.0: Onde você conversa com a equipe
+
+27 de dezembro de 2026
+
+**Novo**
+
+- [Monte uma equipe](https://paulossjunior.github.io/tutorial-agentes-claude/equipe.html#conversa) compara os cinco caminhos: onde você pede, aprova o plano e pede correção em cada um
+- A parte 3 do CrewAI, do LangChain e do Multica diz onde a conversa acontece e leva à comparação
+
+**Corrigido**
+
+- Monte uma equipe e o roteiro diziam que a equipe no Multica procura issues sozinha. Quem faz isso é o agente único da parada 11; a equipe começa por um cartão no quadro
 
 ### 1.5.0: Migalha de pão e correções da auditoria
 
