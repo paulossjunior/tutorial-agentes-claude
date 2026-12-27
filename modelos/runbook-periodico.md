@@ -10,9 +10,21 @@ conta do GitHub, e é assim que se sabe quem escreveu.
      --limit 200 --json number,createdAt \
      --jq 'sort_by(.createdAt) | .[0].number // empty'
 
-   Se não vier nada, responda "Nenhuma tarefa nova" e encerre a rodada.
+   Se não vier nada, procure uma issue em que SEU-USUARIO comentou depois da
+   sua última resposta:
 
-2. Veja quem aplicou a etiqueta por último:
+   gh issue list --repo SEU-USUARIO/SEU-REPO --state open --limit 200 \
+     --json number,labels,comments --jq '[.[]
+       | select(any(.labels[]; .name=="agente-feito" or .name=="agente-duvida"))
+       | (.comments | map(select(.author.login=="SEU-USUARIO"))) as $c
+       | select($c != [] and ($c[-1].body | startswith("Agente:") | not))
+       | .number] | min // empty'
+
+   Se também não vier nada, responda "Nenhuma tarefa nova" e encerre a rodada.
+   Se o comentário não pedir nada, como um agradecimento, responda nele em uma
+   linha e encerre, sem mexer nas etiquetas nem no código.
+
+2. Se a issue veio pela etiqueta, veja quem a aplicou por último:
 
    gh api repos/SEU-USUARIO/SEU-REPO/issues/N/events --paginate \
      --jq '.[] | select(.event=="labeled" and .label.name=="agente") | .actor.login' |
@@ -51,9 +63,10 @@ conta do GitHub, e é assim que se sabe quem escreveu.
     Se ainda não houver pull request, abra um com `Closes #N`. Se houver, o
     push já o atualiza. Só siga adiante quando `gh pr view agente/issue-N`
     mostrar o pull request com o seu último commit.
-11. Comente na issue: link do pull request, resumo em até cinco linhas,
-    resultado dos testes e o que ficou pendente. Em uma correção, diga também
-    o que mudou em cada ponto pedido.
+11. Leia os comentários da issue de novo. Se SEU-USUARIO pediu algo durante a
+    rodada, atenda também. Depois, comente na issue: link do pull request,
+    resumo em até cinco linhas, resultado dos testes e o que ficou pendente.
+    Em uma correção, diga também o que mudou em cada ponto pedido.
 12. Troque a etiqueta `agente-fazendo` por `agente-feito`.
 
 Se precisar parar (pedido ambíguo, falta de acesso ou erro sem solução):
