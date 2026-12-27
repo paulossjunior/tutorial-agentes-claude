@@ -15,7 +15,7 @@ A documentação segue o [Diátaxis](https://diataxis.fr): uma página para cada
 | Automatize com Multica: [tutorial](https://paulossjunior.github.io/tutorial-agentes-claude/tutorial.html) | Aprender fazendo: de uma máquina virtual no seu computador ao primeiro pull request, em onze paradas, e depois para um [servidor alugado](https://paulossjunior.github.io/tutorial-agentes-claude/servidor.html), com uma [preparação](https://paulossjunior.github.io/tutorial-agentes-claude/preparo.html) para quem nunca usou terminal ou GitHub |
 | Automatize com Multica: [guias](https://paulossjunior.github.io/tutorial-agentes-claude/guias.html) | Resolver: usar em um projeto seu, escrever issues, corrigir entregas, controlar custos, exigir registro, webhook, pausar, atualizar, acompanhar pelo aplicativo do Multica |
 | Automatize com Multica: [referência](https://paulossjunior.github.io/tutorial-agentes-claude/referencia.html) | Consultar: requisitos, portas, etiquetas, horários e comandos |
-| Automatize com Multica: [explicação](https://paulossjunior.github.io/tutorial-agentes-claude/explicacao.html) | Entender: por que funciona assim, segurança e alternativas |
+| Automatize com Multica: [explicação](https://paulossjunior.github.io/tutorial-agentes-claude/explicacao.html) | Entender: desenho animado da arquitetura, por que funciona assim, segurança e alternativas |
 | [Equipe de Agentes](https://paulossjunior.github.io/tutorial-agentes-claude/equipe.html) | Ir além: equipe de nove agentes em CrewAI, LangChain ou Multica, explicada para leigos e com todos os prompts; medição e otimização com OpenTelemetry, LangSmith ou Langfuse, com simulação sem conta e sem custo, e um [guia do Langfuse](https://paulossjunior.github.io/tutorial-agentes-claude/langfuse.html); um [servidor para CrewAI e LangChain](https://paulossjunior.github.io/tutorial-agentes-claude/servidor-equipe.html) que transforma issues em pull requests, com desenho animado da arquitetura; ferramentas com MCP, Code Mode e PTC; padrões de projeto, especificação primeiro e boas práticas |
 
 Os arquivos usados no servidor ficam em `modelos/`:
@@ -43,7 +43,7 @@ Antes de usar, troque `multica.example.com`, `SEU-USUARIO` e `SEU-REPO`. Os coma
 
 ## Editar o site
 
-São páginas HTML sem etapa de build. O tutorial começa em `tutorial.html`, segue de `parada-01.html` a `parada-11.html` e termina em `limpeza.html`. O desenho de `servidor-equipe.html` está em `arquitetura.js` e `arquitetura.css`. O estilo comum está em `site.css`, com valores do [Fluent 2](https://fluent2.microsoft.design) da Microsoft (licença MIT), e o do mapa em `mapa.css`. `site.js` copia comandos, preenche os dados do aluno e guarda o progresso no navegador. As páginas leem os arquivos de `modelos/` na hora; edite só o arquivo.
+São páginas HTML sem etapa de build. O tutorial começa em `tutorial.html`, segue de `parada-01.html` a `parada-11.html` e termina em `limpeza.html`. Os desenhos animados de `servidor-equipe.html` e `explicacao.html` usam `arquitetura.js` e `arquitetura.css`; as peças e as mensagens de cada um estão em `desenho-equipe.js` e `desenho-multica.js`. O estilo comum está em `site.css`, com valores do [Fluent 2](https://fluent2.microsoft.design) da Microsoft (licença MIT), e o do mapa em `mapa.css`. `site.js` copia comandos, preenche os dados do aluno e guarda o progresso no navegador. As páginas leem os arquivos de `modelos/` na hora; edite só o arquivo.
 
 Para ver as mudanças, rode na pasta do projeto e abra `http://localhost:4173`:
 
@@ -55,11 +55,19 @@ Conteúdo conferido em 27 de dezembro de 2026. Os programas da equipe foram exec
 
 ## Histórico de mudanças
 
-**Versão atual: 1.2.0.** O número aparece no rodapé do site.
+**Versão atual: 1.3.0.** O número aparece no rodapé do site.
 
 O primeiro número muda quando o caminho do aluno muda e quem já começou precisa refazer algum passo. O segundo, quando entra conteúdo novo. O terceiro, quando só há correções. A 1.0.0 é a primeira versão numerada; as anteriores receberam número depois, a partir dos commits.
 
 Cada item leva ao commit; a [lista completa](https://github.com/paulossjunior/tutorial-agentes-claude/commits/main) está no GitHub.
+
+### 1.3.0: Desenho do servidor com o Multica
+
+27 de dezembro de 2026
+
+**Novo**
+
+- [O caminho de um pedido](https://paulossjunior.github.io/tutorial-agentes-claude/explicacao.html#desenho): desenho animado da arquitetura com o Multica, com os mesmos elementos do servidor da equipe e 21 exemplos de mensagens. Mostra a conversa pelos comentários da issue
 
 ### 1.2.0: Servidor para CrewAI e LangChain
 
