@@ -16,9 +16,10 @@ class Codigo(BaseModel):
 
 
 class Parecer(BaseModel):
-    aprovado: bool
-    problemas: list[str] = Field(description="Um item por problema. Vazia se aprovado")
+    # O relatório vem antes do veredito: o modelo escreve nesta ordem e decide depois de descrever.
     relatorio: str = Field(description="O que foi conferido e o resultado, em Markdown")
+    problemas: list[str] = Field(description="Um item por problema. Vazia se aprovado")
+    aprovado: bool
 
 
 class Documentos(BaseModel):

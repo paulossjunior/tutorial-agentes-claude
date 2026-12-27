@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11,<3.14"
-# dependencies = ["crewai[anthropic]==1.15.55"]
+# dependencies = ["crewai[anthropic]==1.15.55", "opentelemetry-sdk==1.46.2", "opentelemetry-exporter-otlp-proto-http==1.46.2"]
 # ///
 """Equipe de agentes com CrewAI Flows.
 
@@ -9,30 +9,17 @@ uv run --env-file .env equipe_crewai.py implantar  põe a main no ar
 uv run --env-file .env equipe_crewai.py monitorar  procura falhas e abre issue
 """
 
-import os
 import sys
 from typing import Literal
 
-from crewai import LLM, Agent
 from crewai.flow.flow import Flow, listen, or_, router, start
 from crewai.flow.human_feedback import human_feedback
-from crewai.tools import tool
 from pydantic import BaseModel
 
 import comum
+import rastro
+from agente_crewai import llm, trabalhar
 from formatos import Chamado, Codigo, Documentos, Parecer
-
-llm = LLM(model=f"anthropic/{os.environ.get('MODELO', 'claude-sonnet-5-6')}")
-
-
-def trabalhar(nome, mensagem, formato=None, ferramentas=()):
-    """Cria o agente a partir do arquivo de papel e pede uma entrega."""
-    papel = comum.papel(nome)
-    print(f"\n=== {papel.cargo}")
-    agente = Agent(role=papel.cargo, goal=papel.missao, backstory=papel.regras, llm=llm,
-                   tools=list(ferramentas), max_iter=35)
-    resposta = agente.kickoff(mensagem, response_format=formato)
-    return resposta.pydantic if formato else resposta.raw
 
 
 class Estado(BaseModel):
@@ -121,7 +108,7 @@ class Equipe(Flow[Estado]):
             if requisitar is None:
                 self.state.problemas.append("A aplicação não respondeu em /saude.")
                 return
-            parecer = trabalhar(nome, comum.entrada(**partes), Parecer, [tool("requisitar")(requisitar)])
+            parecer = trabalhar(nome, comum.entrada(**partes), Parecer, [requisitar])
         self.state.pareceres += "\n\n" + comum.entrada(**{nome: parecer.relatorio})
         if not parecer.aprovado:
             self.state.problemas += parecer.problemas or [parecer.relatorio]
@@ -134,6 +121,7 @@ if __name__ == "__main__":
         case ["monitorar"]:
             print(comum.monitorar(lambda texto: trabalhar("devops-monitoramento", texto, Chamado)))
         case [numero] if numero.isdigit():
-            print(Equipe().kickoff(inputs={"numero": int(numero)}))
+            with rastro.trabalho(f"issue-{numero}"):
+                print(Equipe().kickoff(inputs={"numero": int(numero)}))
         case _:
             sys.exit(__doc__)

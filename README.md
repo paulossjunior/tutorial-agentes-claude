@@ -12,7 +12,7 @@ A documentação segue o [Diátaxis](https://diataxis.fr): uma página para cada
 |---|---|
 | [Mapa de estudos](https://paulossjunior.github.io/tutorial-agentes-claude/) | Planejar: sete etapas em 16 semanas, com cursos e documentação oficiais |
 | [Tutorial](https://paulossjunior.github.io/tutorial-agentes-claude/tutorial.html) | Aprender fazendo: do servidor vazio ao primeiro pull request, em onze paradas, com uma [preparação](https://paulossjunior.github.io/tutorial-agentes-claude/preparo.html) para quem nunca usou terminal ou GitHub |
-| [Avançado](https://paulossjunior.github.io/tutorial-agentes-claude/equipe.html) | Ir além: equipe de nove agentes em CrewAI, LangChain ou Multica, padrões de projeto, especificação primeiro e boas práticas |
+| [Avançado](https://paulossjunior.github.io/tutorial-agentes-claude/equipe.html) | Ir além: equipe de nove agentes em CrewAI, LangChain ou Multica, explicada para leigos e com todos os prompts; medição e otimização com OpenTelemetry e LangSmith; padrões de projeto, especificação primeiro e boas práticas |
 | [Guias](https://paulossjunior.github.io/tutorial-agentes-claude/guias.html) | Resolver: usar em um projeto seu, escrever issues, corrigir entregas, controlar custos, exigir registro, webhook, pausar, atualizar |
 | [Referência](https://paulossjunior.github.io/tutorial-agentes-claude/referencia.html) | Consultar: requisitos, portas, etiquetas, horários e comandos |
 | [Explicação](https://paulossjunior.github.io/tutorial-agentes-claude/explicacao.html) | Entender: por que funciona assim, segurança e alternativas |
@@ -29,7 +29,7 @@ Os arquivos usados no servidor ficam em `modelos/`:
 | [`registro-modelo.md`](modelos/registro-modelo.md) | `docs/registros/MODELO.md`, no seu projeto |
 | [`issue-modelo.md`](modelos/issue-modelo.md) | `.github/ISSUE_TEMPLATE/`, no seu projeto |
 | [`exige-registro.yml`](modelos/exige-registro.yml) | `.github/workflows/`, no seu projeto |
-| [`equipe/`](modelos/equipe) | Equipe de agentes: papéis, programas, serviços e contrato do projeto. Copie para `~/equipe`, no servidor |
+| [`equipe/`](modelos/equipe) | Equipe de agentes: prompts, programas, exemplos de resposta, medição, avaliação, serviços e contrato do projeto. Copie para `~/equipe`, no servidor |
 
 Antes de usar, troque `multica.example.com`, `SEU-USUARIO` e `SEU-REPO`. Os comandos do site fazem essa troca.
 

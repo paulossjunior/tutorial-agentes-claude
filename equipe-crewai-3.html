@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Equipe com CrewAI, parte 3 de 4: Ligar a equipe</title>
+<meta name="description" content="Tutorial completo da equipe de agentes com CrewAI, parte 3 de 4: ligar a equipe, com o prompt de cada agente.">
+<script>try{if(localStorage.getItem('tema')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="barra"><nav class="in" aria-label="Principal"><a class="casa" href="index.html">Agentes com Claude</a><a href="index.html">Mapa de estudos</a><a href="tutorial.html">Tutorial</a><a href="equipe.html" aria-current=page>Avançado</a><a href="guias.html">Guias</a><a href="referencia.html">Referência</a><a href="explicacao.html">Explicação</a><button id="tema" type="button">Tema escuro</button></nav></header>
+<div class="in folha tres"><nav class="lado" aria-label="Páginas avançadas"><b><a href="equipe.html">Avançado</a></b><ol><li><a href="equipe.html">Monte uma equipe</a></li><li><a href="equipe-base.html">Do zero</a></li><li><a href="prompts.html">Os nove prompts</a></li><li><a href="equipe-crewai.html">Equipe com CrewAI</a><ol><li><a href="equipe-crewai.html">1. Planejar</a></li><li><a href="equipe-crewai-2.html">2. Construir</a></li><li><a href="equipe-crewai-3.html" aria-current=page>3. Ligar a equipe</a></li><li><a href="equipe-crewai-4.html">4. Pôr no ar e vigiar</a></li></ol></li><li><a href="equipe-langchain.html">Equipe com LangChain</a></li><li><a href="equipe-multica.html">Equipe com Multica</a></li><li><a href="otimizar.html">Otimize e rastreie</a></li><li><a href="padroes.html">Padrões de projeto</a></li><li><a href="especificacao.html">Especificação primeiro</a></li><li><a href="praticas.html">Boas práticas e dicas</a></li></ol></nav><main class="passo"><p class="mig"><a href="equipe.html">Avançado</a> / CrewAI, parte 3 de 4</p><h1>Ligue a equipe com CrewAI</h1><p>Os sete agentes de planejamento e construção já trabalham sozinhos. Falta quem leve o bilhete de uma mesa à outra. No CrewAI, esse mensageiro se chama <b>Flow</b>, "fluxo". Você vai montar um arquivo só, em 6 blocos. Cole na ordem; nada roda até o último.</p><p><b>Nesta página, você vai:</b></p><ul class="metas"><li>Montar o programa da equipe, entendendo cada bloco</li><li>Conferir se colou tudo certo</li><li>Ler e aprovar um plano</li><li>Receber o primeiro pull request da equipe</li></ul><div id="faltam" class="dados" hidden></div><h2 id="s1">Comece pelo estado</h2><p>O <b>estado</b> é a mesa da equipe. Cada agente pega dali o que precisa e deixa ali a sua entrega. É como a sua pasta <code>provas/</code>, só que na memória do computador:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>cat &gt; equipe_crewai.py &lt;&lt;'EOF'
+# /// script
+# requires-python = "&gt;=3.11,&lt;3.14"
+# dependencies = ["crewai[anthropic]==1.15.55", "opentelemetry-sdk==1.46.2", "opentelemetry-exporter-otlp-proto-http==1.46.2"]
+# ///
+"""Equipe de agentes com CrewAI Flows.
+
+uv run --env-file .env equipe_crewai.py 1          da issue 1 ao pull request
+uv run --env-file .env equipe_crewai.py implantar  põe a main no ar
+uv run --env-file .env equipe_crewai.py monitorar  procura falhas e abre issue
+"""
+
+import sys
+from typing import Literal
+
+from crewai.flow.flow import Flow, listen, or_, router, start
+from crewai.flow.human_feedback import human_feedback
+from pydantic import BaseModel
+
+import comum
+import rastro
+from agente_crewai import llm, trabalhar
+from formatos import Chamado, Codigo, Documentos, Parecer
+
+
+class Estado(BaseModel):
+    numero: int = 0
+    pedido: str = ""
+    historias: str = ""
+    analise: str = ""
+    arquitetura: str = ""
+    resumo: str = ""
+    problemas: list[str] = []
+    pareceres: str = ""
+    rodada: int = 0
+
+    def plano(self):
+        return comum.entrada(historias=self.historias, analise=self.analise, arquitetura=self.arquitetura)
+
+
+EOF</pre></figure><p><b>O que cada linha faz:</b></p><table class="stack"><thead><tr><th>Linha</th><th>O que faz</th></tr></thead><tbody><tr><td><code>from crewai.flow.flow import …</code></td><td>Traz as peças que ligam um passo ao outro</td></tr><tr><td><code>from agente_crewai import …</code></td><td>Usa a função <code>trabalhar</code>, que você escreveu na parte 1</td></tr><tr><td><code>class Estado(BaseModel):</code></td><td>Descreve o que cabe na mesa</td></tr><tr><td><code>historias: str = ""</code></td><td>Um espaço para as histórias, que começa vazio</td></tr><tr><td><code>problemas: list[str] = []</code></td><td>Uma lista de problemas, que começa vazia</td></tr><tr><td><code>rodada: int = 0</code></td><td>Quantas vezes o Desenvolvedor já tentou</td></tr><tr><td><code>def plano(self)</code></td><td>Junta histórias, análise e arquitetura em um texto só</td></tr></tbody></table>
+<h2 id="s2">Ligue o planejamento</h2><p>No CrewAI, a etiqueta em cima de cada função diz <b>quando</b> ela roda. Dentro da função está o que você fez à mão: chamar o agente com os documentos certos:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>cat &gt;&gt; equipe_crewai.py &lt;&lt;'EOF'
+class Equipe(Flow[Estado]):
+    @start()
+    def receber(self):
+        self.state.pedido = comum.receber(self.state.numero)
+
+    @listen(or_("receber", "refazer"))
+    def po(self):
+        revisao = self.last_human_feedback.feedback if self.last_human_feedback else ""
+        self.state.historias = trabalhar("po", comum.entrada(
+            pedido=self.state.pedido, plano_anterior=self.state.plano(), resposta_da_revisao=revisao))
+
+    @listen(po)
+    def analista(self):
+        self.state.analise = trabalhar("analista", comum.entrada(
+            pedido=self.state.pedido, historias=self.state.historias))
+
+    @human_feedback(message="Escreva aprovar para seguir, ou diga o que mudar no plano:",
+                    emit=["aprovar", "refazer"], llm=llm, default_outcome="refazer")
+    @listen(analista)
+    def arquiteto(self):
+        self.state.arquitetura = trabalhar("arquiteto", comum.entrada(
+            contrato=comum.contrato(), analise=self.state.analise, codigo_atual=comum.codigo_atual()))
+        return self.state.plano()
+
+EOF</pre></figure><p><b>O que cada linha faz:</b></p><table class="stack"><thead><tr><th>Linha</th><th>O que faz</th></tr></thead><tbody><tr><td><code>@start()</code></td><td>Este é o primeiro passo</td></tr><tr><td><code>@listen(or_("receber", "refazer"))</code></td><td>Roda quando a issue foi recebida <b>ou</b> quando você pediu para refazer</td></tr><tr><td><code>@listen(po)</code></td><td>Roda depois do Product Owner</td></tr><tr><td><code>self.state.historias = trabalhar("po", …)</code></td><td>Chama o agente e deixa a resposta na mesa</td></tr><tr><td><code>@human_feedback(…)</code></td><td>Mostra o plano e espera você escrever</td></tr><tr><td><code>emit=["aprovar", "refazer"]</code></td><td>Os dois caminhos possíveis depois da sua resposta</td></tr><tr><td><code>default_outcome="refazer"</code></td><td>Se você não escrever nada, refaz. Na dúvida, não avança</td></tr></tbody></table><p><b>A pausa também usa o modelo.</b> Se você não escrever exatamente <code>aprovar</code> ou <code>refazer</code>, o CrewAI pergunta ao Claude qual das duas opções combina com a sua frase. O seu texto segue para o Product Owner, que o recebe como "resposta da revisão".</p>
+<h2 id="s3">Ligue o desenvolvimento</h2><p>Aqui aparece a primeira decisão que <b>não</b> é de um agente. Os testes passaram ou não passaram; o programa lê o resultado e escolhe o caminho:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>cat &gt;&gt; equipe_crewai.py &lt;&lt;'EOF'
+    @listen(or_("aprovar", "corrigir"))
+    def desenvolvedor(self):
+        self.state.rodada += 1
+        codigo = trabalhar("desenvolvedor", comum.entrada(
+            contrato=comum.contrato(), plano=self.state.plano(), codigo_atual=comum.codigo_atual(),
+            problemas_para_corrigir="\n".join(self.state.problemas)), Codigo)
+        comum.gravar(codigo)
+        self.state.resumo = codigo.resumo
+
+    @router(desenvolvedor)
+    def testes(self) -&gt; Literal["testado", "corrigir", "desistir"]:
+        passou, saida = comum.testar()
+        self.state.pareceres = comum.entrada(testes_automaticos=saida)
+        self.state.problemas = [] if passou else [saida]
+        return "testado" if passou else self.nova_rodada()
+
+EOF</pre></figure><p><b>O que cada linha faz:</b></p><table class="stack"><thead><tr><th>Linha</th><th>O que faz</th></tr></thead><tbody><tr><td><code>@listen(or_("aprovar", "corrigir"))</code></td><td>O Desenvolvedor trabalha quando você aprova, e de novo a cada correção</td></tr><tr><td><code>self.state.rodada += 1</code></td><td>Conta mais uma tentativa</td></tr><tr><td><code>comum.gravar(codigo)</code></td><td>Grava os arquivos. Recusa qualquer nome fora do contrato</td></tr><tr><td><code>@router(desenvolvedor)</code></td><td>Depois dele, escolhe um caminho</td></tr><tr><td><code>passou, saida = comum.testar()</code></td><td>Roda os testes de verdade</td></tr><tr><td><code>return "testado" if passou else …</code></td><td>Passou: segue. Falhou: nova rodada</td></tr></tbody></table>
+<h2 id="s4">Ligue os testers</h2><p>Um depois do outro. O segundo roda mesmo que o primeiro ache problemas, para a lista ir completa ao Desenvolvedor:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>cat &gt;&gt; equipe_crewai.py &lt;&lt;'EOF'
+    @listen("testado")
+    def tester(self):
+        self.conferir("tester", plano=self.state.plano())
+
+    @listen(tester)
+    def pentester(self):
+        self.conferir("pentester", arquitetura=self.state.arquitetura, codigo=comum.codigo_atual())
+
+    @router(pentester)
+    def decidir(self) -&gt; Literal["documentar", "corrigir", "desistir"]:
+        return self.nova_rodada() if self.state.problemas else "documentar"
+
+EOF</pre></figure><p><b>O que cada linha faz:</b></p><table class="stack"><thead><tr><th>Linha</th><th>O que faz</th></tr></thead><tbody><tr><td><code>self.conferir("tester", …)</code></td><td>Liga a cópia de teste, chama o agente e guarda o parecer. Esta função vem no próximo bloco</td></tr><tr><td><code>@router(pentester)</code></td><td>Depois do segundo, decide</td></tr><tr><td><code>self.nova_rodada() if self.state.problemas else "documentar"</code></td><td>Há problemas: corrige. Não há: documenta</td></tr></tbody></table>
+<h2 id="s5">Ligue a documentação e o freio</h2><p>Com tudo aprovado, o Documentador escreve e o programa abre o pull request. O <b>freio</b> está em <code>nova_rodada</code>: depois de três tentativas, a equipe para e mostra o que falta, em vez de gastar sem fim:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>cat &gt;&gt; equipe_crewai.py &lt;&lt;'EOF'
+    @listen("documentar")
+    def documentador(self):
+        docs = trabalhar("documentador", comum.entrada(
+            pedido=self.state.pedido, plano=self.state.plano(), resumo=self.state.resumo,
+            codigo=comum.codigo_atual(), pareceres=self.state.pareceres), Documentos)
+        return comum.publicar(self.state.numero, docs.readme, docs.registro, self.state.plano())
+
+    @listen("desistir")
+    def parar(self):
+        return "Parei depois de três rodadas. Falta resolver:\n- " + "\n- ".join(self.state.problemas)
+
+    def nova_rodada(self):
+        return "corrigir" if self.state.rodada &lt; comum.RODADAS else "desistir"
+
+    def conferir(self, nome, **partes):
+        with comum.copia_de_teste() as requisitar:
+            if requisitar is None:
+                self.state.problemas.append("A aplicação não respondeu em /saude.")
+                return
+            parecer = trabalhar(nome, comum.entrada(**partes), Parecer, [requisitar])
+        self.state.pareceres += "\n\n" + comum.entrada(**{nome: parecer.relatorio})
+        if not parecer.aprovado:
+            self.state.problemas += parecer.problemas or [parecer.relatorio]
+
+
+EOF</pre></figure><p><b>O que cada linha faz:</b></p><table class="stack"><thead><tr><th>Linha</th><th>O que faz</th></tr></thead><tbody><tr><td><code>return comum.publicar(…)</code></td><td>Salva os documentos, envia a branch e abre o pull request. Nunca faz o merge</td></tr><tr><td><code>@listen("desistir")</code></td><td>O que fazer quando as tentativas acabam</td></tr><tr><td><code>comum.RODADAS</code></td><td>O número 3, definido em <code>comum.py</code></td></tr><tr><td><code>with comum.copia_de_teste() as requisitar:</code></td><td>Liga a cópia, usa e desliga no fim, mesmo se der erro</td></tr></tbody></table>
+<h2 id="s6">Escreva a entrada</h2><p>Por fim, o que acontece quando você chama o programa. O <code>match</code> compara o que você escreveu depois do nome do arquivo:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>cat &gt;&gt; equipe_crewai.py &lt;&lt;'EOF'
+if __name__ == "__main__":
+    match sys.argv[1:]:
+        case ["implantar"]:
+            print(comum.implantar(lambda texto: trabalhar("devops-deploy", texto, Parecer)))
+        case ["monitorar"]:
+            print(comum.monitorar(lambda texto: trabalhar("devops-monitoramento", texto, Chamado)))
+        case [numero] if numero.isdigit():
+            with rastro.trabalho(f"issue-{numero}"):
+                print(Equipe().kickoff(inputs={"numero": int(numero)}))
+        case _:
+            sys.exit(__doc__)
+EOF</pre></figure><p><b>O que cada linha faz:</b></p><table class="stack"><thead><tr><th>Linha</th><th>O que faz</th></tr></thead><tbody><tr><td><code>case ["implantar"]</code></td><td>Põe a versão aceita no ar. É a parte 4</td></tr><tr><td><code>case ["monitorar"]</code></td><td>Procura falhas. Também é a parte 4</td></tr><tr><td><code>case [numero] if numero.isdigit()</code></td><td>Se for um número, leva essa issue ao pull request</td></tr><tr><td><code>case _</code></td><td>Qualquer outra coisa: mostra as instruções</td></tr></tbody></table>
+<h2 id="s7">Confira o arquivo</h2><p>Compare o seu arquivo com o do curso. O <code>diff</code> mostra diferenças; se não houver nenhuma, o comando escreve "igual":</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>cd ~/equipe
+diff equipe_crewai.py ~/curso/modelos/equipe/equipe_crewai.py &amp;&amp; echo igual</pre></figure><div class="veja"><b>Você deve ver</b><p><code>igual</code></p></div><p>Se aparecerem diferenças, um bloco foi colado duas vezes ou ficou de fora. Volte ao primeiro bloco, que recomeça o arquivo do zero. Ou copie o pronto: <code>cp ~/curso/modelos/equipe/equipe_crewai.py .</code></p>
+<h2 id="s8">Crie o pedido no GitHub</h2><p>A equipe parte de uma issue, como no tutorial principal:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>cd ~/equipe/mural
+gh issue create --title "Criar o mural de recados" --body "Quero uma página com um campo de texto e um botão. O recado aparece no topo da lista, para todos. Recado vazio ou com mais de 280 letras é recusado, com um aviso."</pre></figure><div class="veja"><b>Você deve ver</b><p>Um endereço que termina em <code>/issues/1</code>. Esse <b>1</b> é o número da issue. Se o seu for outro, troque nos próximos comandos.</p></div>
+<h2 id="s9">Faça a primeira entrega</h2><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>tmux new -s equipe
+cd ~/equipe
+uv run --env-file .env equipe_crewai.py 1</pre></figure><p>O <code>tmux</code> abre uma janela que continua viva no servidor mesmo que a sua internet caia. Para voltar a ela depois de uma queda, entre de novo e use <code>tmux attach -t equipe</code>. Para fechar, no fim, escreva <code>exit</code>.</p><p>Se ele perguntar sobre rastreamento (<i>traces</i>), responda <code>n</code>. Depois do Arquiteto, o plano aparece e o programa espera.</p><ol class="passos"><li><p>Leia os critérios de aceite, de CA1 em diante. Eles descrevem o que você quer?</p></li><li><p>Confira o que ficou fora. Faz falta?</p></li><li><p>Se está bom, escreva <code>aprovar</code> e aperte Enter. Se não, escreva o que mudar, como "mostre também a hora de cada recado", e leia o plano novo.</p></li></ol><div class="veja"><b>Você deve ver</b><p>Os cargos em sequência e, no fim, o endereço do pull request.</p></div><p>A equipe chama pelo menos oito vezes o modelo, e algumas respostas são longas. Espere vários minutos, sem se assustar com o silêncio.</p><p><b>Se der errado:</b></p><table class="stack"><thead><tr><th>O que aparece</th><th>O que fazer</th></tr></thead><tbody><tr><td><code>Há mudanças sem commit</code></td><td>Sobrou algo do treino. Rode <code>cd ~/equipe/mural</code> e refaça "Guarde o treino", da parte 2</td></tr><tr><td><code>Falhou: gh issue view</code></td><td>O número está errado, ou o token não alcança o repositório. Teste com <code>cd ~/equipe/mural &amp;&amp; gh issue list</code></td></tr><tr><td><code>Falhou: git push</code></td><td>O token não pode escrever. Volte ao passo do token em <a href="equipe.html#s4">Prepare o projeto</a></td></tr><tr><td><code>Parei depois de três rodadas</code></td><td>Leia o que falta. Quase sempre, um critério do plano está confuso. Reescreva a issue e rode de novo</td></tr><tr><td><code>rate_limit_error</code> ou <code>overloaded_error</code></td><td>A API está ocupada ou você atingiu um limite. Espere alguns minutos e repita</td></tr></tbody></table>
+<h2 id="s10">Revise e aceite</h2><p>No GitHub, abra o pull request e leia como na <a href="parada-10.html">parada 10</a>:</p><ol class="passos"><li><p>Comece pelo registro, em <code>docs/registros</code>. Ele conta o que mudou, por quê e o que ficou pendente.</p></li><li><p>Veja as pendências. Alguma impede o uso?</p></li><li><p>Olhe os testes em <code>test_app.py</code>. Há um para cada critério, de CA1 em diante?</p></li><li><p>Se está certo, selecione <b>Merge pull request</b>.</p></li></ol><p>Para pedir uma correção, escreva um comentário no pull request e rode a equipe de novo com o mesmo número. O programa lê só os comentários feitos por você, para que um estranho não dê ordens aos seus agentes.</p><div class="vai"><a class="botao" href="equipe-crewai-2.html">Anterior</a><a class="botao pri" href="equipe-crewai-4.html">Próxima: Pôr no ar e vigiar</a></div></main><nav class="toc" aria-label="Nesta página"><b>Nesta página</b><a href="#s1">Comece pelo estado</a><a href="#s2">Ligue o planejamento</a><a href="#s3">Ligue o desenvolvimento</a><a href="#s4">Ligue os testers</a><a href="#s5">Ligue a documentação e o freio</a><a href="#s6">Escreva a entrada</a><a href="#s7">Confira o arquivo</a><a href="#s8">Crie o pedido no GitHub</a><a href="#s9">Faça a primeira entrega</a><a href="#s10">Revise e aceite</a></nav></div>
+<footer class="rodape"><div class="in"><p>Conferido em 27 de dezembro de 2026. Os comandos vêm da documentação e do código oficiais, mas o fluxo completo ainda não foi executado em um servidor real.</p><p><a href="https://github.com/paulossjunior/tutorial-agentes-claude">Código do site e arquivos de modelo</a></p></div></footer>
+<script src="site.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11,<3.14"
-# dependencies = ["langgraph==1.3.6", "langgraph-checkpoint-sqlite==3.2.0", "langchain==1.7.1", "langchain-anthropic==1.9.3"]
+# dependencies = ["langgraph==1.3.6", "langgraph-checkpoint-sqlite==3.2.0", "langchain==1.7.1", "langchain-anthropic==1.9.3", "opentelemetry-sdk==1.46.2", "opentelemetry-exporter-otlp-proto-http==1.46.2"]
 # ///
 """Equipe de agentes com LangChain e LangGraph.
 
@@ -12,28 +12,17 @@ uv run --env-file .env equipe_langgraph.py monitorar         procura falhas e ab
 """
 
 import operator
-import os
 import sys
 from typing import Annotated, Literal, TypedDict
 
-from langchain.agents import create_agent
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, interrupt
 
 import comum
+import rastro
+from agente_langchain import trabalhar
 from formatos import Chamado, Codigo, Documentos, Parecer
-
-MODELO = f"anthropic:{os.environ.get('MODELO', 'claude-sonnet-5-6')}"
-
-
-def trabalhar(nome, mensagem, formato=None, ferramentas=()):
-    """Cria o agente a partir do arquivo de papel e pede uma entrega."""
-    papel = comum.papel(nome)
-    print(f"\n=== {papel.cargo}")
-    agente = create_agent(MODELO, tools=list(ferramentas), system_prompt=papel.texto, response_format=formato)
-    resposta = agente.invoke({"messages": [("user", mensagem)]}, {"recursion_limit": 80})
-    return resposta["structured_response"] if formato else resposta["messages"][-1].text
 
 
 class Estado(TypedDict, total=False):
@@ -179,6 +168,7 @@ if __name__ == "__main__":
         case ["monitorar"]:
             print(comum.monitorar(lambda texto: trabalhar("devops-monitoramento", texto, Chamado)))
         case [numero, *resposta] if numero.isdigit():
-            print(executar(int(numero), " ".join(resposta)))
+            with rastro.trabalho(f"issue-{numero}"):
+                print(executar(int(numero), " ".join(resposta)))
         case _:
             sys.exit(__doc__)

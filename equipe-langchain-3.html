@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Equipe com LangChain, parte 3 de 4: Ligar a equipe</title>
+<meta name="description" content="Tutorial completo da equipe de agentes com LangChain, parte 3 de 4: ligar a equipe, com o prompt de cada agente.">
+<script>try{if(localStorage.getItem('tema')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="barra"><nav class="in" aria-label="Principal"><a class="casa" href="index.html">Agentes com Claude</a><a href="index.html">Mapa de estudos</a><a href="tutorial.html">Tutorial</a><a href="equipe.html" aria-current=page>Avançado</a><a href="guias.html">Guias</a><a href="referencia.html">Referência</a><a href="explicacao.html">Explicação</a><button id="tema" type="button">Tema escuro</button></nav></header>
+<div class="in folha tres"><nav class="lado" aria-label="Páginas avançadas"><b><a href="equipe.html">Avançado</a></b><ol><li><a href="equipe.html">Monte uma equipe</a></li><li><a href="equipe-base.html">Do zero</a></li><li><a href="prompts.html">Os nove prompts</a></li><li><a href="equipe-crewai.html">Equipe com CrewAI</a></li><li><a href="equipe-langchain.html">Equipe com LangChain</a><ol><li><a href="equipe-langchain.html">1. Planejar</a></li><li><a href="equipe-langchain-2.html">2. Construir</a></li><li><a href="equipe-langchain-3.html" aria-current=page>3. Ligar a equipe</a></li><li><a href="equipe-langchain-4.html">4. Pôr no ar e vigiar</a></li></ol></li><li><a href="equipe-multica.html">Equipe com Multica</a></li><li><a href="otimizar.html">Otimize e rastreie</a></li><li><a href="padroes.html">Padrões de projeto</a></li><li><a href="especificacao.html">Especificação primeiro</a></li><li><a href="praticas.html">Boas práticas e dicas</a></li></ol></nav><main class="passo"><p class="mig"><a href="equipe.html">Avançado</a> / LangChain, parte 3 de 4</p><h1>Ligue a equipe com LangChain</h1><p>Os sete agentes de planejamento e construção já trabalham sozinhos. Falta quem leve o bilhete de uma mesa à outra. No LangChain, esse mensageiro é uma segunda biblioteca, o <b>LangGraph</b>. Você vai montar um arquivo só, em 7 blocos. Cole na ordem; nada roda até o último.</p><p><b>Nesta página, você vai:</b></p><ul class="metas"><li>Montar o programa da equipe, entendendo cada bloco</li><li>Conferir se colou tudo certo</li><li>Ler e aprovar um plano</li><li>Receber o primeiro pull request da equipe</li></ul><div id="faltam" class="dados" hidden></div><h2 id="s1">Comece pelo estado</h2><p>O <b>estado</b> é a mesa da equipe. Cada agente pega dali o que precisa e deixa ali a sua entrega. É como a sua pasta <code>provas/</code>, só que dentro do programa:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>cat &gt; equipe_langgraph.py &lt;&lt;'EOF'
+# /// script
+# requires-python = "&gt;=3.11,&lt;3.14"
+# dependencies = ["langgraph==1.3.6", "langgraph-checkpoint-sqlite==3.2.0", "langchain==1.7.1", "langchain-anthropic==1.9.3", "opentelemetry-sdk==1.46.2", "opentelemetry-exporter-otlp-proto-http==1.46.2"]
+# ///
+"""Equipe de agentes com LangChain e LangGraph.
+
+uv run --env-file .env equipe_langgraph.py 1                 escreve o plano da issue 1 e espera você
+uv run --env-file .env equipe_langgraph.py 1 aprovar         segue até o pull request
+uv run --env-file .env equipe_langgraph.py 1 "mude isto"     refaz o plano
+uv run --env-file .env equipe_langgraph.py implantar         põe a main no ar
+uv run --env-file .env equipe_langgraph.py monitorar         procura falhas e abre issue
+"""
+
+import operator
+import sys
+from typing import Annotated, Literal, TypedDict
+
+from langgraph.checkpoint.sqlite import SqliteSaver
+from langgraph.graph import END, START, StateGraph
+from langgraph.types import Command, interrupt
+
+import comum
+import rastro
+from agente_langchain import trabalhar
+from formatos import Chamado, Codigo, Documentos, Parecer
+
+
+class Estado(TypedDict, total=False):
+    numero: int
+    pedido: str
+    revisao: str
+    historias: str
+    analise: str
+    arquitetura: str
+    resumo: str
+    rodada: int
+    testes: str
+    problemas: list[str]
+    pareceres: Annotated[list[dict], operator.add]
+    resultado: str
+
+
+def plano(e):
+    return comum.entrada(historias=e.get("historias"), analise=e.get("analise"), arquitetura=e.get("arquitetura"))
+
+
+EOF</pre></figure><p><b>O que cada linha faz:</b></p><table class="stack"><thead><tr><th>Linha</th><th>O que faz</th></tr></thead><tbody><tr><td><code>from langgraph… import …</code></td><td>Traz as peças que ligam um passo ao outro</td></tr><tr><td><code>from agente_langchain import trabalhar</code></td><td>Usa a função que você escreveu na parte 1</td></tr><tr><td><code>class Estado(TypedDict, …)</code></td><td>Descreve o que cabe na mesa</td></tr><tr><td><code>historias: str</code></td><td>Um espaço para as histórias, em texto</td></tr><tr><td><code>pareceres: Annotated[…, operator.add]</code></td><td>Um espaço em que cada novo parecer é <b>somado</b>, e não trocado. Assim, os dois testers escrevem ao mesmo tempo sem um apagar o outro</td></tr><tr><td><code>def plano(e)</code></td><td>Junta histórias, análise e arquitetura em um texto só</td></tr></tbody></table>
+<h2 id="s2">Escreva o planejamento</h2><p>Cada passo é uma função que recebe a mesa, <code>e</code>, e devolve só o que mudou. Dentro dela está o que você fez à mão: chamar o agente com os documentos certos:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>cat &gt;&gt; equipe_langgraph.py &lt;&lt;'EOF'
+def receber(e):
+    return {"pedido": comum.receber(e["numero"]), "rodada": 0, "problemas": []}
+
+
+def po(e):
+    return {"historias": trabalhar("po", comum.entrada(
+        pedido=e["pedido"], plano_anterior=plano(e), resposta_da_revisao=e.get("revisao")))}
+
+
+def analista(e):
+    return {"analise": trabalhar("analista", comum.entrada(pedido=e["pedido"], historias=e["historias"]))}
+
+
+def arquiteto(e):
+    return {"arquitetura": trabalhar("arquiteto", comum.entrada(
+        contrato=comum.contrato(), analise=e["analise"], codigo_atual=comum.codigo_atual()))}
+
+
+def aprovacao(e) -&gt; Command[Literal["desenvolvedor", "po"]]:
+    resposta = interrupt(plano(e))
+    if resposta == "aprovar":
+        return Command(goto="desenvolvedor")
+    return Command(goto="po", update={"revisao": resposta})
+
+
+EOF</pre></figure><p><b>O que cada linha faz:</b></p><table class="stack"><thead><tr><th>Linha</th><th>O que faz</th></tr></thead><tbody><tr><td><code>def receber(e)</code></td><td>Lê a issue e prepara a branch</td></tr><tr><td><code>return {"historias": trabalhar("po", …)}</code></td><td>Chama o agente e deixa a resposta na mesa</td></tr><tr><td><code>resposta = interrupt(plano(e))</code></td><td>Mostra o plano, salva tudo e encerra o programa. Quando você responder, ele continua desta linha</td></tr><tr><td><code>Command(goto="desenvolvedor")</code></td><td>Você aprovou: segue</td></tr><tr><td><code>Command(goto="po", update={"revisao": resposta})</code></td><td>Você escreveu outra coisa: volta ao Product Owner, com o seu texto</td></tr></tbody></table>
+<h2 id="s3">Escreva o desenvolvimento</h2><p>Aqui aparece a primeira decisão que <b>não</b> é de um agente. Os testes passaram ou não passaram; o programa lê o resultado e escolhe o caminho:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>cat &gt;&gt; equipe_langgraph.py &lt;&lt;'EOF'
+def desenvolvedor(e):
+    codigo = trabalhar("desenvolvedor", comum.entrada(
+        contrato=comum.contrato(), plano=plano(e), codigo_atual=comum.codigo_atual(),
+        problemas_para_corrigir="\n".join(e["problemas"])), Codigo)
+    comum.gravar(codigo)
+    return {"resumo": codigo.resumo, "rodada": e["rodada"] + 1}
+
+
+def testes(e) -&gt; Command[Literal["tester", "pentester", "desenvolvedor", "parar"]]:
+    passou, saida = comum.testar()
+    if passou:
+        return Command(goto=["tester", "pentester"], update={"testes": saida, "problemas": []})
+    return Command(goto=nova_rodada(e), update={"testes": saida, "problemas": [saida]})
+
+
+def nova_rodada(e):
+    return "desenvolvedor" if e["rodada"] &lt; comum.RODADAS else "parar"
+
+
+def conferir(e, nome, **partes):
+    with comum.copia_de_teste() as requisitar:
+        if requisitar is None:
+            parecer = Parecer(aprovado=False, problemas=["A aplicação não respondeu em /saude."], relatorio="Não rodou.")
+        else:
+            parecer = trabalhar(nome, comum.entrada(**partes), Parecer, [requisitar])
+    return {"pareceres": [{"rodada": e["rodada"], "nome": nome, **parecer.model_dump()}]}
+
+
+EOF</pre></figure><p><b>O que cada linha faz:</b></p><table class="stack"><thead><tr><th>Linha</th><th>O que faz</th></tr></thead><tbody><tr><td><code>comum.gravar(codigo)</code></td><td>Grava os arquivos. Recusa qualquer nome fora do contrato</td></tr><tr><td><code>"rodada": e["rodada"] + 1</code></td><td>Conta mais uma tentativa</td></tr><tr><td><code>passou, saida = comum.testar()</code></td><td>Roda os testes de verdade</td></tr><tr><td><code>goto=["tester", "pentester"]</code></td><td>Com dois nomes, os dois começam juntos</td></tr><tr><td><code>def nova_rodada(e)</code></td><td>O freio: depois de três tentativas, para, em vez de gastar sem fim</td></tr><tr><td><code>with comum.copia_de_teste() as requisitar:</code></td><td>Liga a cópia, usa e desliga no fim, mesmo se der erro</td></tr></tbody></table>
+<h2 id="s4">Escreva os testers</h2><p>Cada um tem a própria cópia de teste. Depois, <code>decidir</code> lê os dois pareceres:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>cat &gt;&gt; equipe_langgraph.py &lt;&lt;'EOF'
+def tester(e):
+    return conferir(e, "tester", plano=plano(e))
+
+
+def pentester(e):
+    return conferir(e, "pentester", arquitetura=e["arquitetura"], codigo=comum.codigo_atual())
+
+
+def desta_rodada(e):
+    return [p for p in e["pareceres"] if p["rodada"] == e["rodada"]]
+
+
+def decidir(e) -&gt; Command[Literal["documentador", "desenvolvedor", "parar"]]:
+    problemas = [x for p in desta_rodada(e) if not p["aprovado"] for x in p["problemas"] or [p["relatorio"]]]
+    return Command(goto=nova_rodada(e) if problemas else "documentador", update={"problemas": problemas})
+
+
+EOF</pre></figure><p><b>O que cada linha faz:</b></p><table class="stack"><thead><tr><th>Linha</th><th>O que faz</th></tr></thead><tbody><tr><td><code>def desta_rodada(e)</code></td><td>Separa só os pareceres da tentativa atual. Os antigos continuam guardados</td></tr><tr><td><code>problemas = […]</code></td><td>Junta os problemas dos dois em uma lista</td></tr><tr><td><code>nova_rodada(e) if problemas else "documentador"</code></td><td>Há problemas: corrige. Não há: documenta</td></tr></tbody></table>
+<h2 id="s5">Escreva a documentação</h2><p>Com tudo aprovado, o Documentador escreve e o programa abre o pull request:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>cat &gt;&gt; equipe_langgraph.py &lt;&lt;'EOF'
+def documentador(e):
+    pareceres = comum.entrada(testes_automaticos=e["testes"], **{p["nome"]: p["relatorio"] for p in desta_rodada(e)})
+    docs = trabalhar("documentador", comum.entrada(
+        pedido=e["pedido"], plano=plano(e), resumo=e["resumo"], codigo=comum.codigo_atual(),
+        pareceres=pareceres), Documentos)
+    return {"resultado": comum.publicar(e["numero"], docs.readme, docs.registro, plano(e))}
+
+
+def parar(e):
+    return {"resultado": "Parei depois de três rodadas. Falta resolver:\n- " + "\n- ".join(e["problemas"])}
+
+
+EOF</pre></figure><p><b>O que cada linha faz:</b></p><table class="stack"><thead><tr><th>Linha</th><th>O que faz</th></tr></thead><tbody><tr><td><code>comum.publicar(…)</code></td><td>Salva os documentos, envia a branch e abre o pull request. Nunca faz o merge</td></tr><tr><td><code>def parar(e)</code></td><td>O que fazer quando as tentativas acabam: mostra o que falta</td></tr></tbody></table>
+<h2 id="s6">Monte o grafo</h2><p>As funções existem, mas ninguém disse quem vem depois de quem. Um <b>grafo</b> é um desenho de bolinhas ligadas por setas. Cada bolinha é um passo, <code>node</code>, e cada seta, uma passagem, <code>edge</code>:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>cat &gt;&gt; equipe_langgraph.py &lt;&lt;'EOF'
+def montar(memoria):
+    g = StateGraph(Estado)
+    for no in (receber, po, analista, arquiteto, aprovacao, desenvolvedor, testes, tester, pentester, documentador, parar):
+        g.add_node(no.__name__, no)
+    g.add_node("decidir", decidir, defer=True)  # espera os dois testers
+    g.add_edge(START, "receber")
+    g.add_edge("receber", "po")
+    g.add_edge("po", "analista")
+    g.add_edge("analista", "arquiteto")
+    g.add_edge("arquiteto", "aprovacao")
+    g.add_edge("desenvolvedor", "testes")
+    g.add_edge("tester", "decidir")
+    g.add_edge("pentester", "decidir")
+    g.add_edge("documentador", END)
+    g.add_edge("parar", END)
+    return g.compile(checkpointer=memoria)
+
+
+EOF</pre></figure><p><b>O que cada linha faz:</b></p><table class="stack"><thead><tr><th>Linha</th><th>O que faz</th></tr></thead><tbody><tr><td><code>g.add_node(…)</code></td><td>Põe uma bolinha no desenho</td></tr><tr><td><code>g.add_edge("po", "analista")</code></td><td>Uma seta: depois do Product Owner, o Analista</td></tr><tr><td><code>defer=True</code></td><td><code>decidir</code> espera os dois testers terminarem</td></tr><tr><td><code>START, END</code></td><td>Onde começa e onde acaba</td></tr><tr><td><code>g.compile(checkpointer=memoria)</code></td><td>Fecha o desenho e liga a memória, que salva a mesa a cada passo</td></tr></tbody></table><p>Os passos que escolhem o caminho, como <code>testes</code>, não têm seta de saída: eles dizem o próximo com <code>goto</code>.</p>
+<h2 id="s7">Escreva a entrada</h2><p>Por fim, o que acontece quando você chama o programa. A mesa de cada issue fica no arquivo <code>memoria.db</code>. Por isso, você pode ler o plano hoje e aprovar amanhã:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>cat &gt;&gt; equipe_langgraph.py &lt;&lt;'EOF'
+def executar(numero, resposta=None):
+    config = {"configurable": {"thread_id": f"issue-{numero}"}}
+    with SqliteSaver.from_conn_string(str(comum.AQUI / "memoria.db")) as memoria:
+        equipe = montar(memoria)
+        esperando = "aprovacao" in equipe.get_state(config).next
+        if resposta and not esperando:
+            sys.exit(f"A issue {numero} não está esperando aprovação.")
+        if esperando and not resposta:
+            sys.exit(f"A issue {numero} já tem um plano. Responda aprovar, ou diga o que mudar.")
+        if not resposta:
+            memoria.delete_thread(f"issue-{numero}")
+        saida = equipe.invoke(Command(resume=resposta) if resposta else {"numero": numero}, config)
+    if parada := saida.get("__interrupt__"):
+        return f"{parada[0].value}\n\nPara seguir, repita o comando com aprovar no fim, ou com o que mudar."
+    return saida["resultado"]
+
+
+if __name__ == "__main__":
+    match sys.argv[1:]:
+        case ["implantar"]:
+            print(comum.implantar(lambda texto: trabalhar("devops-deploy", texto, Parecer)))
+        case ["monitorar"]:
+            print(comum.monitorar(lambda texto: trabalhar("devops-monitoramento", texto, Chamado)))
+        case [numero, *resposta] if numero.isdigit():
+            with rastro.trabalho(f"issue-{numero}"):
+                print(executar(int(numero), " ".join(resposta)))
+        case _:
+            sys.exit(__doc__)
+EOF</pre></figure><p><b>O que cada linha faz:</b></p><table class="stack"><thead><tr><th>Linha</th><th>O que faz</th></tr></thead><tbody><tr><td><code>"thread_id": f"issue-{numero}"</code></td><td>O nome da gaveta em que a memória desta issue fica guardada</td></tr><tr><td><code>esperando = …</code></td><td>Descobre se esta issue já tem um plano à sua espera</td></tr><tr><td><code>Command(resume=resposta)</code></td><td>Continua de onde parou, com a sua resposta</td></tr><tr><td><code>case ["implantar"], case ["monitorar"]</code></td><td>Os dois DevOps, na parte 4</td></tr><tr><td><code>case [numero, *resposta]</code></td><td>Um número e, se houver, a sua resposta</td></tr></tbody></table>
+<h2 id="s8">Confira o arquivo</h2><p>Compare o seu arquivo com o do curso. O <code>diff</code> mostra diferenças; se não houver nenhuma, o comando escreve "igual":</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>cd ~/equipe
+diff equipe_langgraph.py ~/curso/modelos/equipe/equipe_langgraph.py &amp;&amp; echo igual</pre></figure><div class="veja"><b>Você deve ver</b><p><code>igual</code></p></div><p>Se aparecerem diferenças, um bloco foi colado duas vezes ou ficou de fora. Volte ao primeiro bloco, que recomeça o arquivo do zero. Ou copie o pronto: <code>cp ~/curso/modelos/equipe/equipe_langgraph.py .</code></p>
+<h2 id="s9">Crie o pedido no GitHub</h2><p>A equipe parte de uma issue, como no tutorial principal:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>cd ~/equipe/mural
+gh issue create --title "Criar o mural de recados" --body "Quero uma página com um campo de texto e um botão. O recado aparece no topo da lista, para todos. Recado vazio ou com mais de 280 letras é recusado, com um aviso."</pre></figure><div class="veja"><b>Você deve ver</b><p>Um endereço que termina em <code>/issues/1</code>. Esse <b>1</b> é o número da issue. Se o seu for outro, troque nos próximos comandos.</p></div>
+<h2 id="s10">Faça a primeira entrega</h2><p>Peça o plano:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>cd ~/equipe
+uv run --env-file .env equipe_langgraph.py 1</pre></figure><div class="veja"><b>Você deve ver</b><p>Histórias, análise e arquitetura. O programa termina e devolve o terminal. A issue está guardada, à sua espera.</p></div><ol class="passos"><li><p>Leia os critérios de aceite, de CA1 em diante. Eles descrevem o que você quer?</p></li><li><p>Confira o que ficou fora. Faz falta?</p></li><li><p>Se algo estiver errado, diga o que mudar, entre aspas, e leia o plano novo:</p></li></ol><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>uv run --env-file .env equipe_langgraph.py 1 "Mostre também a hora de cada recado"</pre></figure><p>Quando estiver bom, aprove. Esta parte é longa, então use o <code>tmux</code>:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>tmux new -s equipe
+cd ~/equipe
+uv run --env-file .env equipe_langgraph.py 1 aprovar</pre></figure><p>O <code>tmux</code> abre uma janela que continua viva no servidor mesmo que a sua internet caia. Para voltar a ela depois de uma queda, entre de novo e use <code>tmux attach -t equipe</code>. Para fechar, no fim, escreva <code>exit</code>.</p><div class="veja"><b>Você deve ver</b><p>Os cargos em sequência e, no fim, o endereço do pull request.</p></div><p>A equipe chama pelo menos oito vezes o modelo, e algumas respostas são longas. Espere vários minutos, sem se assustar com o silêncio.</p><p><b>Se der errado:</b></p><table class="stack"><thead><tr><th>O que aparece</th><th>O que fazer</th></tr></thead><tbody><tr><td><code>Há mudanças sem commit</code></td><td>Sobrou algo do treino. Rode <code>cd ~/equipe/mural</code> e refaça "Guarde o treino", da parte 2</td></tr><tr><td><code>Falhou: gh issue view</code></td><td>O número está errado, ou o token não alcança o repositório. Teste com <code>cd ~/equipe/mural &amp;&amp; gh issue list</code></td></tr><tr><td><code>Falhou: git push</code></td><td>O token não pode escrever. Volte ao passo do token em <a href="equipe.html#s4">Prepare o projeto</a></td></tr><tr><td><code>Parei depois de três rodadas</code></td><td>Leia o que falta. Quase sempre, um critério do plano está confuso. Reescreva a issue e rode de novo</td></tr><tr><td><code>rate_limit_error</code> ou <code>overloaded_error</code></td><td>A API está ocupada ou você atingiu um limite. Espere alguns minutos e repita</td></tr></tbody></table>
+<h2 id="s11">Revise e aceite</h2><p>No GitHub, abra o pull request e leia como na <a href="parada-10.html">parada 10</a>:</p><ol class="passos"><li><p>Comece pelo registro, em <code>docs/registros</code>. Ele conta o que mudou, por quê e o que ficou pendente.</p></li><li><p>Veja as pendências. Alguma impede o uso?</p></li><li><p>Olhe os testes em <code>test_app.py</code>. Há um para cada critério, de CA1 em diante?</p></li><li><p>Se está certo, selecione <b>Merge pull request</b>.</p></li></ol><p>Para pedir uma correção, escreva um comentário no pull request e rode a equipe de novo com o mesmo número. O programa lê só os comentários feitos por você, para que um estranho não dê ordens aos seus agentes.</p><div class="vai"><a class="botao" href="equipe-langchain-2.html">Anterior</a><a class="botao pri" href="equipe-langchain-4.html">Próxima: Pôr no ar e vigiar</a></div></main><nav class="toc" aria-label="Nesta página"><b>Nesta página</b><a href="#s1">Comece pelo estado</a><a href="#s2">Escreva o planejamento</a><a href="#s3">Escreva o desenvolvimento</a><a href="#s4">Escreva os testers</a><a href="#s5">Escreva a documentação</a><a href="#s6">Monte o grafo</a><a href="#s7">Escreva a entrada</a><a href="#s8">Confira o arquivo</a><a href="#s9">Crie o pedido no GitHub</a><a href="#s10">Faça a primeira entrega</a><a href="#s11">Revise e aceite</a></nav></div>
+<footer class="rodape"><div class="in"><p>Conferido em 27 de dezembro de 2026. Os comandos vêm da documentação e do código oficiais, mas o fluxo completo ainda não foi executado em um servidor real.</p><p><a href="https://github.com/paulossjunior/tutorial-agentes-claude">Código do site e arquivos de modelo</a></p></div></footer>
+<script src="site.js"></script>
+</body>
+</html>
