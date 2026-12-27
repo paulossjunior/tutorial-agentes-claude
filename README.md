@@ -55,11 +55,20 @@ Conteúdo conferido em 27 de dezembro de 2026. Os programas da equipe foram exec
 
 ## Histórico de mudanças
 
-**Versão atual: 1.6.1.** O número aparece no rodapé do site.
+**Versão atual: 1.6.2.** O número aparece no rodapé do site.
 
 O primeiro número muda quando o caminho do aluno muda e quem já começou precisa refazer algum passo. O segundo, quando entra conteúdo novo. O terceiro, quando só há correções. A 1.0.0 é a primeira versão numerada; as anteriores receberam número depois, a partir dos commits.
 
 Cada item leva ao commit; a [lista completa](https://github.com/paulossjunior/tutorial-agentes-claude/commits/main) está no GitHub.
+
+### 1.6.2: Mapa de estudos mais claro
+
+27 de dezembro de 2026
+
+- O [mapa das sete etapas](https://paulossjunior.github.io/tutorial-agentes-claude/) diz que você pode fazer CrewAI e LangChain ou escolher um
+- Uma linha tracejada mostra o atalho da etapa 2 para a 6, para quem só quer o servidor
+- Os trechos comuns aos dois caminhos ficaram azuis. Antes, tinham a cor do CrewAI
+- A etapa 6 se chama Servidor com Multica, para não ser confundida com o Servidor da equipe
 
 ### 1.6.1: Tutoriais oficiais nas páginas que faltavam
 
