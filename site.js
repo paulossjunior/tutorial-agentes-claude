@@ -28,6 +28,7 @@ all('.cmd').forEach(f=>{
 });
 // Os arquivos de modelo chegam depois da página e mudam a altura: volta ao ponto do link, se o aluno ainda não rolou.
 let rolou=false;for(const n of['wheel','touchmove','keydown','pointerdown'])addEventListener(n,()=>rolou=true,{once:true,passive:true});
+all('.erros code').forEach(mark);
 Promise.all(all('pre[data-src]').map(async p=>{
   try{const r=await fetch(p.dataset.src);if(!r.ok)return;p.textContent=(await r.text()).trimEnd();mark(p);fill()}catch(e){}
 })).then(()=>{const e=location.hash&&document.getElementById(location.hash.slice(1));if(e&&!rolou)e.scrollIntoView()});
