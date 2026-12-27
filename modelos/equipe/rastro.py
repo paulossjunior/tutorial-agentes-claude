@@ -71,6 +71,8 @@ def medir(trabalhar):
             span.set_attributes({"equipe.papel": nome, "equipe.trabalho": atual["nome"],
                                  "langsmith.span.kind": "llm", "gen_ai.operation.name": "invoke_agent",
                                  "gen_ai.agent.name": nome, "gen_ai.system": "anthropic", "gen_ai.request.model": MODELO})
+            if TEXTO:  # antes de chamar: se der erro, a entrada já está guardada
+                span.set_attributes({"gen_ai.prompt.0.role": "user", "gen_ai.prompt.0.content": mensagem})
             try:
                 resposta = trabalhar(nome, mensagem, *args, **opcoes)
             except Exception as erro:
@@ -78,8 +80,7 @@ def medir(trabalhar):
                 raise
             if TEXTO:
                 texto = resposta if isinstance(resposta, str) else resposta.model_dump_json()
-                span.set_attributes({"gen_ai.prompt.0.role": "user", "gen_ai.prompt.0.content": mensagem,
-                                     "gen_ai.completion.0.role": "assistant", "gen_ai.completion.0.content": texto})
+                span.set_attributes({"gen_ai.completion.0.role": "assistant", "gen_ai.completion.0.content": texto})
             return resposta
     return medida
 
