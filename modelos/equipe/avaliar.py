@@ -19,7 +19,8 @@ from langsmith import Client
 import comum
 from agente_langchain import trabalhar
 
-NO_LANGSMITH = os.environ.get("LANGSMITH_TRACING") == "true"
+# Com o modo otel, os rastros vão para outro sistema, como o Langfuse, e não há conta no LangSmith.
+NO_LANGSMITH = os.environ.get("LANGSMITH_TRACING") == "true" and os.environ.get("LANGSMITH_TRACING_MODE") != "otel"
 CONJUNTO = "Pedidos para o Product Owner"
 PEDIDOS = [
     "Quero uma página com um campo de texto e um botão. O recado aparece no topo da lista, para todos. "

@@ -2,6 +2,7 @@
 
 Sempre: uma linha por agente em rastros.jsonl, com tempo e tokens, sem nenhum texto do trabalho.
 Se OTEL_EXPORTER_OTLP_ENDPOINT existir no .env: envia as mesmas medidas a esse endereço.
+Se o LangChain já envia direto ao LangSmith (LANGSMITH_TRACING=true): não envia, para o agente não aparecer duas vezes.
 Se RASTRO_TEXTO=true: envia também o que cada agente leu e escreveu.
 """
 
@@ -43,7 +44,8 @@ class EmArquivo(SpanExporter):
 
 fornecedor = TracerProvider(resource=Resource.create({"service.name": "equipe"}))
 fornecedor.add_span_processor(SimpleSpanProcessor(EmArquivo()))
-if os.environ.get("OTEL_EXPORTER_OTLP_ENDPOINT"):
+DIRETO = os.environ.get("LANGSMITH_TRACING") == "true" and os.environ.get("LANGSMITH_TRACING_MODE") != "otel"
+if os.environ.get("OTEL_EXPORTER_OTLP_ENDPOINT") and not DIRETO:
     from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
     fornecedor.add_span_processor(BatchSpanProcessor(OTLPSpanExporter()))
 rastreador = fornecedor.get_tracer("equipe")

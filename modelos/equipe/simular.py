@@ -6,6 +6,7 @@
 
 uv run simular.py langchain
 uv run simular.py crewai
+uv run --env-file .env simular.py langchain --enviar    os rastros vão para o destino que está no seu .env
 
 Roda os programas do curso, sem mudar nada neles. No lugar da API da Anthropic entra um modelo de mentira,
 com respostas prontas. No lugar do LangSmith entra um receptor que guarda o que chegou. Os dois são este
@@ -163,13 +164,19 @@ class Servidor(BaseHTTPRequestHandler):
                       "output_tokens": len(json.dumps(blocos, ensure_ascii=False)) // 4}})
 
 
-def ambiente(ferramenta, endereco, pasta, modelo):
-    """As mesmas variáveis do tutorial, com o endereço deste programa. As suas chaves ficam de fora."""
+def ambiente(ferramenta, endereco, pasta, modelo, enviar):
+    """As mesmas variáveis do tutorial, com o endereço deste programa. As suas chaves ficam de fora.
+
+    Com --enviar, só o modelo é de mentira: o destino dos rastros é o do seu .env.
+    """
+    fora = ("ANTHROPIC", "CREWAI") if enviar else ("ANTHROPIC", "CREWAI", "LANGSMITH", "LANGCHAIN", "OTEL", "RASTRO")
     limpo = {k: v for k, v in os.environ.items()
-             if not k.startswith(("ANTHROPIC", "LANGSMITH", "LANGCHAIN", "OTEL", "CREWAI", "RASTRO"))}
+             if k == "ANTHROPIC_OPEN_TELEMETRY" or not k.startswith(fora)}
     limpo |= {"ANTHROPIC_API_KEY": "simulacao", "ANTHROPIC_BASE_URL": endereco, "MODELO": modelo,
               "PROJETO": f"{pasta}/exemplos", "CREWAI_DISABLE_TELEMETRY": "true", "CREWAI_TRACING_ENABLED": "false",
               "CREWAI_STORAGE_DIR": f"{pasta}/crewai", "NO_PROXY": "127.0.0.1"}
+    if enviar:
+        return limpo
     if ferramenta == "langchain":
         return limpo | {"LANGSMITH_TRACING": "true", "LANGSMITH_ENDPOINT": endereco, "LANGSMITH_API_KEY": "simulacao",
                         "LANGSMITH_AGENT_ID": "equipe-mural", "LANGSMITH_AGENT_ENVIRONMENT": "local",
@@ -178,7 +185,7 @@ def ambiente(ferramenta, endereco, pasta, modelo):
                     "OTEL_EXPORTER_OTLP_HEADERS": "x-api-key=simulacao,Langsmith-Agent-Id=equipe-mural,Langsmith-Agent-Environment=local"}
 
 
-def simular(ferramenta):
+def simular(ferramenta, enviar):
     servidor = ThreadingHTTPServer(("127.0.0.1", 0), Servidor)
     threading.Thread(target=servidor.serve_forever, daemon=True).start()
     endereco = f"http://127.0.0.1:{servidor.server_port}"
@@ -189,9 +196,13 @@ def simular(ferramenta):
             print(f"{titulo}...", flush=True)
             atual["prova"] = titulo
             r = subprocess.run(["uv", "run", "--quiet", f"agente_{ferramenta}.py", papel, "exemplos/pedido.md"],
-                               cwd=pasta, env=ambiente(ferramenta, endereco, pasta, modelo), capture_output=True, text=True)
+                               cwd=pasta, env=ambiente(ferramenta, endereco, pasta, modelo, enviar), capture_output=True, text=True)
             if (r.returncode == 0) == (modelo == "claude-nao-existe"):
                 sys.exit(f"Esta prova não terminou como esperado:\n{(r.stderr or r.stdout)[-3000:]}")
+            falha = re.search(r"Connection refused|(Failed to (export|multipart|send|batch)|LangSmith\w*Error).*", r.stderr)
+            if enviar and falha:
+                sys.exit(f"O agente rodou, mas o rastro não chegou ao destino:\n{falha.group()[:300]}\n"
+                         "Confira o endereço, a chave e, se usa, o túnel.")
     servidor.shutdown()
 
 
@@ -286,10 +297,14 @@ for(const[titulo,lista]of RASTROS){nav.append(el('h2',titulo));lista.forEach(t=>
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] not in (["langchain"], ["crewai"]):
+    ferramenta, *opcoes = sys.argv[1:] or [""]
+    if ferramenta not in ("langchain", "crewai") or opcoes not in ([], ["--enviar"]):
         sys.exit(__doc__)
-    ferramenta = sys.argv[1]
-    simular(ferramenta)
+    if opcoes and not (os.environ.get("OTEL_EXPORTER_OTLP_ENDPOINT") or os.environ.get("LANGSMITH_TRACING") == "true"):
+        sys.exit("O seu .env não diz para onde enviar. Rode com uv run --env-file .env simular.py ...")
+    simular(ferramenta, bool(opcoes))
+    if opcoes:
+        sys.exit("\nPronto. Os rastros foram para o destino do seu .env: procure por lá.")
     rastros = [(titulo, [organizar(t) for t in filhos(None) if t["prova"] == titulo]) for titulo, *_ in PROVAS]
     for titulo, lista in rastros:
         print(f"\n{titulo}")
