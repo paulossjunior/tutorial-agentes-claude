@@ -9,7 +9,7 @@ const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const AGENTES=['Product Owner','Analista','Arquiteto','Desenvolvedor','Tester','Pentester','Documentador'];
 const PISOS=[
   {nome:'GitHub',x:[-8,-2.7],z:[-4.2,-.6]},
-  {nome:'API da Anthropic',x:[1.6,5.4],z:[-6.6,-3.2]},
+  {nome:'API da Anthropic',x:[1.6,5.4],z:[-7.1,-3.7]},
   {nome:'Seu servidor',x:[-1.3,7.6],z:[-1.7,5]}];
 const PECAS={
   voce:{nome:'Você',x:-3.3,z:3.3,h:1.25,r:.52,lados:20,cabeca:.46,cor:'pessoa'},
@@ -18,7 +18,7 @@ const PECAS={
   relogio:{nome:'Relógio',x:.1,z:3.5,h:.45,r:.8,lados:28,cor:'papel',ponteiro:true},
   plantao:{nome:'plantao.py',x:0,z:-.3,h:1.25,w:1.5,d:1.3,cor:'forte'},
   oficina:{nome:'Pasta de trabalho',x:4.6,z:3.5,h:.5,w:2.4,d:1.4,cor:'papel'},
-  claude:{nome:'Claude',x:3.5,z:-5.2,h:1.9,r:.95,lados:28,cor:'forte'}};
+  claude:{nome:'Claude',x:3.5,z:-5.6,h:1.9,r:.95,lados:28,cor:'forte'}};
 AGENTES.forEach((nome,i)=>PECAS['a'+i]={nome,agente:true,x:2.45+i*.75,z:.5,h:.85,r:.29,lados:16,cabeca:.24,cor:'agente'});
 
 // Cada viagem: de onde, para onde, começo, fim (em segundos) e o que vai escrito.
@@ -85,7 +85,7 @@ function desenhar(dt){
     p.g.innerHTML=h;gPecas.append(p.g);
     const q=P(p.x,topo(p),p.z),fundo=p.cabeca?q[1]-p.cabeca*esc*.4:Math.min(...p.chao.map(c=>P(c[0],topo(p),c[1])[1]));p.txt.setAttribute('x',q[0]);p.txt.setAttribute('y',fundo-(p.agente?12:7));
     p.txt.style.opacity=p.agente?(on&&tocando?1:0):!estreito||on?1:0;p.txt.classList.toggle('aceso',on)}
-  const algum=tocando&&[...acesos].some(k=>PECAS[k].agente),e=P(PECAS.a3.x,2.3,PECAS.a3.z);
+  const algum=tocando&&[...acesos].some(k=>PECAS[k].agente),e=P(PECAS.a3.x,2.02,PECAS.a3.z);
   equipe.setAttribute('x',e[0]);equipe.setAttribute('y',e[1]);equipe.style.opacity=algum||(estreito&&![...acesos].some(k=>PECAS[k].agente))?0:1;
   let arcos='',cubos='';
   for(const w of S.viagens){
