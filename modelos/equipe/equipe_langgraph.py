@@ -153,7 +153,9 @@ def executar(numero, resposta=None):
             sys.exit(f"A issue {numero} não está esperando aprovação.")
         if esperando and not resposta:
             sys.exit(f"A issue {numero} já tem um plano. Responda aprovar, ou diga o que mudar.")
-        if not resposta:
+        if resposta:
+            comum.receber(numero)  # volta à branch desta issue: você pode ter planejado outra depois
+        else:
             memoria.delete_thread(f"issue-{numero}")
         saida = equipe.invoke(Command(resume=resposta) if resposta else {"numero": numero}, config)
     if parada := saida.get("__interrupt__"):

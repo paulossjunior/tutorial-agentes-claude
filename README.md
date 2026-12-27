@@ -16,7 +16,7 @@ A documentação segue o [Diátaxis](https://diataxis.fr): uma página para cada
 | Automatize com Multica: [guias](https://paulossjunior.github.io/tutorial-agentes-claude/guias.html) | Resolver: usar em um projeto seu, escrever issues, corrigir entregas, controlar custos, exigir registro, webhook, pausar, atualizar, acompanhar pelo aplicativo do Multica |
 | Automatize com Multica: [referência](https://paulossjunior.github.io/tutorial-agentes-claude/referencia.html) | Consultar: requisitos, portas, etiquetas, horários e comandos |
 | Automatize com Multica: [explicação](https://paulossjunior.github.io/tutorial-agentes-claude/explicacao.html) | Entender: por que funciona assim, segurança e alternativas |
-| [Equipe de Agentes](https://paulossjunior.github.io/tutorial-agentes-claude/equipe.html) | Ir além: equipe de nove agentes em CrewAI, LangChain ou Multica, explicada para leigos e com todos os prompts; medição e otimização com OpenTelemetry, LangSmith ou Langfuse, com simulação sem conta e sem custo, e um [guia do Langfuse](https://paulossjunior.github.io/tutorial-agentes-claude/langfuse.html); ferramentas com MCP, Code Mode e PTC; padrões de projeto, especificação primeiro e boas práticas |
+| [Equipe de Agentes](https://paulossjunior.github.io/tutorial-agentes-claude/equipe.html) | Ir além: equipe de nove agentes em CrewAI, LangChain ou Multica, explicada para leigos e com todos os prompts; medição e otimização com OpenTelemetry, LangSmith ou Langfuse, com simulação sem conta e sem custo, e um [guia do Langfuse](https://paulossjunior.github.io/tutorial-agentes-claude/langfuse.html); um [servidor para CrewAI e LangChain](https://paulossjunior.github.io/tutorial-agentes-claude/servidor-equipe.html) que transforma issues em pull requests, com desenho animado da arquitetura; ferramentas com MCP, Code Mode e PTC; padrões de projeto, especificação primeiro e boas práticas |
 
 Os arquivos usados no servidor ficam em `modelos/`:
 
@@ -43,7 +43,7 @@ Antes de usar, troque `multica.example.com`, `SEU-USUARIO` e `SEU-REPO`. Os coma
 
 ## Editar o site
 
-São páginas HTML sem etapa de build. O tutorial começa em `tutorial.html`, segue de `parada-01.html` a `parada-11.html` e termina em `limpeza.html`. O estilo comum está em `site.css`, com valores do [Fluent 2](https://fluent2.microsoft.design) da Microsoft (licença MIT), e o do mapa em `mapa.css`. `site.js` copia comandos, preenche os dados do aluno e guarda o progresso no navegador. As páginas leem os arquivos de `modelos/` na hora; edite só o arquivo.
+São páginas HTML sem etapa de build. O tutorial começa em `tutorial.html`, segue de `parada-01.html` a `parada-11.html` e termina em `limpeza.html`. O desenho de `servidor-equipe.html` está em `arquitetura.js` e `arquitetura.css`. O estilo comum está em `site.css`, com valores do [Fluent 2](https://fluent2.microsoft.design) da Microsoft (licença MIT), e o do mapa em `mapa.css`. `site.js` copia comandos, preenche os dados do aluno e guarda o progresso no navegador. As páginas leem os arquivos de `modelos/` na hora; edite só o arquivo.
 
 Para ver as mudanças, rode na pasta do projeto e abra `http://localhost:4173`:
 
@@ -55,11 +55,25 @@ Conteúdo conferido em 27 de dezembro de 2026. Os programas da equipe foram exec
 
 ## Histórico de mudanças
 
-**Versão atual: 1.1.6.** O número aparece no rodapé do site.
+**Versão atual: 1.2.0.** O número aparece no rodapé do site.
 
 O primeiro número muda quando o caminho do aluno muda e quem já começou precisa refazer algum passo. O segundo, quando entra conteúdo novo. O terceiro, quando só há correções. A 1.0.0 é a primeira versão numerada; as anteriores receberam número depois, a partir dos commits.
 
 Cada item leva ao commit; a [lista completa](https://github.com/paulossjunior/tutorial-agentes-claude/commits/main) está no GitHub.
+
+### 1.2.0: Servidor para CrewAI e LangChain
+
+27 de dezembro de 2026
+
+**Novo**
+
+- [Como o servidor da equipe funciona](https://paulossjunior.github.io/tutorial-agentes-claude/servidor-equipe.html): desenho da arquitetura no estilo C4, em 3D e animado, com 21 exemplos de mensagens entre as peças
+- Tutorial do servidor em três partes: [preparar](https://paulossjunior.github.io/tutorial-agentes-claude/servidor-equipe-1.html), [atender uma issue](https://paulossjunior.github.io/tutorial-agentes-claude/servidor-equipe-2.html) e [ligar o relógio](https://paulossjunior.github.io/tutorial-agentes-claude/servidor-equipe-3.html). A conversa com a equipe acontece nos comentários da issue
+- Programas do plantão, em [`modelos/equipe/`](modelos/equipe): `plantao.py`, `turno_crewai.py`, `turno_langchain.py` e as fichas do systemd
+
+**Corrigido**
+
+- Equipe com LangChain: ao aprovar o plano de uma issue depois de planejar outra, o código ia para a branch da última. Agora o programa volta à branch certa. Quem já montou a equipe pode copiar o [`equipe_langgraph.py`](modelos/equipe/equipe_langgraph.py) de novo
 
 ### 1.1.6: Tutoriais oficiais em cada página
 
