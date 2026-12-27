@@ -6,9 +6,12 @@
 
 uv run simular.py langchain
 uv run simular.py crewai
+uv run simular.py ptc          o ptc.py, com PTC e sem PTC
+uv run simular.py comparar     chamada direta, Code Mode e PTC, com o comparar.py
 uv run --env-file .env simular.py langchain --enviar    os rastros vão para o destino que está no seu .env
 
-Com --sem-erro, pula o erro de propósito.
+Com --sem-erro, pula o erro de propósito. Com --mcp, roda só o agente que usa o servidor MCP do mural.
+Com --codigo, faz a mesma pergunta ao mural de dois jeitos: chamando a ferramenta e em Code Mode.
 
 Roda os programas do curso, sem mudar nada neles. No lugar da API da Anthropic entra um modelo de mentira,
 com respostas prontas. No lugar do LangSmith entra um receptor que guarda o que chegou. Os dois são este
@@ -37,7 +40,27 @@ PROVAS = [  # título, papel e modelo de cada prova
     ("O Product Owner escreve as histórias", "po", "claude-de-mentira"),
     ("O tester usa uma ferramenta", "tester", "claude-de-mentira"),
     ("Um erro de propósito", "po", "claude-nao-existe"),
+    # Com --mcp, só esta:
+    ("O agente usa o servidor MCP", "mural", "claude-de-mentira"),
+    # Com --codigo, estas duas. O papel é o arquivo do servidor:
+    ("Chamando a ferramenta", "mural_mcp.py", "claude-de-mentira"),
+    ("Em Code Mode", "mural_codigo.py", "claude-de-mentira"),
 ]
+PERGUNTA = "Quantos recados do mural falam de reunião?"
+PROGRAMA = """r = await call_tool("listar_recados", {})
+return sum("reunião" in recado for recado in r["result"])"""
+PROGRAMA_PESSOAS = """import asyncio, json
+pessoas = ["Ana", "Bruno", "Carla", "Diego", "Elisa", "Fábio", "Gabriela", "Hugo"]
+listas = await asyncio.gather(*[recados_de({"pessoa": p}) for p in pessoas])
+contas = {}
+for pessoa, lista in zip(pessoas, listas):
+    contas[pessoa] = sum("reunião" in recado for recado in json.loads(lista))
+print(contas)"""
+PROGRAMA_PTC = """import json
+recados = json.loads(await listar_recados({}))
+print(sum("reunião" in recado for recado in recados))"""
+PEDIDOS_AO_MURAL = [("listar_recados", {}), ("publicar_recado", {"texto": ""}),
+                    ("publicar_recado", {"texto": "Boas-vindas ao curso!"})]
 PEDIDOS_DO_TESTER = [  # o que o modelo de mentira manda o tester fazer, na ordem
     {"metodo": "GET", "caminho": "/", "corpo": ""},
     {"metodo": "POST", "caminho": "/", "corpo": "texto=Bom+dia"},
@@ -50,6 +73,17 @@ trechos, trava, atual = {}, threading.Lock(), {"prova": ""}
 
 def responder(pedido):
     """Devolve os blocos da resposta, no formato da API da Anthropic."""
+    if any(f["name"] == "recados_de" for f in pedido.get("tools", [])):
+        return quem_mais(pedido)
+    if PERGUNTA in json.dumps(pedido["messages"], ensure_ascii=False):
+        return contar(pedido)
+    if any(f["name"].endswith("publicar_recado") for f in pedido.get("tools", [])):
+        feitos = sum(b["type"] == "tool_result" for m in pedido["messages"] if isinstance(m["content"], list) for b in m["content"])
+        if feitos == len(PEDIDOS_AO_MURAL):
+            return [{"type": "text", "text": "O mural recusou o texto vazio. Publiquei o recado de boas-vindas."}]
+        nome, dados = PEDIDOS_AO_MURAL[feitos]  # cada ferramenta acrescenta o seu prefixo ao nome
+        nome = next(f["name"] for f in pedido["tools"] if f["name"].endswith(nome))
+        return [{"type": "tool_use", "id": f"toolu_{feitos}", "name": nome, "input": dados}]
     if not any(f["name"] == "requisitar" for f in pedido.get("tools", [])):
         return [{"type": "text", "text": (AQUI / "exemplos" / "po.md").read_text(encoding="utf-8")}]
     voltas = [b for m in pedido["messages"] if isinstance(m["content"], list)
@@ -65,6 +99,55 @@ def responder(pedido):
     if formato:
         return [{"type": "tool_use", "id": "toolu_fim", "name": formato, "input": parecer}]
     return [{"type": "text", "text": json.dumps(parecer, ensure_ascii=False)}]
+
+
+def contar(pedido):
+    """Responde à PERGUNTA com as ferramentas que o servidor ofereceu."""
+    if any(f["name"] == "code_execution" for f in pedido["tools"]):
+        return contar_com_ptc(pedido)
+    voltas = [b for m in pedido["messages"] if isinstance(m["content"], list) for b in m["content"] if b["type"] == "tool_result"]
+    passos = [("listar_recados", {})]
+    if any(f["name"].endswith("execute") for f in pedido["tools"]):
+        passos = [("execute", {"code": PROGRAMA})]
+    if len(voltas) < len(passos):
+        nome, dados = passos[len(voltas)]
+        nome = next(f["name"] for f in pedido["tools"] if f["name"].endswith(nome))
+        return [{"type": "tool_use", "id": f"toolu_{len(voltas)}", "name": nome, "input": dados}]
+    volta = json.dumps(voltas[-1]["content"], ensure_ascii=False)
+    total = re.search(r"\d+", volta).group() if passos[0][0] == "execute" else volta.count("reunião")
+    return [{"type": "text", "text": f"{total} recados falam de reunião."}]
+
+
+def quem_mais(pedido):
+    """Responde à pergunta do ptc.py. Com PTC, quem pede as listas é o programa; sem PTC, o modelo."""
+    ptc = any(f["name"] == "code_execution" for f in pedido["tools"])
+    pessoas = pedido["tools"][0]["input_schema"]["properties"]["pessoa"]["enum"]
+    ultima = pedido["messages"][-1]["content"]
+    if isinstance(ultima, str):
+        quem = {"type": "code_execution_20260120", "tool_id": "srvtoolu_0"} if ptc else {"type": "direct"}
+        programa = [{"type": "server_tool_use", "id": "srvtoolu_0", "name": "code_execution",
+                     "input": {"code": PROGRAMA_PESSOAS}, "caller": {"type": "direct"}}] if ptc else []
+        return programa + [{"type": "tool_use", "id": f"toolu_{i}", "name": "recados_de", "input": {"pessoa": p}, "caller": quem}
+                           for i, p in enumerate(pessoas)]
+    contas = {p: sum("reunião" in recado for recado in json.loads(b["content"])) for p, b in zip(pessoas, ultima)}
+    primeiro = max(contas, key=contas.get)
+    saida = [{"type": "code_execution_tool_result", "tool_use_id": "srvtoolu_0", "content": {
+        "type": "code_execution_result", "stdout": f"{contas}\n", "stderr": "", "return_code": 0, "content": []}}] if ptc else []
+    return saida + [{"type": "text", "text": f"{primeiro}, com {contas[primeiro]} recados sobre reunião."}]
+
+
+def contar_com_ptc(pedido):
+    """Imita o ambiente da Anthropic: o programa para no meio, espera a ferramenta e só devolve o que imprimiu."""
+    ultima = pedido["messages"][-1]["content"]
+    if isinstance(ultima, str):
+        return [{"type": "server_tool_use", "id": "srvtoolu_0", "name": "code_execution", "input": {"code": PROGRAMA_PTC},
+                 "caller": {"type": "direct"}},
+                {"type": "tool_use", "id": "toolu_0", "name": "listar_recados", "input": {},
+                 "caller": {"type": "code_execution_20260120", "tool_id": "srvtoolu_0"}}]
+    total = sum("reunião" in recado for recado in json.loads(ultima[0]["content"]))
+    return [{"type": "code_execution_tool_result", "tool_use_id": "srvtoolu_0", "content": {
+                "type": "code_execution_result", "stdout": f"{total}\n", "stderr": "", "return_code": 0, "content": []}},
+            {"type": "text", "text": f"{total} recados falam de reunião."}]
 
 
 # O LangSmith de mentira
@@ -106,8 +189,9 @@ def receber_opentelemetry(corpo):
                 anotar(s.span_id.hex(), pai=s.parent_span_id.hex() or None, nome=s.name,
                        tipo=a.get("langsmith.span.kind", "chain"),
                        inicio=s.start_time_unix_nano / 1e9, fim=s.end_time_unix_nano / 1e9,
-                       entrada=a.get("gen_ai.prompt.0.content"), saida=a.get("gen_ai.completion.0.content"),
-                       erro=falha or a.get("error.type"),
+                       entrada=a.get("gen_ai.prompt.0.content") or a.get("gen_ai.tool.call.arguments"),
+                       saida=a.get("gen_ai.completion.0.content") or a.get("gen_ai.tool.call.result"),
+                       erro=falha or a.get("error.type") or (s.status.message if s.status.code == 2 else None),
                        leu=a.get("gen_ai.usage.input_tokens"), escreveu=a.get("gen_ai.usage.output_tokens"))
 
 
@@ -157,12 +241,20 @@ class Servidor(BaseHTTPRequestHandler):
     def modelo(self, pedido):
         if pedido["model"] == "claude-nao-existe":  # a mesma resposta da API para um modelo desconhecido
             return self.enviar(404, {"type": "error", "error": {"type": "not_found_error", "message": "model: claude-nao-existe"}})
+        ptc = any(f["name"] == "code_execution" for f in pedido.get("tools", []))
+        pendente = isinstance(pedido["messages"][-1]["content"], list)
+        if ptc and pendente and not pedido.get("container"):  # a API de verdade também recusa
+            return self.enviar(400, {"type": "error", "error": {"type": "invalid_request_error", "message": "container_id is required"}})
         blocos = responder(pedido)
+        lido = pedido
+        if ptc and pendente:  # no PTC, o resultado da ferramenta vai para o programa, e não para o modelo
+            lido = pedido | {"messages": pedido["messages"][:-1]}
         time.sleep(0.4)  # um modelo de verdade leva bem mais
         self.enviar(200, {
             "id": "msg_simulada", "type": "message", "role": "assistant", "model": pedido["model"], "content": blocos,
-            "stop_reason": "tool_use" if blocos[0]["type"] == "tool_use" else "end_turn", "stop_sequence": None,
-            "usage": {"input_tokens": len(json.dumps(pedido, ensure_ascii=False)) // 4,  # conta aproximada
+            "stop_reason": "tool_use" if blocos[-1]["type"] == "tool_use" else "end_turn", "stop_sequence": None,
+            "container": {"id": "container_simulado", "expires_at": "2030-01-01T00:00:00Z"} if ptc else None,
+            "usage": {"input_tokens": len(json.dumps(lido, ensure_ascii=False)) // 4,  # conta aproximada
                       "output_tokens": len(json.dumps(blocos, ensure_ascii=False)) // 4}})
 
 
@@ -187,17 +279,46 @@ def ambiente(ferramenta, endereco, pasta, modelo, enviar):
                     "OTEL_EXPORTER_OTLP_HEADERS": "x-api-key=simulacao,Langsmith-Agent-Id=equipe-mural,Langsmith-Agent-Environment=local"}
 
 
+def na_tela(*comandos):
+    """Roda programas que já mostram o resultado sozinhos: o ptc.py e o comparar.py."""
+    if not (AQUI / "exemplos" / "mural-cheio.json").exists():
+        sys.exit("Falta o arquivo exemplos/mural-cheio.json.")
+    servidor = ThreadingHTTPServer(("127.0.0.1", 0), Servidor)
+    threading.Thread(target=servidor.serve_forever, daemon=True).start()
+    with tempfile.TemporaryDirectory() as pasta:
+        for nome in {comandos[0][0], "mural_mcp.py", "mural_codigo.py"}:
+            shutil.copy(AQUI / nome, pasta)
+        shutil.copytree(AQUI / "exemplos", Path(pasta) / "exemplos")
+        shutil.copy(AQUI / "exemplos" / "mural-cheio.json", Path(pasta) / "recados.json")
+        endereco = f"http://127.0.0.1:{servidor.server_port}"
+        for comando in comandos:
+            r = subprocess.run(["uv", "run", "--quiet", *comando], cwd=pasta, capture_output=True, text=True,
+                               env=ambiente("", endereco, pasta, "claude-de-mentira", False))
+            if r.returncode:
+                sys.exit(f"Não terminou como esperado:\n{(r.stderr or r.stdout)[-3000:]}")
+            print(r.stdout)
+    servidor.shutdown()
+    print("Modelo de mentira: os tokens são uma conta aproximada, sem o texto que a API acrescenta por conta dela.")
+
+
 def simular(ferramenta, provas, enviar):
     servidor = ThreadingHTTPServer(("127.0.0.1", 0), Servidor)
     threading.Thread(target=servidor.serve_forever, daemon=True).start()
     endereco = f"http://127.0.0.1:{servidor.server_port}"
     with tempfile.TemporaryDirectory() as temporaria:  # uma cópia, para não trocar as suas provas e medidas
         pasta = Path(temporaria) / "equipe"
-        shutil.copytree(AQUI, pasta, ignore=shutil.ignore_patterns(".env", "mural", "ensaio", "provas", "*.jsonl", "*.html"))
+        shutil.copytree(AQUI, pasta, ignore=shutil.ignore_patterns(".env", "mural", "ensaio", "provas", "*.jsonl", "*.html", "recados.json"))
         for titulo, papel, modelo in provas:
             print(f"{titulo}...", flush=True)
             atual["prova"] = titulo
-            r = subprocess.run(["uv", "run", "--quiet", f"agente_{ferramenta}.py", papel, "exemplos/pedido.md"],
+            if papel == "mural":
+                programa = [f"mcp_{ferramenta}.py", "Publique um recado de boas-vindas no mural."]
+            elif papel.endswith(".py"):
+                shutil.copy(pasta / "exemplos" / "mural-cheio.json", pasta / "recados.json")
+                programa = [f"mcp_{ferramenta}.py", PERGUNTA, papel]
+            else:
+                programa = [f"agente_{ferramenta}.py", papel, "exemplos/pedido.md"]
+            r = subprocess.run(["uv", "run", "--quiet", *programa],
                                cwd=pasta, env=ambiente(ferramenta, endereco, pasta, modelo, enviar), capture_output=True, text=True)
             if (r.returncode == 0) == (modelo == "claude-nao-existe"):
                 sys.exit(f"Esta prova não terminou como esperado:\n{(r.stderr or r.stdout)[-3000:]}")
@@ -262,7 +383,7 @@ def organizar(t):
 
 def mostrar(t, nivel=1):
     medidas = f"{t['segundos']:.2f} s" + (f"  leu {t['leu']}  escreveu {t['escreveu']}" if t["leu"] else "")
-    print(f"{'  ' * nivel + t['nome']:<30}{t['tipo']:<7}{medidas}{'  ERRO' if t['erro'] else ''}")
+    print(f"{'  ' * nivel + t['nome']:<46} {t['tipo']:<7}{medidas}{'  ERRO' if t['erro'] else ''}")
     for f in t["dentro"]:
         mostrar(f, nivel + 1)
 
@@ -300,10 +421,15 @@ for(const[titulo,lista]of RASTROS){nav.append(el('h2',titulo));lista.forEach(t=>
 
 if __name__ == "__main__":
     ferramenta, *opcoes = sys.argv[1:] or [""]
-    if ferramenta not in ("langchain", "crewai") or not set(opcoes) <= {"--enviar", "--sem-erro"}:
+    if ferramenta in ("ptc", "comparar") and not opcoes:
+        na_tela(*([["ptc.py"], ["ptc.py", "--direto"]] if ferramenta == "ptc" else [["comparar.py", PERGUNTA]]))
+        sys.exit()
+    if ferramenta not in ("langchain", "crewai") or not set(opcoes) <= {"--enviar", "--sem-erro", "--mcp", "--codigo"}:
         sys.exit(__doc__)
     enviar = "--enviar" in opcoes
-    provas = [p for p in PROVAS if "--sem-erro" not in opcoes or p[2] != "claude-nao-existe"]
+    pedida = "--codigo" if "--codigo" in opcoes else "--mcp" if "--mcp" in opcoes else ""
+    provas = [p for p in PROVAS if pedida == ("--codigo" if p[1].endswith(".py") else "--mcp" if p[1] == "mural" else "")]
+    provas = [p for p in provas if "--sem-erro" not in opcoes or p[2] != "claude-nao-existe"]
     if enviar and not (os.environ.get("OTEL_EXPORTER_OTLP_ENDPOINT") or os.environ.get("LANGSMITH_TRACING") == "true"):
         sys.exit("O seu .env não diz para onde enviar. Rode com uv run --env-file .env simular.py ...")
     simular(ferramenta, provas, enviar)
