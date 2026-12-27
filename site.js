@@ -59,7 +59,7 @@ const N=11,draw=()=>{
   all('.andou').forEach(e=>e.textContent=n===N?'Você concluiu as onze paradas.':`${n} de ${N} paradas concluídas`);
   const c=document.getElementById('comecar');
   if(c&&n){c.textContent=prox?`Continuar na parada ${prox}`:'Encerrar e limpar';c.href=prox?`parada-${String(prox).padStart(2,'0')}.html`:'limpeza.html'}};
-all('.feita input').forEach(c=>{c.checked=!!S.p[c.id];c.addEventListener('change',()=>{S.p[c.id]=c.checked;save();draw()})});
+all('.feita input,.linha input').forEach(c=>{c.checked=!!S.p[c.id];c.addEventListener('change',()=>{S.p[c.id]=c.checked;save();draw()})});
 draw();
 
 // Seção visível no menu lateral das páginas longas.
