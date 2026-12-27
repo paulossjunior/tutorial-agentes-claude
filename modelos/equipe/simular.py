@@ -8,6 +8,8 @@ uv run simular.py langchain
 uv run simular.py crewai
 uv run --env-file .env simular.py langchain --enviar    os rastros vão para o destino que está no seu .env
 
+Com --sem-erro, pula o erro de propósito.
+
 Roda os programas do curso, sem mudar nada neles. No lugar da API da Anthropic entra um modelo de mentira,
 com respostas prontas. No lugar do LangSmith entra um receptor que guarda o que chegou. Os dois são este
 arquivo, e só atendem dentro deste computador. O resultado fica em simulacao-NOME.html.
@@ -185,14 +187,14 @@ def ambiente(ferramenta, endereco, pasta, modelo, enviar):
                     "OTEL_EXPORTER_OTLP_HEADERS": "x-api-key=simulacao,Langsmith-Agent-Id=equipe-mural,Langsmith-Agent-Environment=local"}
 
 
-def simular(ferramenta, enviar):
+def simular(ferramenta, provas, enviar):
     servidor = ThreadingHTTPServer(("127.0.0.1", 0), Servidor)
     threading.Thread(target=servidor.serve_forever, daemon=True).start()
     endereco = f"http://127.0.0.1:{servidor.server_port}"
     with tempfile.TemporaryDirectory() as temporaria:  # uma cópia, para não trocar as suas provas e medidas
         pasta = Path(temporaria) / "equipe"
         shutil.copytree(AQUI, pasta, ignore=shutil.ignore_patterns(".env", "mural", "ensaio", "provas", "*.jsonl", "*.html"))
-        for titulo, papel, modelo in PROVAS:
+        for titulo, papel, modelo in provas:
             print(f"{titulo}...", flush=True)
             atual["prova"] = titulo
             r = subprocess.run(["uv", "run", "--quiet", f"agente_{ferramenta}.py", papel, "exemplos/pedido.md"],
@@ -298,14 +300,17 @@ for(const[titulo,lista]of RASTROS){nav.append(el('h2',titulo));lista.forEach(t=>
 
 if __name__ == "__main__":
     ferramenta, *opcoes = sys.argv[1:] or [""]
-    if ferramenta not in ("langchain", "crewai") or opcoes not in ([], ["--enviar"]):
+    if ferramenta not in ("langchain", "crewai") or not set(opcoes) <= {"--enviar", "--sem-erro"}:
         sys.exit(__doc__)
-    if opcoes and not (os.environ.get("OTEL_EXPORTER_OTLP_ENDPOINT") or os.environ.get("LANGSMITH_TRACING") == "true"):
+    enviar = "--enviar" in opcoes
+    provas = [p for p in PROVAS if "--sem-erro" not in opcoes or p[2] != "claude-nao-existe"]
+    if enviar and not (os.environ.get("OTEL_EXPORTER_OTLP_ENDPOINT") or os.environ.get("LANGSMITH_TRACING") == "true"):
         sys.exit("O seu .env não diz para onde enviar. Rode com uv run --env-file .env simular.py ...")
-    simular(ferramenta, bool(opcoes))
-    if opcoes:
-        sys.exit("\nPronto. Os rastros foram para o destino do seu .env: procure por lá.")
-    rastros = [(titulo, [organizar(t) for t in filhos(None) if t["prova"] == titulo]) for titulo, *_ in PROVAS]
+    simular(ferramenta, provas, enviar)
+    if enviar:
+        print("\nPronto. Os rastros foram para o destino do seu .env: procure por lá.")
+        sys.exit()
+    rastros = [(titulo, [organizar(t) for t in filhos(None) if t["prova"] == titulo]) for titulo, *_ in provas]
     for titulo, lista in rastros:
         print(f"\n{titulo}")
         if not lista:
