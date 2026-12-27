@@ -72,7 +72,8 @@ def receber(numero):
     rodar("git", "switch", "--quiet", "--force-create", branch, f"origin/{branch}" if existe else "origin/main")
     eu = rodar("gh", "api", "user", "--jq", ".login")
     issue = json.loads(rodar("gh", "issue", "view", str(numero), "--json", "title,body,comments"))
-    pedido = [issue["title"], issue["body"], *(c["body"] for c in issue["comments"] if c["author"]["login"] == eu)]
+    pedido = [issue["title"], issue["body"], *(c["body"] for c in issue["comments"] if c["author"]["login"] == eu
+                                               and not c["body"].startswith("Agente:"))]  # estes são da equipe
     if pr := pull_request(branch):
         revisoes = json.loads(rodar("gh", "pr", "view", str(pr), "--json", "comments,reviews"))
         linhas = json.loads(rodar("gh", "api", f"repos/{{owner}}/{{repo}}/pulls/{pr}/comments"))

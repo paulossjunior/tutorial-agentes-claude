@@ -1,0 +1,28 @@
+/* Desenho em 3D da página da arquitetura. As cores vêm do site.css. */
+.cena{margin:0 0 28px}
+.cena-palco{border:1px solid var(--rule);border-radius:0 0 6px 6px;background:var(--wash);overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none}.cena-palco.girando{cursor:grabbing}
+.cena-palco svg{display:block;width:100%}
+.cena-barra{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 18px}.cena-barra .botao:nth-child(2){min-width:92px;justify-content:center}
+.cena-legenda{max-width:none;min-height:102px;margin:0;padding:12px 16px;border:1px solid var(--rule);border-bottom:0;border-radius:6px 6px 0 0}.cena-legenda b{display:block}
+.cena-dica{margin-left:auto;color:var(--soft);font-size:14px}
+.cena polygon,.cena circle{stroke-linejoin:round;stroke-width:1}
+/* --c é a cor da peça; cada lado escurece conforme a luz (--l, de 0 a 1). */
+.piso{--c:light-dark(#fff,#333)}.papel{--c:light-dark(#f3f6fa,#5a5f66)}.agente{--c:light-dark(#a9c9ea,#3f6388)}.pessoa{--c:light-dark(#e3b341,#c99a2e)}.forte{--c:light-dark(#4f8fce,#3d7fc4)}.cubo{--c:light-dark(#e3b341,#e3b341)}
+.peca.acesa:not(.cubo,.pessoa){--c:light-dark(#0f6cbd,#62abf5)}
+.lado3{--s:color-mix(in srgb,var(--c),#0b2239 calc(46% - 30%*var(--l)));fill:var(--s);stroke:var(--s)}
+.piso .lado3{--s:color-mix(in srgb,var(--c),light-dark(#0b2239,#000) calc(26% - 14%*var(--l)))}
+.topo3{fill:var(--c);stroke:color-mix(in srgb,var(--c),#0b2239 14%)}
+.sombra{fill:light-dark(#0b2239,#000);opacity:.13}
+.traco{stroke:light-dark(#5b6b7c,#e6e6e6);stroke-width:2;stroke-linecap:round}.acesa .traco{stroke:light-dark(#fff,#10243a)}
+.rota,.feito{fill:none;stroke-width:1.5;stroke:var(--borda);stroke-dasharray:2 5;stroke-linecap:round;opacity:.7}.feito{stroke:var(--link);stroke-dasharray:none;stroke-width:2.2;opacity:1}
+.cena svg text{font-family:inherit;font-size:13px;fill:var(--ink)}
+.cena .nome{paint-order:stroke;stroke:var(--wash);stroke-width:4px;stroke-linejoin:round;transition:opacity .2s}.cena .nome.aceso{font-weight:600}
+.cena .nome-piso{fill:var(--soft);font-weight:600}
+.aviso rect{fill:var(--ink)}.cena .aviso text{fill:var(--bg);font-weight:600}
+.cena-passos{list-style:none;padding:0;margin:0 0 20px;max-width:none;counter-reset:p}
+.cena-passos li{counter-increment:p;margin:0;border-top:1px solid var(--rule)}.cena-passos li:last-child{border-bottom:1px solid var(--rule)}
+.cena-passos button{display:grid;grid-template-columns:28px minmax(0,1fr);width:100%;padding:11px 10px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.cena-passos button::before{content:counter(p);grid-row:1/3;font-weight:600;color:var(--soft);font-variant-numeric:tabular-nums}
+.cena-passos button b,.cena-passos button span{grid-column:2}
+.cena-passos button:hover{background:var(--hover)}.cena-passos .agora button{background:var(--sel);color:var(--sel-ink)}.cena-passos .agora button::before{color:inherit}
+@media(max-width:560px){.cena-legenda{min-height:124px}.cena svg text{font-size:12px}.cena-dica{display:none}.cena-barra .botao{padding-inline:13px}}

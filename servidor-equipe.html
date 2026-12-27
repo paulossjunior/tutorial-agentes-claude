@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Como o servidor da equipe funciona</title>
+<meta name="description" content="Desenho em 3D da arquitetura: da issue no GitHub ao pull request, com CrewAI ou LangChain no seu servidor.">
+<script>try{if(localStorage.getItem('tema')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="arquitetura.css">
+</head>
+<body>
+<header class="barra"><nav class="in" aria-label="Principal"><a class="casa" href="index.html">Agentes com Claude</a><a href="index.html">Mapa de estudos</a><a href="tutorial.html">Automatize com Multica</a><a href="equipe.html" aria-current=page>Equipe de Agentes</a><button id="tema" type="button">Tema escuro</button></nav></header>
+<div class="in folha tres"><nav class="lado" aria-label="Páginas de Equipe de Agentes"><b><a href="equipe.html">Equipe de Agentes</a></b><ol><li><a href="equipe.html">Monte uma equipe</a></li><li><a href="equipe-base.html">Do zero</a></li><li><a href="prompts.html">Os nove prompts</a></li><li><a href="equipe-crewai.html">Equipe com CrewAI</a></li><li><a href="equipe-langchain.html">Equipe com LangChain</a></li><li><a href="equipe-multica.html">Equipe com Multica</a><ol><li><a href="equipe-multica.html" aria-current=page>1. Planejar</a></li><li><a href="equipe-multica-2.html">2. Construir</a></li><li><a href="equipe-multica-3.html">3. Ligar a equipe</a></li><li><a href="equipe-multica-4.html">4. Pôr no ar e vigiar</a></li></ol></li><li><a href="otimizar.html">Otimize e rastreie</a></li><li><a href="langfuse.html">Guia: rastros com o Langfuse</a></li><li><a href="mcp.html">Ferramentas com MCP</a></li><li><a href="padroes.html">Padrões de projeto</a></li><li><a href="especificacao.html">Especificação primeiro</a></li><li><a href="praticas.html">Boas práticas e dicas</a></li></ol></nav><main class="passo"><p class="mig"><a href="equipe.html">Equipe de Agentes</a> / Servidor para CrewAI e LangChain</p><h1>Como o servidor da equipe funciona</h1><p>Você escreve um pedido no GitHub, e a equipe trabalha no seu servidor até o pull request. Veja o caminho inteiro:</p><div class="cena"><ol class="cena-passos"><li><b>Você abre uma issue</b> <span>Escreve o pedido no GitHub e põe a etiqueta <code>equipe</code>.</span></li><li><b>O relógio chama o plantão</b> <span>A cada cinco minutos, o Linux acorda o programa <code>plantao.py</code>.</span></li><li><b>O plantão procura trabalho</b> <span>Ele pergunta ao GitHub se há issue com a etiqueta. Se não há, termina, sem gastar nada.</span></li><li><b>Três agentes escrevem o plano</b> <span>Product Owner, Analista e Arquiteto. Cada um consulta o Claude pela API, e é isso que custa.</span></li><li><b>Você aprova na própria issue</b> <span>O plano vira um comentário, e o programa termina. Você responde <code>aprovar</code>, ou diz o que mudar, quando puder.</span></li><li><b>A equipe constrói e testa</b> <span>O Desenvolvedor escreve na pasta de trabalho, dois testers conferem e o Documentador registra.</span></li><li><b>Chega o pull request</b> <span>Você lê e decide o merge. A equipe nunca faz isso por você.</span></li></ol></div></main><nav class="toc"></nav></div>
+<footer class="rodape"><div class="in"><p>Conferido em 27 de dezembro de 2026. Os comandos vêm da documentação e do código oficiais, e a instalação, a entrega de uma tarefa e a correção pela issue foram testadas em uma máquina virtual, em um Mac. O servidor alugado ainda não foi testado.</p><p><a href="https://github.com/paulossjunior/tutorial-agentes-claude">Código do site e arquivos de modelo</a></p></div></footer>
+<script src="site.js"></script>
+<script src="arquitetura.js"></script>
+</body>
+</html>
