@@ -43,7 +43,7 @@ Antes de usar, troque `multica.example.com`, `SEU-USUARIO` e `SEU-REPO`. Os coma
 
 ## Editar o site
 
-São páginas HTML sem etapa de build. O tutorial começa em `tutorial.html`, segue de `parada-01.html` a `parada-11.html` e termina em `limpeza.html`. Os desenhos animados de `servidor-equipe.html` e `explicacao.html` usam `arquitetura.js` e `arquitetura.css`; as peças e as mensagens de cada um estão em `desenho-equipe.js` e `desenho-multica.js`. O estilo comum está em `site.css`, com valores do [Fluent 2](https://fluent2.microsoft.design) da Microsoft (licença MIT), e o do mapa em `mapa.css`. `site.js` copia comandos, preenche os dados do aluno e guarda o progresso no navegador. As páginas leem os arquivos de `modelos/` na hora; edite só o arquivo.
+São páginas HTML sem etapa de build. O tutorial começa em `tutorial.html`, segue de `parada-01.html` a `parada-11.html` e termina em `limpeza.html`. Os desenhos animados usam `arquitetura.js` e `arquitetura.css`. As peças e as mensagens de cada um estão em `desenho-equipe.js` (servidor da equipe), `desenho-multica.js` (servidor com o Multica) e `desenho-projeto.js` (projetos com CrewAI e LangChain). O estilo comum está em `site.css`, com valores do [Fluent 2](https://fluent2.microsoft.design) da Microsoft (licença MIT), e o do mapa em `mapa.css`. `site.js` copia comandos, preenche os dados do aluno e guarda o progresso no navegador. As páginas leem os arquivos de `modelos/` na hora; edite só o arquivo.
 
 Para ver as mudanças, rode na pasta do projeto e abra `http://localhost:4173`:
 
@@ -55,11 +55,20 @@ Conteúdo conferido em 27 de dezembro de 2026. Os programas da equipe foram exec
 
 ## Histórico de mudanças
 
-**Versão atual: 1.3.0.** O número aparece no rodapé do site.
+**Versão atual: 1.4.0.** O número aparece no rodapé do site.
 
 O primeiro número muda quando o caminho do aluno muda e quem já começou precisa refazer algum passo. O segundo, quando entra conteúdo novo. O terceiro, quando só há correções. A 1.0.0 é a primeira versão numerada; as anteriores receberam número depois, a partir dos commits.
 
 Cada item leva ao commit; a [lista completa](https://github.com/paulossjunior/tutorial-agentes-claude/commits/main) está no GitHub.
+
+### 1.4.0: Desenhos dos projetos com CrewAI e LangChain
+
+27 de dezembro de 2026
+
+**Novo**
+
+- Desenho animado do projeto na primeira parte do [CrewAI](https://paulossjunior.github.io/tutorial-agentes-claude/equipe-crewai.html#s1) e do [LangChain](https://paulossjunior.github.io/tutorial-agentes-claude/equipe-langchain.html#s1): da issue ao pull request, com 16 exemplos de mensagens em cada um
+- [Monte uma equipe](https://paulossjunior.github.io/tutorial-agentes-claude/equipe.html#s3) reúne os links dos quatro desenhos
 
 ### 1.3.0: Desenho do servidor com o Multica
 

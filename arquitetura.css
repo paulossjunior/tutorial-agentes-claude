@@ -33,6 +33,7 @@
 .agentes{display:grid;grid-template-columns:repeat(4,1fr);gap:7px 0;margin:9px -9px 0}.agentes span{display:grid;justify-items:center;gap:1px;border-radius:7px;padding:3px 0}
 .agentes svg{width:21px;height:21px}.agentes em{font-size:10px;font-style:normal;line-height:1.15;white-space:nowrap}
 .agentes.fazeres{grid-template-columns:repeat(2,1fr);gap:7px;margin:11px 0 0}.fazeres span{grid-template-columns:auto 1fr;justify-items:start;align-items:center;gap:7px;padding:6px 8px;background:rgb(255 255 255/.14)}.agentes.fazeres svg{width:17px;height:17px}.agentes.fazeres em{font-size:12px}
+.agentes.fila{grid-template-columns:repeat(7,1fr);margin-top:12px}.agentes.fila em{font-size:11px}.estreito .agentes.fila{grid-template-columns:repeat(4,1fr);margin-top:7px}.estreito .agentes.fila em{font-size:10px}
 .fichas .on,.agentes .on{background:#ffc66d;color:#10243a;font-weight:600}
 .pacote{left:0;top:0;width:0;height:0;transform-style:preserve-3d}.pacote i{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3d6,#ffb02e 55%,#d9730d);box-shadow:0 0 16px 3px rgb(255 176 46/.65)}
 .pacote b{position:absolute;left:0;bottom:15px;transform:translateX(-50%);padding:3px 10px;border-radius:6px;background:light-dark(#10243a,#fff);color:light-dark(#fff,#10243a);font-size:13px;white-space:nowrap}

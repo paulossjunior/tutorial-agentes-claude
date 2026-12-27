@@ -17,7 +17,7 @@ const ICONE={
   lupa:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>',
   banco:'<ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/>'};
 // Cada página traz as suas peças, setas e mensagens em um arquivo desenho-*.js, carregado antes deste.
-const {titulo,descricao,atividades,agentes:AGENTES,pecas:PECAS,setas:SETAS}=window.DESENHO,MSG=window.DESENHO.mensagens.map(([passo,seta,txt,tipo,corpo,o={}])=>({passo,seta,txt,tipo,corpo,...o,viagem:o.vai?2.6:1.5,dura:(o.vai?2.6:1.5)+Math.min(6.5,2+corpo.length/42)}));
+const {titulo,descricao,atividades,corte=700,fila,folga:FOLGA=46,quadro:QUADRO={l:[935,625],e:[360,700]},piso:PISO={l:[0,218,935,407],e:[0,118,360,488]},agentes:AGENTES,pecas:PECAS,setas:SETAS}=window.DESENHO,MSG=window.DESENHO.mensagens.map(([passo,seta,txt,tipo,corpo,o={}])=>({passo,seta,txt,tipo,corpo,...o,viagem:o.vai?2.6:1.5,dura:(o.vai?2.6:1.5)+Math.min(6.5,2+corpo.length/42)}));
 
 const topo=novo('div','cena-topo'),lado=novo('div','cena-lado',topo),legenda=novo('div','cena-legenda',lado),carta=novo('div','carta',topo),palco=novo('div','cena-palco'),quadro=novo('div','mundo',palco);
 quadro.setAttribute('role','img');quadro.setAttribute('aria-label',descricao);
@@ -33,24 +33,24 @@ for(const k in PECAS){const p=PECAS[k];
   for(let i=1;i<=7;i++)novo('i','camada',p.g).style.transform=`translateZ(${-i*2}px)`;
   const f=novo('div','rosto',p.g,`<div class="cab">${traco(ICONE[p.icone])}<div><b>${p.nome}</b><small>[${p.tipo}]</small></div></div>`);
   if(p.faz)novo('p','',f,p.faz);
-  if(p.fichas){const d=novo('div','fichas',f);p.partes=p.fichas.map((n,i)=>novo('span','',d,(i===1?traco(ICONE.fala):'')+n))}
-  if(p.agentes){const d=novo('div','agentes',f);d.classList.toggle('fazeres',!!atividades);p.partes=AGENTES.map(a=>{const [n,i]=atividades?a:[a,'pessoa'];return novo('span','',d,traco(ICONE[i])+`<em>${n}</em>`)})}}
+  if(p.fichas){const d=novo('div','fichas',f);p.partes=p.fichas.map((n,i)=>novo('span','',d,(n==='Comentários'?traco(ICONE.fala):'')+n))}
+  if(p.agentes){const d=novo('div','agentes',f);d.classList.toggle('fazeres',!!atividades);d.classList.toggle('fila',!!fila);p.partes=AGENTES.map(a=>{const [n,i]=atividades?a:[a,'pessoa'];return novo('span','',d,traco(ICONE[i])+`<em>${n}</em>`)})}}
 const pacote=novo('div','pacote',quadro,'<i></i><b></b>');
 
 let lugar='l',giro=-6,alvo=giro,incl=27,frente=false,atual=0,t=0,tocando=false,visivel=false,ligado=false,ultimo=0,escala=1,dx=0,dy=0,arrasta=null,larg=905,alt=610;
 const virar=()=>{quadro.style.transform=`translate(${dx-larg/2}px,${dy-alt/2}px) scale(${escala}) rotateX(${frente?0:incl}deg) rotateZ(${frente?0:giro}deg)`};
 
 function medir(){
-  const W=palco.clientWidth;lugar=W<700?'e':'l';palco.classList.toggle('estreito',lugar==='e');
-  [larg,alt]=lugar==='l'?[935,625]:[360,700];
+  const W=palco.clientWidth;lugar=W<corte?'e':'l';palco.classList.toggle('estreito',lugar==='e');
+  [larg,alt]=QUADRO[lugar];
   quadro.style.width=larg+'px';quadro.style.height=alt+'px';
   const por=(e,[x,y,w,h])=>{e.style.left=x+'px';e.style.top=y+'px';e.style.width=w+'px';e.style.height=h+'px'};
-  por(piso,lugar==='l'?[0,218,935,407]:[0,118,360,488]);
+  por(piso,PISO[lugar]);
   for(const k in PECAS){const p=PECAS[k];por(p.g,p[lugar]);por(p.sombra,p[lugar])}
   for(const k in SETAS){const s=SETAS[k];s.p.setAttribute('d',s[lugar]);s.t.style.left=s.pos[0]+'px';s.t.style.top=s.pos[1]+'px'}
   incl=lugar==='l'?27:20;if(!arrasta)alvo=giro=lugar==='l'?-6:-3;
   // Mede o quadro já inclinado, ajusta a escala à largura e centraliza.
-  dx=dy=0;escala=.9;const margem=lugar==='l'?22:10,folga=lugar==='l'?46:56;
+  dx=dy=0;escala=.9;const margem=lugar==='l'?22:10,folga=lugar==='l'?FOLGA:56;
   for(let i=0;i<3;i++){
     virar();const o=palco.getBoundingClientRect(),r=[piso,...Object.values(PECAS).map(p=>p.g)].map(e=>e.getBoundingClientRect());
     const x0=Math.min(...r.map(q=>q.left)),x1=Math.max(...r.map(q=>q.right)),y0=Math.min(...r.map(q=>q.top)),y1=Math.max(...r.map(q=>q.bottom));
@@ -66,7 +66,7 @@ function desenhar(dt){
     p.g.style.transform=`translateZ(${p.agora.toFixed(1)}px)`;p.g.classList.toggle('acesa',on);
     p.sombra.style.transform=`translate3d(${(p.agora*.28).toFixed(1)}px,${(p.agora*.5).toFixed(1)}px,1px)`;
     if(p.agentes)p.partes.forEach((e,i)=>e.classList.toggle('on',m.a===i));
-    if(p.fichas){const qual=m.seta==='entrega'||m.txt==='merge'?2:m.tipo==='Comentário'?1:0;p.partes.forEach((e,i)=>e.classList.toggle('on',on&&i===qual))}}
+    if(p.fichas){const qual=m.ficha??(m.seta==='entrega'||m.txt==='merge'?2:m.tipo==='Comentário'?1:0);p.partes.forEach((e,i)=>e.classList.toggle('on',on&&i===qual))}}
   for(const k in SETAS){SETAS[k].p.classList.toggle('viva',k===m.seta);SETAS[k].t.classList.toggle('viva',k===m.seta)}
   // O pacote vai, ou vai com a pergunta e volta com a resposta, e então espera a leitura.
   const parado=quieto&&!tocando,meio=m.vai&&t<m.viagem/2&&!parado,volta=m.volta||m.vai&&!meio,txt=meio?m.vai:m.txt;
