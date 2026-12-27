@@ -56,6 +56,9 @@ table{border-collapse:collapse;width:100%;margin:0 0 20px;font-size:15px}th,td{t
 .toc{font-size:14px;position:sticky;top:calc(var(--barra) + 20px);align-self:start;max-height:calc(100vh - var(--barra) - 40px);overflow-y:auto}.toc b{display:block;margin-bottom:4px}.toc a{display:block;padding:5px 0;color:var(--soft);text-decoration:none}.toc a:hover{color:var(--ink);text-decoration:underline}
 .bloco{padding-block:0 34px;margin-bottom:34px;border-bottom:1px solid var(--rule)}.bloco:last-of-type{border:0;margin:0}.bloco header p{color:var(--soft)}
 
+/* fotos de tela */
+.foto{margin:0 0 22px}.foto a{display:block;width:fit-content;max-width:100%}.foto img{display:block;max-width:100%;height:auto;border:1px solid var(--rule);border-radius:6px}.foto figcaption{margin-top:6px;color:var(--soft);font-size:14px;max-width:70ch}
+
 /* tutorial */
 .mig{font-size:14px;color:var(--soft);margin:0 0 14px}.mig a{color:inherit}
 .meta{color:var(--soft);font-size:14px;margin:0 0 10px}
