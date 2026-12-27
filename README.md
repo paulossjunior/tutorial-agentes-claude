@@ -11,12 +11,12 @@ A documentação segue o [Diátaxis](https://diataxis.fr): uma página para cada
 | Página | Para quando você quer |
 |---|---|
 | [Mapa de estudos](https://paulossjunior.github.io/tutorial-agentes-claude/) | Planejar: sete etapas em 16 semanas, com cursos e documentação oficiais |
-| [Roteiro](https://paulossjunior.github.io/tutorial-agentes-claude/roteiro.html) | Escolher por onde começar: mapa que liga o tutorial Automatize com Multica, os Guias e o Avançado, com caminhos por objetivo e progresso |
-| [Automatize com Multica](https://paulossjunior.github.io/tutorial-agentes-claude/tutorial.html) | Aprender fazendo: de uma máquina virtual no seu computador ao primeiro pull request, em onze paradas, e depois para um [servidor alugado](https://paulossjunior.github.io/tutorial-agentes-claude/servidor.html), com uma [preparação](https://paulossjunior.github.io/tutorial-agentes-claude/preparo.html) para quem nunca usou terminal ou GitHub |
-| [Avançado](https://paulossjunior.github.io/tutorial-agentes-claude/equipe.html) | Ir além: equipe de nove agentes em CrewAI, LangChain ou Multica, explicada para leigos e com todos os prompts; medição e otimização com OpenTelemetry, LangSmith ou Langfuse, com simulação sem conta e sem custo; ferramentas com MCP, Code Mode e PTC; padrões de projeto, especificação primeiro e boas práticas |
-| [Guias](https://paulossjunior.github.io/tutorial-agentes-claude/guias.html) | Resolver: usar em um projeto seu, escrever issues, corrigir entregas, controlar custos, exigir registro, webhook, pausar, atualizar, acompanhar pelo aplicativo do Multica, ver os rastros com o Langfuse |
-| [Referência](https://paulossjunior.github.io/tutorial-agentes-claude/referencia.html) | Consultar: requisitos, portas, etiquetas, horários e comandos |
-| [Explicação](https://paulossjunior.github.io/tutorial-agentes-claude/explicacao.html) | Entender: por que funciona assim, segurança e alternativas |
+| [Roteiro](https://paulossjunior.github.io/tutorial-agentes-claude/roteiro.html) | Escolher por onde começar: mapa que liga Automatize com Multica e Equipe de Agentes, com caminhos por objetivo e progresso |
+| Automatize com Multica: [tutorial](https://paulossjunior.github.io/tutorial-agentes-claude/tutorial.html) | Aprender fazendo: de uma máquina virtual no seu computador ao primeiro pull request, em onze paradas, e depois para um [servidor alugado](https://paulossjunior.github.io/tutorial-agentes-claude/servidor.html), com uma [preparação](https://paulossjunior.github.io/tutorial-agentes-claude/preparo.html) para quem nunca usou terminal ou GitHub |
+| Automatize com Multica: [guias](https://paulossjunior.github.io/tutorial-agentes-claude/guias.html) | Resolver: usar em um projeto seu, escrever issues, corrigir entregas, controlar custos, exigir registro, webhook, pausar, atualizar, acompanhar pelo aplicativo do Multica, ver os rastros com o Langfuse |
+| Automatize com Multica: [referência](https://paulossjunior.github.io/tutorial-agentes-claude/referencia.html) | Consultar: requisitos, portas, etiquetas, horários e comandos |
+| Automatize com Multica: [explicação](https://paulossjunior.github.io/tutorial-agentes-claude/explicacao.html) | Entender: por que funciona assim, segurança e alternativas |
+| [Equipe de Agentes](https://paulossjunior.github.io/tutorial-agentes-claude/equipe.html) | Ir além: equipe de nove agentes em CrewAI, LangChain ou Multica, explicada para leigos e com todos os prompts; medição e otimização com OpenTelemetry, LangSmith ou Langfuse, com simulação sem conta e sem custo; ferramentas com MCP, Code Mode e PTC; padrões de projeto, especificação primeiro e boas práticas |
 
 Os arquivos usados no servidor ficam em `modelos/`:
 
@@ -55,11 +55,22 @@ Conteúdo conferido em 27 de dezembro de 2026. Os programas da equipe foram exec
 
 ## Histórico de mudanças
 
-**Versão atual: 1.1.2.** O número aparece no rodapé do site.
+**Versão atual: 1.1.3.** O número aparece no rodapé do site.
 
 O primeiro número muda quando o caminho do aluno muda e quem já começou precisa refazer algum passo. O segundo, quando entra conteúdo novo. O terceiro, quando só há correções. A 1.0.0 é a primeira versão numerada; as anteriores receberam número depois, a partir dos commits.
 
 Cada item leva ao commit; a [lista completa](https://github.com/paulossjunior/tutorial-agentes-claude/commits/main) está no GitHub.
+
+### 1.1.3: Tudo do Multica em um lugar
+
+27 de dezembro de 2026
+
+**Mudado**
+
+- Guias, Referência e Explicação saíram do menu principal e agora ficam dentro de [Automatize com Multica](https://paulossjunior.github.io/tutorial-agentes-claude/tutorial.html), ao lado do tutorial. São todos sobre o mesmo servidor
+- A seção Avançado agora se chama [Equipe de Agentes](https://paulossjunior.github.io/tutorial-agentes-claude/equipe.html)
+- A página de guias agora se chama [Guias do Multica](https://paulossjunior.github.io/tutorial-agentes-claude/guias.html)
+- A página inicial mostra as duas seções, com os atalhos de cada uma. Todos os endereços são os mesmos
 
 ### 1.1.2: Nome do tutorial
 
