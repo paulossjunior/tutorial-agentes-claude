@@ -55,11 +55,20 @@ Conteúdo conferido em 27 de dezembro de 2026. Os programas da equipe foram exec
 
 ## Histórico de mudanças
 
-**Versão atual: 1.1.4.** O número aparece no rodapé do site.
+**Versão atual: 1.1.5.** O número aparece no rodapé do site.
 
 O primeiro número muda quando o caminho do aluno muda e quem já começou precisa refazer algum passo. O segundo, quando entra conteúdo novo. O terceiro, quando só há correções. A 1.0.0 é a primeira versão numerada; as anteriores receberam número depois, a partir dos commits.
 
 Cada item leva ao commit; a [lista completa](https://github.com/paulossjunior/tutorial-agentes-claude/commits/main) está no GitHub.
+
+### 1.1.5: Uma página para escolher
+
+27 de dezembro de 2026
+
+**Mudado**
+
+- A decisão entre chamada direta, Code Mode e PTC e todas as medidas de tokens agora ficam em uma página só: [Escolha entre os três](https://paulossjunior.github.io/tutorial-agentes-claude/mcp-5.html). Antes, estavam em três páginas, com números repetidos
+- As páginas de [Code Mode](https://paulossjunior.github.io/tutorial-agentes-claude/mcp-3.html) e de [PTC](https://paulossjunior.github.io/tutorial-agentes-claude/mcp-4.html) dizem em poucas linhas quando usar e levam à página de escolha. Os comandos são os mesmos
 
 ### 1.1.4: Guia do Langfuse no lugar certo
 
