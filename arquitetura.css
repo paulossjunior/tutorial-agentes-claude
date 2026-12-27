@@ -1,6 +1,6 @@
 /* Diagrama C4 em 3D da página da arquitetura. As cores de texto e fundo vêm do site.css. */
 .passo.larga{grid-column:2/-1;max-width:980px}.passo.larga>p,.passo.larga>h1{max-width:680px}@media(max-width:1100px){.passo.larga{max-width:none}}@media(max-width:800px){.passo.larga{grid-column:auto}}
-.cena{margin:0 0 28px;--pessoa:light-dark(#0b3c6f,#1b5a9c);--dentro:light-dark(#1a6fc4,#2b78c5);--fora:light-dark(#66707c,#5d6670)}
+.cena{container-type:inline-size;margin:0 0 28px;--pessoa:light-dark(#0b3c6f,#1b5a9c);--dentro:light-dark(#1a6fc4,#2b78c5);--fora:light-dark(#66707c,#5d6670)}
 .cena-topo{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);border:1px solid var(--rule);border-bottom:0;border-radius:8px 8px 0 0}
 .cena-lado{display:flex;flex-direction:column;justify-content:space-between;padding:14px 18px}.cena-legenda span{line-height:1.45}.cena-legenda b{display:block;margin-bottom:4px}
 .carta{display:flex;flex-direction:column;height:232px;box-sizing:border-box;padding:12px 16px;border-left:1px solid var(--rule);background:var(--wash);border-radius:0 8px 0 0}
@@ -33,6 +33,7 @@
 .agentes{display:grid;grid-template-columns:repeat(4,1fr);gap:7px 0;margin:9px -9px 0}.agentes span{display:grid;justify-items:center;gap:1px;border-radius:7px;padding:3px 0}
 .agentes svg{width:21px;height:21px}.agentes em{font-size:10px;font-style:normal;line-height:1.15;white-space:nowrap}
 .agentes.fazeres{grid-template-columns:repeat(2,1fr);gap:7px;margin:11px 0 0}.fazeres span{grid-template-columns:auto 1fr;justify-items:start;align-items:center;gap:7px;padding:6px 8px;background:rgb(255 255 255/.14)}.agentes.fazeres svg{width:17px;height:17px}.agentes.fazeres em{font-size:12px}
+.agentes.fila{grid-template-columns:repeat(7,1fr);margin-top:12px}.agentes.fila em{font-size:11px}.estreito .agentes.fila{grid-template-columns:repeat(4,1fr);margin-top:7px}.estreito .agentes.fila em{font-size:10px}
 .fichas .on,.agentes .on{background:#ffc66d;color:#10243a;font-weight:600}
 .pacote{left:0;top:0;width:0;height:0;transform-style:preserve-3d}.pacote i{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3d6,#ffb02e 55%,#d9730d);box-shadow:0 0 16px 3px rgb(255 176 46/.65)}
 .pacote b{position:absolute;left:0;bottom:15px;transform:translateX(-50%);padding:3px 10px;border-radius:6px;background:light-dark(#10243a,#fff);color:light-dark(#fff,#10243a);font-size:13px;white-space:nowrap}
@@ -49,5 +50,5 @@
 .cena-passos button:hover{background:var(--hover)}.cena-passos .agora button{background:var(--sel);color:var(--sel-ink)}.cena-passos .agora button::before{color:inherit}
 .estreito .c4-titulo{max-width:180px;line-height:1.3}.estreito .c4-titulo b{display:block}.estreito .frase,.estreito .rosto p{display:none}.estreito .cab svg{width:26px;height:26px;padding:4px}.estreito .cab{gap:7px}.estreito .rosto{padding:9px}.estreito .cab b{font-size:14px}.estreito .fichas{margin-top:5px;gap:4px}.estreito .fichas span{padding:1px 6px;font-size:10.5px}.estreito .piso span{left:auto;right:16px;bottom:18px}.estreito .agentes{margin-top:7px;gap:4px 0}.estreito .agentes.fazeres{gap:5px}.estreito .fazeres span{padding:4px 7px}
 @media(max-width:560px){.cena-chave .cena-dica{display:none}}
-@media(max-width:760px){.cena-topo{display:block}.cena-lado{padding:10px 14px}.carta .mono{font-size:12px}.cena-legenda b{margin:0}.cena-legenda span{display:none}.carta{height:276px;padding:10px 12px;border-left:0;border-top:1px solid var(--rule);border-radius:0}.carta-cab{flex-wrap:wrap;gap:4px 8px}}
+@container(max-width:620px){.cena-topo{display:block}.cena-lado{padding:10px 14px}.carta .mono{font-size:12px}.cena-legenda b{margin:0}.cena-legenda span{display:none}.carta{height:276px;padding:10px 12px;border-left:0;border-top:1px solid var(--rule);border-radius:0}.carta-cab{flex-wrap:wrap;gap:4px 8px}}
 @media(prefers-reduced-motion:reduce){.ponteiro{animation:none!important}.mundo.virando{transition:none}}
