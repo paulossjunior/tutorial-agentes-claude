@@ -3,7 +3,9 @@
 const K='tutorial-v1',T={'USUARIO-ADM':'adm','IP-DO-SERVIDOR':'ip','SEU-USUARIO':'user','SEU-REPO':'repo','voce@example.com':'mail','multica.example.com':'dom','ID-DO-RUNTIME':'rt','ID-DA-AUTOMACAO':'ap'};
 const all=(s,r=document)=>[...r.querySelectorAll(s)];
 let S={v:{},p:{}};
-try{const o=JSON.parse(localStorage.getItem(K));if(o)S={v:o.v||{},p:o.p||{}}}catch(e){}
+try{const o=JSON.parse(localStorage.getItem(K));if(o)S={v:o.v||{},p:o.p||{},n:o.n}}catch(e){}
+// O tutorial tinha dez paradas, e a décima era a que hoje é a décima primeira.
+if(S.n!==11){if(S.p.ok10){S.p.ok11=true;delete S.p.ok10}S.n=11}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const good=x=>/^[\w.@+:-]{1,80}$/.test(x);
 const re=new RegExp(Object.keys(T).map(k=>k.replace(/\./g,'\\.')).join('|'),'g');
@@ -48,11 +50,11 @@ all('input[data-v]').forEach(ligar);
 fill();
 
 // Progresso: uma marca por parada, em todas as páginas do tutorial.
-const N=10,draw=()=>{
+const N=11,draw=()=>{
   all('[data-p]').forEach(l=>l.classList.toggle('ok',!!S.p['ok'+l.dataset.p]));
   let n=0,prox=0;for(let i=1;i<=N;i++){if(S.p['ok'+i])n++;else prox=prox||i}
   all('progress').forEach(e=>e.value=n);
-  all('.andou').forEach(e=>e.textContent=n===N?'Você concluiu as dez paradas.':`${n} de ${N} paradas concluídas`);
+  all('.andou').forEach(e=>e.textContent=n===N?'Você concluiu as onze paradas.':`${n} de ${N} paradas concluídas`);
   const c=document.getElementById('comecar');
   if(c&&n){c.textContent=prox?`Continuar na parada ${prox}`:'Encerrar e limpar';c.href=prox?`parada-${String(prox).padStart(2,'0')}.html`:'limpeza.html'}};
 all('.feita input').forEach(c=>{c.checked=!!S.p[c.id];c.addEventListener('change',()=>{S.p[c.id]=c.checked;save();draw()})});
