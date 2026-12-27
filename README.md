@@ -55,22 +55,40 @@ Conteúdo conferido em 27 de dezembro de 2026. Os programas da equipe foram exec
 
 ## Histórico de mudanças
 
-Do mais novo para o mais antigo. Cada item leva ao commit; a [lista completa](https://github.com/paulossjunior/tutorial-agentes-claude/commits/main) está no GitHub.
+**Versão atual: 1.0.0.** O número aparece no rodapé do site.
 
-### 27 de dezembro de 2026
+O primeiro número muda quando o caminho do aluno muda e quem já começou precisa refazer algum passo. O segundo, quando entra conteúdo novo. O terceiro, quando só há correções. A 1.0.0 é a primeira versão numerada; as anteriores receberam número depois, a partir dos commits.
+
+Cada item leva ao commit; a [lista completa](https://github.com/paulossjunior/tutorial-agentes-claude/commits/main) está no GitHub.
+
+### 1.0.0: Rastros no seu computador
+
+27 de dezembro de 2026
 
 **Adicionado**
 
 - Guia [Ver os rastros no seu computador, com o Langfuse](https://paulossjunior.github.io/tutorial-agentes-claude/guias.html#langfuse), com fotos. O simulador envia os rastros ao destino do `.env` com `--enviar`, e avisa se eles não chegam ([`15acbd7`](https://github.com/paulossjunior/tutorial-agentes-claude/commit/15acbd7)) ([`79233b9`](https://github.com/paulossjunior/tutorial-agentes-claude/commit/79233b9))
 - Opção `--sem-erro` no simulador, para pular o erro de propósito ([`e70814c`](https://github.com/paulossjunior/tutorial-agentes-claude/commit/e70814c))
+- Número da versão no rodapé de todas as páginas, com link para este histórico
+- Histórico de mudanças no README ([`ca21287`](https://github.com/paulossjunior/tutorial-agentes-claude/commit/ca21287))
+
+### 0.9.0: Fotos, erros comuns e simulação
+
+27 de dezembro de 2026
+
+**Adicionado**
+
 - [Simulação do LangSmith](https://paulossjunior.github.io/tutorial-agentes-claude/otimizar-2.html#simulacao), sem conta e sem custo, para LangChain e CrewAI ([`6489d28`](https://github.com/paulossjunior/tutorial-agentes-claude/commit/6489d28))
 - Tabelas "Se der errado" nas paradas e guia do [aplicativo do Multica](https://paulossjunior.github.io/tutorial-agentes-claude/guias.html#aplicativo) ([`3de5020`](https://github.com/paulossjunior/tutorial-agentes-claude/commit/3de5020))
 - Fotos de tela nas paradas 6 a 11 ([`a2aaeda`](https://github.com/paulossjunior/tutorial-agentes-claude/commit/a2aaeda))
-- Caminho local: tudo roda primeiro em uma máquina virtual no seu computador e depois vai para um [servidor alugado](https://paulossjunior.github.io/tutorial-agentes-claude/servidor.html) ([`16ba768`](https://github.com/paulossjunior/tutorial-agentes-claude/commit/16ba768))
-- [Roteiro](https://paulossjunior.github.io/tutorial-agentes-claude/roteiro.html) que liga Tutorial, Guias e Avançado, com mapa ilustrado e progresso ([`de823cd`](https://github.com/paulossjunior/tutorial-agentes-claude/commit/de823cd)) ([`a2c3e27`](https://github.com/paulossjunior/tutorial-agentes-claude/commit/a2c3e27))
-- Tutoriais completos da equipe em CrewAI, LangChain e Multica, com todos os prompts, e seção de otimização ([`fce0299`](https://github.com/paulossjunior/tutorial-agentes-claude/commit/fce0299))
-- Seção [Avançado](https://paulossjunior.github.io/tutorial-agentes-claude/equipe.html): equipe de nove agentes, padrões de projeto, especificação primeiro e boas práticas ([`85460d1`](https://github.com/paulossjunior/tutorial-agentes-claude/commit/85460d1))
-- [Preparação](https://paulossjunior.github.io/tutorial-agentes-claude/preparo.html) para iniciantes, parada sobre correções e guias de issues, correção e custos ([`eb763c7`](https://github.com/paulossjunior/tutorial-agentes-claude/commit/eb763c7))
+
+**Corrigido**
+
+- CrewAI: o exercício do erro parava antes de criar o rastro, e o trecho com erro ia sem a entrada ([`6489d28`](https://github.com/paulossjunior/tutorial-agentes-claude/commit/6489d28))
+
+### 0.8.0: Correções pela issue
+
+27 de dezembro de 2026
 
 **Mudado**
 
@@ -82,17 +100,52 @@ Do mais novo para o mais antigo. Cada item leva ao commit; a [lista completa](ht
 
 **Corrigido**
 
-- CrewAI: o exercício do erro parava antes de criar o rastro, e o trecho com erro ia sem a entrada ([`6489d28`](https://github.com/paulossjunior/tutorial-agentes-claude/commit/6489d28))
 - O envio da branch pelo agente falhava na primeira tentativa ([`c5ddaf5`](https://github.com/paulossjunior/tutorial-agentes-claude/commit/c5ddaf5))
 - A issue nova demorava a entrar na lista; o tutorial agora espera dez segundos antes de chamar o agente ([`8011ec2`](https://github.com/paulossjunior/tutorial-agentes-claude/commit/8011ec2))
-- Multipass: foto da máquina, liberação de espaço e entrega da chave, conforme o teste em um Mac ([`0cbc18e`](https://github.com/paulossjunior/tutorial-agentes-claude/commit/0cbc18e)) ([`713a6be`](https://github.com/paulossjunior/tutorial-agentes-claude/commit/713a6be))
 
-### 26 de dezembro de 2026
+### 0.7.0: Primeiro no seu computador
+
+27 de dezembro de 2026
 
 **Adicionado**
 
-- Tutorial da busca periódica: o Multica procura tarefas novas no GitHub em horários marcados ([`dc10254`](https://github.com/paulossjunior/tutorial-agentes-claude/commit/dc10254))
-- Descrição do servidor mínimo e comandos de instalação no Ubuntu ([`dc10254`](https://github.com/paulossjunior/tutorial-agentes-claude/commit/dc10254))
+- Caminho local: tudo roda primeiro em uma máquina virtual no seu computador e depois vai para um [servidor alugado](https://paulossjunior.github.io/tutorial-agentes-claude/servidor.html) ([`16ba768`](https://github.com/paulossjunior/tutorial-agentes-claude/commit/16ba768))
+
+**Corrigido**
+
+- Multipass: foto da máquina, liberação de espaço e entrega da chave, conforme o teste em um Mac ([`0cbc18e`](https://github.com/paulossjunior/tutorial-agentes-claude/commit/0cbc18e)) ([`713a6be`](https://github.com/paulossjunior/tutorial-agentes-claude/commit/713a6be))
+
+### 0.6.0: Roteiro
+
+27 de dezembro de 2026
+
+**Adicionado**
+
+- [Roteiro](https://paulossjunior.github.io/tutorial-agentes-claude/roteiro.html) que liga Tutorial, Guias e Avançado, com mapa ilustrado e progresso ([`de823cd`](https://github.com/paulossjunior/tutorial-agentes-claude/commit/de823cd)) ([`a2c3e27`](https://github.com/paulossjunior/tutorial-agentes-claude/commit/a2c3e27))
+
+### 0.5.0: Seção Avançado
+
+27 de dezembro de 2026
+
+**Adicionado**
+
+- Tutoriais completos da equipe em CrewAI, LangChain e Multica, com todos os prompts, e seção de otimização ([`fce0299`](https://github.com/paulossjunior/tutorial-agentes-claude/commit/fce0299))
+- Seção [Avançado](https://paulossjunior.github.io/tutorial-agentes-claude/equipe.html): equipe de nove agentes, padrões de projeto, especificação primeiro e boas práticas ([`85460d1`](https://github.com/paulossjunior/tutorial-agentes-claude/commit/85460d1))
+
+### 0.4.0: Preparação e correções
+
+27 de dezembro de 2026
+
+**Adicionado**
+
+- [Preparação](https://paulossjunior.github.io/tutorial-agentes-claude/preparo.html) para iniciantes, parada sobre correções e guias de issues, correção e custos ([`eb763c7`](https://github.com/paulossjunior/tutorial-agentes-claude/commit/eb763c7))
+
+### 0.3.0: Site novo
+
+26 de dezembro de 2026
+
+**Adicionado**
+
 - Página de limpeza: pausar o agente, revogar o token e apagar o servidor ([`100ebc7`](https://github.com/paulossjunior/tutorial-agentes-claude/commit/100ebc7))
 
 **Mudado**
@@ -100,9 +153,20 @@ Do mais novo para o mais antigo. Cada item leva ao commit; a [lista completa](ht
 - Site dividido em tutorial, guias, referência e explicação, seguindo o Diátaxis ([`31a6d72`](https://github.com/paulossjunior/tutorial-agentes-claude/commit/31a6d72))
 - Visual claro com o Fluent 2 da Microsoft, botão de tema escuro e uma página por parada ([`100ebc7`](https://github.com/paulossjunior/tutorial-agentes-claude/commit/100ebc7))
 
-### 25 de dezembro de 2026
+### 0.2.0: Busca periódica
+
+26 de dezembro de 2026
 
 **Adicionado**
 
-- Primeira versão: mapa de estudos com fontes oficiais e tutorial do servidor que transforma issues em pull requests ([`0251fbe`](https://github.com/paulossjunior/tutorial-agentes-claude/commit/0251fbe))
+- Tutorial da busca periódica: o Multica procura tarefas novas no GitHub em horários marcados ([`dc10254`](https://github.com/paulossjunior/tutorial-agentes-claude/commit/dc10254))
+- Descrição do servidor mínimo e comandos de instalação no Ubuntu ([`dc10254`](https://github.com/paulossjunior/tutorial-agentes-claude/commit/dc10254))
+
+### 0.1.0: Primeira versão
+
+25 de dezembro de 2026
+
+**Adicionado**
+
+- Mapa de estudos com fontes oficiais e tutorial do servidor que transforma issues em pull requests ([`0251fbe`](https://github.com/paulossjunior/tutorial-agentes-claude/commit/0251fbe))
 - Arquivos de modelo ligados ao tutorial ([`18198fa`](https://github.com/paulossjunior/tutorial-agentes-claude/commit/18198fa))
