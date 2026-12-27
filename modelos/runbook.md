@@ -22,8 +22,16 @@ conta do GitHub, e é assim que se sabe quem escreveu.
    `docs/registros/MODELO.md`. Descreva o que aconteceu de fato. Em uma
    correção, atualize o registro que já existe e preencha "Revisões".
 9. Atualize o README ou a documentação se o uso do projeto mudou.
-10. Faça commit e push da branch. Se ainda não houver pull request, abra um
-    com `Closes #N`. Se houver, o push já o atualiza.
+10. Faça commit e envie a branch com este comando, que usa o login do GitHub
+    que o Multica entrega a você:
+
+    git -c credential.https://github.com.helper= \
+      -c credential.https://github.com.helper="!${MULTICA_GH_PATH:-gh} auth git-credential" \
+      push -u origin agente/issue-N
+
+    Se ainda não houver pull request, abra um com `Closes #N`. Se houver, o
+    push já o atualiza. Só siga adiante quando `gh pr view agente/issue-N`
+    mostrar o pull request com o seu último commit.
 11. Comente na issue: link do pull request, resumo em até cinco linhas,
     resultado dos testes e o que ficou pendente. Em uma correção, diga também
     o que mudou em cada ponto pedido.

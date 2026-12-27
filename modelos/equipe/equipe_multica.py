@@ -16,6 +16,8 @@ NOME = "Equipe de agentes"
 
 GERAL = """Leia a tarefa e todos os comentários. Trabalhe no repositório do projeto, na branch equipe/ID,
 onde ID é o identificador desta tarefa. Crie a branch a partir da main se ela não existir.
+Para enviar a branch, use o login do GitHub que o Multica entrega a você:
+git -c credential.https://github.com.helper= -c credential.https://github.com.helper="!${MULTICA_GH_PATH:-gh} auth git-credential" push -u origin equipe/ID
 Publique a sua entrega em um comentário. Uma devolução vai com a lista de problemas.
 Se a tarefa já voltou três vezes para Desenvolvimento, mova para Bloqueado e explique o que falta."""
 

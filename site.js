@@ -68,6 +68,19 @@ if(li.length){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)li.forEach(a=>a.classList.toggle('aqui',a.hash==='#'+e.target.id))}),{rootMargin:'-10% 0px -80% 0px'});
   all('.bloco').forEach(s=>io.observe(s))}
 
+// Em telas estreitas, os links do topo ficam em uma lista que este botão abre.
+const barra=document.querySelector('.barra');
+if(barra){
+  const nav=barra.querySelector('.in'),lista=document.createElement('div'),b=document.createElement('button');
+  lista.className='links';lista.id='links';lista.append(...all('a:not(.casa),#tema',nav));
+  b.type='button';b.id='menu';b.setAttribute('aria-controls','links');nav.append(b,lista);barra.classList.add('com-menu');
+  const abrir=x=>{barra.classList.toggle('aberto',x);b.setAttribute('aria-expanded',x);b.setAttribute('aria-label',x?'Fechar menu':'Abrir menu');
+    b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${x?'M6 6l12 12M18 6L6 18':'M4 7h16M4 12h16M4 17h16'}"/></svg>`};
+  abrir(false);b.addEventListener('click',()=>abrir(!barra.classList.contains('aberto')));
+  document.addEventListener('click',e=>{if(!barra.contains(e.target))abrir(false)});
+  barra.addEventListener('focusout',e=>{if(e.relatedTarget&&!barra.contains(e.relatedTarget))abrir(false)});
+  barra.addEventListener('keydown',e=>{if(e.key==='Escape'&&barra.classList.contains('aberto')){abrir(false);b.focus()}})}
+
 const bt=document.getElementById('tema'),raiz=document.documentElement;
 const nome=()=>bt.textContent=raiz.dataset.theme==='dark'?'Tema claro':'Tema escuro';
 if(bt){nome();bt.addEventListener('click',()=>{
