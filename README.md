@@ -70,6 +70,10 @@ Cada item leva ao commit; a [lista completa](https://github.com/paulossjunior/tu
 - Desenho animado do projeto na primeira parte do [CrewAI](https://paulossjunior.github.io/tutorial-agentes-claude/equipe-crewai.html#s1) e do [LangChain](https://paulossjunior.github.io/tutorial-agentes-claude/equipe-langchain.html#s1): da issue ao pull request, com 16 exemplos de mensagens em cada um
 - [Monte uma equipe](https://paulossjunior.github.io/tutorial-agentes-claude/equipe.html#s3) reúne os links dos quatro desenhos
 
+**Corrigido**
+
+- Desenhos animados: em telas médias, como a do tablet, a contagem de mensagens saía da caixa
+
 ### 1.3.0: Desenho do servidor com o Multica
 
 27 de dezembro de 2026
