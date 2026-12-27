@@ -82,6 +82,10 @@ if(barra){
   barra.addEventListener('focusout',e=>{if(e.relatedTarget&&!barra.contains(e.relatedTarget))abrir(false)});
   barra.addEventListener('keydown',e=>{if(e.key==='Escape'&&barra.classList.contains('aberto')){abrir(false);b.focus()}})}
 
+// O número da versão no rodapé. Ao publicar uma versão, mude aqui e no histórico do README.
+const VERSAO='1.0.0',pe=document.querySelector('footer .in');
+if(pe){const v=document.createElement('p');v.innerHTML=`Versão ${VERSAO}. <a href="https://github.com/paulossjunior/tutorial-agentes-claude#histórico-de-mudanças">Veja o que mudou</a>`;pe.append(v)}
+
 const bt=document.getElementById('tema'),raiz=document.documentElement;
 const nome=()=>bt.textContent=raiz.dataset.theme==='dark'?'Tema claro':'Tema escuro';
 if(bt){nome();bt.addEventListener('click',()=>{
