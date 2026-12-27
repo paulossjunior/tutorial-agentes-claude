@@ -1,6 +1,6 @@
 // Copiar comandos, preencher os dados do aluno e guardar o progresso. Tudo fica neste navegador.
 {
-const K='tutorial-v1',T={'USUARIO-ADM':'adm','IP-DO-SERVIDOR':'ip','SEU-USUARIO':'user','SEU-REPO':'repo','voce@example.com':'mail','multica.example.com':'dom','ID-DO-RUNTIME':'rt','ID-DA-AUTOMACAO':'ap'};
+const K='tutorial-v1',T={'USUARIO-ADM':'adm','IP-DO-SERVIDOR':'ip','SEU-USUARIO':'user','SEU-REPO':'repo','voce@example.com':'mail','multica.example.com':'dom','ID-DO-RUNTIME':'rt','ID-DA-AUTOMACAO':'ap','ID-DO-PROJETO':'proj'};
 const all=(s,r=document)=>[...r.querySelectorAll(s)];
 let S={v:{},p:{}};
 try{const o=JSON.parse(localStorage.getItem(K));if(o)S={v:o.v||{},p:o.p||{},n:o.n}}catch(e){}
@@ -37,7 +37,7 @@ const ligar=e=>{
 };
 
 // Dados que os comandos desta página usam e que o aluno ainda não preencheu.
-const R={user:'Seu usuário do GitHub',repo:'Nome do repositório de teste',mail:'Seu e-mail',ip:'IP do servidor',adm:'Usuário administrador',rt:'ID do runtime',ap:'ID da automação'};
+const R={user:'Seu usuário do GitHub',repo:'Nome do repositório de teste',mail:'Seu e-mail',ip:'IP do servidor',adm:'Usuário administrador',rt:'ID do runtime',ap:'ID da automação',proj:'ID do projeto no Multica'};
 const alvo=document.getElementById('faltam');
 if(alvo){
   const usa=new Set(all('var[data-v]').map(e=>e.dataset.v)),tem=new Set(all('input[data-v]').map(e=>e.dataset.v));

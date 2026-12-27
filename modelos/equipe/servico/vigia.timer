@@ -1,0 +1,9 @@
+[Unit]
+Description=Verifica o mural a cada cinco minutos
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Equipe de agentes com LangChain e LangGraph</title>
+<meta name="description" content="Monte com LangGraph uma equipe de nove agentes, com testers em paralelo e aprovação que sobrevive a reinícios.">
+<script>try{if(localStorage.getItem('tema')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="barra"><nav class="in" aria-label="Principal"><a class="casa" href="index.html">Agentes com Claude</a><a href="index.html">Mapa de estudos</a><a href="tutorial.html">Tutorial</a><a href="equipe.html" aria-current=page>Avançado</a><a href="guias.html">Guias</a><a href="referencia.html">Referência</a><a href="explicacao.html">Explicação</a><button id="tema" type="button">Tema escuro</button></nav></header>
+<div class="in folha tres"><nav class="lado" aria-label="Páginas avançadas"><b><a href="equipe.html">Avançado</a></b><ol><li><a href="equipe.html">Monte uma equipe</a></li><li><a href="equipe-crewai.html">Equipe com CrewAI</a></li><li><a href="equipe-langchain.html" aria-current=page>Equipe com LangChain</a></li><li><a href="equipe-multica.html">Equipe com Multica</a></li><li><a href="padroes.html">Padrões de projeto</a></li><li><a href="especificacao.html">Especificação primeiro</a></li><li><a href="praticas.html">Boas práticas e dicas</a></li></ol></nav><main class="passo"><p class="mig"><a href="equipe.html">Avançado</a> / LangChain</p><h1>Monte a equipe com LangChain</h1><p>O LangChain cria cada agente. O <b>LangGraph</b> liga os agentes em um grafo com estado salvo: você pode aprovar o plano hoje ou na semana que vem. Antes, <a href="equipe.html#s4">prepare o projeto</a>.</p><p><b>Nesta página, você vai:</b></p><ul class="metas"><li>Entender nós, estado e pausa</li><li>Levar uma issue até o pull request, em dois comandos</li><li>Pôr no ar e ligar o monitoramento</li></ul><div id="faltam" class="dados" hidden></div><h2 id="s1">Instale e guarde a chave</h2><p>Crie uma chave em <a href="https://platform.claude.com/settings/keys">platform.claude.com</a> e defina um <a href="https://platform.claude.com/settings/limits">limite de gasto</a>. Depois, instale o uv, que baixa as bibliotecas em um ambiente separado, e abra o arquivo da chave:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>curl -LsSf https://astral.sh/uv/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"
+cd ~/equipe
+(umask 077; nano .env)</pre></figure><p>Escreva no arquivo, com a sua chave no lugar das reticências. Salve com <b>Ctrl+O</b> e saia com <b>Ctrl+X</b>:</p><figure class="cmd arq"><figcaption>.env</figcaption><pre>ANTHROPIC_API_KEY=...
+MODELO=claude-sonnet-5-6</pre></figure><p class="alerta"><b>Deixe a chave só neste arquivo.</b> Se você usar <code>export</code>, o Claude Code da mesma conta deixa de usar o seu plano e passa a cobrar pela API.</p>
+<h2 id="s2">Entenda o programa</h2><p>Cada papel vira um agente com instruções, ferramentas e formato de resposta:</p><figure class="cmd arq"><figcaption>equipe_langgraph.py, trecho</figcaption><pre>agente = create_agent(MODELO, tools=list(ferramentas), system_prompt=papel.texto,
+                      response_format=formato)</pre></figure><p>Cada nó do grafo é uma função que recebe o estado e devolve só o que mudou. A aprovação é um nó que chama <code>interrupt</code>. O programa termina ali e, quando você responde, retoma do mesmo ponto:</p><figure class="cmd arq"><figcaption>equipe_langgraph.py, trecho</figcaption><pre>def aprovacao(e) -&gt; Command[Literal["desenvolvedor", "po"]]:
+    resposta = interrupt(plano(e))
+    if resposta == "aprovar":
+        return Command(goto="desenvolvedor")
+    return Command(goto="po", update={"revisao": resposta})</pre></figure><p>Com os testes automáticos aprovados, os dois testers trabalham ao mesmo tempo. O nó <code>decidir</code> usa <code>defer=True</code> para esperar os dois:</p><figure class="cmd arq"><figcaption>equipe_langgraph.py, trecho</figcaption><pre>return Command(goto=["tester", "pentester"], update={"testes": saida, "problemas": []})
+...
+g.add_node("decidir", decidir, defer=True)</pre></figure><p>Os testers recebem uma única ferramenta, <code>requisitar</code>, que só fala com a cópia de teste.</p><p>Leia o <a href="https://github.com/paulossjunior/tutorial-agentes-claude/blob/main/modelos/equipe/equipe_langgraph.py">programa inteiro</a> e a <a href="https://github.com/paulossjunior/tutorial-agentes-claude/blob/main/modelos/equipe/comum.py">parte comum às ferramentas</a>.</p>
+<h2 id="s3">Faça a primeira entrega</h2><p>Crie o pedido:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>cd ~/equipe/mural
+gh issue create --title "Criar o mural de recados" --body "Quero uma página com um campo de texto e um botão. O recado aparece no topo da lista, para todos. Recado vazio ou com mais de 280 letras é recusado, com um aviso."</pre></figure><p>O número da issue aparece no fim do endereço. Peça o plano:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>cd ~/equipe
+uv run --env-file .env equipe_langgraph.py 1</pre></figure><div class="veja"><b>Você deve ver</b><p>Histórias, análise e arquitetura. O programa termina, e o estado fica em <code>memoria.db</code>.</p></div><p>Leia os critérios de aceite. Se algo estiver errado, diga o que mudar e leia o plano novo:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>uv run --env-file .env equipe_langgraph.py 1 "Mostre também a hora de cada recado"</pre></figure><p>Quando estiver bom, aprove. Use o <code>tmux</code>, para o trabalho continuar se a conexão cair:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>tmux new -s equipe
+cd ~/equipe
+uv run --env-file .env equipe_langgraph.py 1 aprovar</pre></figure><div class="veja"><b>Você deve ver</b><p>Os cargos em sequência e, no fim, o endereço do pull request.</p></div>
+<h2 id="s4">Aceite e ponha no ar</h2><p>No GitHub, leia o pull request como na <a href="parada-10.html">parada 10</a>: primeiro o registro, depois o código. Se estiver certo, faça o merge. Para pedir uma correção, comente no pull request e rode a equipe de novo com o mesmo número.</p><p>Depois do merge, chame o DevOps de implantação. Ele testa a versão, dá o parecer e pergunta antes de trocar:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>cd ~/equipe
+uv run --env-file .env equipe_langgraph.py implantar</pre></figure><div class="veja"><b>Você deve ver</b><p><code>No ar:</code> e os sete primeiros caracteres da versão.</p></div><p>Para abrir o mural, crie um túnel e acesse <code>http://localhost:8090</code>:</p><figure class="cmd pc"><figcaption>No seu computador</figcaption><pre>ssh -N -L 8090:localhost:8090 multica@IP-DO-SERVIDOR</pre></figure>
+<h2 id="s5">Ligue o monitoramento</h2><p>O vigia confere o mural a cada cinco minutos. Ele procura duas coisas: se <code>/saude</code> responde e se há erro novo no registro. Só então chama o agente, que abre a issue.</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>cat &gt; ~/.config/systemd/user/vigia.service &lt;&lt;'EOF'
+[Unit]
+Description=Vigia do mural
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/equipe
+Environment=PATH=%h/.local/bin:/usr/bin:/bin
+ExecStart=%h/.local/bin/uv run --env-file .env equipe_langgraph.py monitorar
+EOF
+systemctl --user daemon-reload
+systemctl --user enable --now vigia.timer</pre></figure><p>Pare o mural de propósito e chame o vigia, sem esperar os cinco minutos:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>cd ~/equipe
+systemctl --user stop mural
+uv run --env-file .env equipe_langgraph.py monitorar
+systemctl --user start mural</pre></figure><div class="veja"><b>Você deve ver</b><p>O endereço de uma issue nova, com a etiqueta <code>manutencao</code>, a evidência e a causa provável. Rode de novo com o mural parado: ele avisa que a falha já está registrada.</p></div><p>Para a equipe resolver, rode o programa com o número dessa issue. Aqui, a causa foi você; então apenas feche a issue.</p>
+<h2 id="s6">O que saber antes de usar de verdade</h2><ul><li>Quando o grafo retoma, o nó interrompido roda de novo desde a primeira linha. Por isso, <code>interrupt</code> está sozinho em um nó, sem nada antes que não possa se repetir. Veja <a href="https://docs.langchain.com/oss/python/langgraph/interrupts">interrupts</a>.</li><li>SQLite serve para um servidor só. Com mais de um, troque o <code>SqliteSaver</code> por um banco compartilhado. Veja <a href="https://docs.langchain.com/oss/python/langgraph/persistence">persistência</a>.</li><li>O nó de aprovação guarda o plano, não os arquivos. Não mexa em <code>~/equipe/mural</code> enquanto uma issue espera resposta.</li><li>O programa foi executado do pedido ao chamado de manutenção com respostas simuladas do modelo e do GitHub. Ainda não rodou com o Claude de verdade nem em um servidor.</li></ul><div class="vai"><a class="botao" href="equipe-crewai.html">CrewAI</a><a class="botao pri" href="equipe-multica.html">Próxima: Multica</a></div></main><nav class="toc" aria-label="Nesta página"><b>Nesta página</b><a href="#s1">Instale e guarde a chave</a><a href="#s2">Entenda o programa</a><a href="#s3">Faça a primeira entrega</a><a href="#s4">Aceite e ponha no ar</a><a href="#s5">Ligue o monitoramento</a><a href="#s6">O que saber antes de usar de verdade</a></nav></div>
+<footer class="rodape"><div class="in"><p>Conferido em 27 de dezembro de 2026. Os comandos vêm da documentação e do código oficiais, mas o fluxo completo ainda não foi executado em um servidor real.</p><p><a href="https://github.com/paulossjunior/tutorial-agentes-claude">Código do site e arquivos de modelo</a></p></div></footer>
+<script src="site.js"></script>
+</body>
+</html>

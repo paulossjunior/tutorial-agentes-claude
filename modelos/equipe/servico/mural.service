@@ -1,0 +1,14 @@
+[Unit]
+Description=Mural de recados
+
+[Service]
+WorkingDirectory=%h/mural-no-ar/atual
+Environment=PORTA=8090
+Environment=BANCO=%h/mural-no-ar/mural.db
+ExecStart=/usr/bin/python3 app.py
+StandardError=append:%h/mural-no-ar/erros.log
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
