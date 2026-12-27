@@ -70,9 +70,10 @@ Cada item leva ao commit; a [lista completa](https://github.com/paulossjunior/tu
 - [Ferramentas com MCP](https://paulossjunior.github.io/tutorial-agentes-claude/mcp.html): um servidor usado por LangChain, CrewAI e Multica, com lista de tutoriais oficiais
 - [Chamadas MCP no Langfuse](https://paulossjunior.github.io/tutorial-agentes-claude/mcp-2.html), com fotos dos três
 - [Code Mode](https://paulossjunior.github.io/tutorial-agentes-claude/mcp-3.html): quando usar e quando não usar, com medições
-- [PTC](https://paulossjunior.github.io/tutorial-agentes-claude/mcp-4.html), a versão da API da Anthropic, com comparação de código e de tokens entre os três jeitos
+- [PTC](https://paulossjunior.github.io/tutorial-agentes-claude/mcp-4.html), o Code Mode da API do Claude, nos cinco passos do tutorial oficial
+- [Comparação](https://paulossjunior.github.io/tutorial-agentes-claude/mcp-5.html) de código e de tokens entre chamada direta, Code Mode e PTC
 - [Padrões de projeto para ferramentas](https://paulossjunior.github.io/tutorial-agentes-claude/padroes.html#s4), com MCP
-- Opções `--mcp` e `--codigo` e o comando `comparar` no simulador
+- Opções `--mcp` e `--codigo` e os comandos `ptc` e `comparar` no simulador
 - Estação "Ligue ferramentas" no [roteiro](https://paulossjunior.github.io/tutorial-agentes-claude/roteiro.html)
 
 ### 1.0.0: Rastros no seu computador

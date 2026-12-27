@@ -6,6 +6,7 @@
 
 uv run simular.py langchain
 uv run simular.py crewai
+uv run simular.py ptc          o ptc.py, com PTC e sem PTC
 uv run simular.py comparar     chamada direta, Code Mode e PTC, com o comparar.py
 uv run --env-file .env simular.py langchain --enviar    os rastros vão para o destino que está no seu .env
 
@@ -48,6 +49,13 @@ PROVAS = [  # título, papel e modelo de cada prova
 PERGUNTA = "Quantos recados do mural falam de reunião?"
 PROGRAMA = """r = await call_tool("listar_recados", {})
 return sum("reunião" in recado for recado in r["result"])"""
+PROGRAMA_PESSOAS = """import asyncio, json
+pessoas = ["Ana", "Bruno", "Carla", "Diego", "Elisa", "Fábio", "Gabriela", "Hugo"]
+listas = await asyncio.gather(*[recados_de({"pessoa": p}) for p in pessoas])
+contas = {}
+for pessoa, lista in zip(pessoas, listas):
+    contas[pessoa] = sum("reunião" in recado for recado in json.loads(lista))
+print(contas)"""
 PROGRAMA_PTC = """import json
 recados = json.loads(await listar_recados({}))
 print(sum("reunião" in recado for recado in recados))"""
@@ -65,6 +73,8 @@ trechos, trava, atual = {}, threading.Lock(), {"prova": ""}
 
 def responder(pedido):
     """Devolve os blocos da resposta, no formato da API da Anthropic."""
+    if any(f["name"] == "recados_de" for f in pedido.get("tools", [])):
+        return quem_mais(pedido)
     if PERGUNTA in json.dumps(pedido["messages"], ensure_ascii=False):
         return contar(pedido)
     if any(f["name"].endswith("publicar_recado") for f in pedido.get("tools", [])):
@@ -106,6 +116,24 @@ def contar(pedido):
     volta = json.dumps(voltas[-1]["content"], ensure_ascii=False)
     total = re.search(r"\d+", volta).group() if passos[0][0] == "execute" else volta.count("reunião")
     return [{"type": "text", "text": f"{total} recados falam de reunião."}]
+
+
+def quem_mais(pedido):
+    """Responde à pergunta do ptc.py. Com PTC, quem pede as listas é o programa; sem PTC, o modelo."""
+    ptc = any(f["name"] == "code_execution" for f in pedido["tools"])
+    pessoas = pedido["tools"][0]["input_schema"]["properties"]["pessoa"]["enum"]
+    ultima = pedido["messages"][-1]["content"]
+    if isinstance(ultima, str):
+        quem = {"type": "code_execution_20260120", "tool_id": "srvtoolu_0"} if ptc else {"type": "direct"}
+        programa = [{"type": "server_tool_use", "id": "srvtoolu_0", "name": "code_execution",
+                     "input": {"code": PROGRAMA_PESSOAS}, "caller": {"type": "direct"}}] if ptc else []
+        return programa + [{"type": "tool_use", "id": f"toolu_{i}", "name": "recados_de", "input": {"pessoa": p}, "caller": quem}
+                           for i, p in enumerate(pessoas)]
+    contas = {p: sum("reunião" in recado for recado in json.loads(b["content"])) for p, b in zip(pessoas, ultima)}
+    primeiro = max(contas, key=contas.get)
+    saida = [{"type": "code_execution_tool_result", "tool_use_id": "srvtoolu_0", "content": {
+        "type": "code_execution_result", "stdout": f"{contas}\n", "stderr": "", "return_code": 0, "content": []}}] if ptc else []
+    return saida + [{"type": "text", "text": f"{primeiro}, com {contas[primeiro]} recados sobre reunião."}]
 
 
 def contar_com_ptc(pedido):
@@ -251,23 +279,26 @@ def ambiente(ferramenta, endereco, pasta, modelo, enviar):
                     "OTEL_EXPORTER_OTLP_HEADERS": "x-api-key=simulacao,Langsmith-Agent-Id=equipe-mural,Langsmith-Agent-Environment=local"}
 
 
-def comparar():
-    """Roda o comparar.py, que mostra a tabela sozinho."""
+def na_tela(*comandos):
+    """Roda programas que já mostram o resultado sozinhos: o ptc.py e o comparar.py."""
     if not (AQUI / "exemplos" / "mural-cheio.json").exists():
         sys.exit("Falta o arquivo exemplos/mural-cheio.json.")
     servidor = ThreadingHTTPServer(("127.0.0.1", 0), Servidor)
     threading.Thread(target=servidor.serve_forever, daemon=True).start()
     with tempfile.TemporaryDirectory() as pasta:
-        for nome in ("comparar.py", "mural_mcp.py", "mural_codigo.py"):
+        for nome in {comandos[0][0], "mural_mcp.py", "mural_codigo.py"}:
             shutil.copy(AQUI / nome, pasta)
+        shutil.copytree(AQUI / "exemplos", Path(pasta) / "exemplos")
         shutil.copy(AQUI / "exemplos" / "mural-cheio.json", Path(pasta) / "recados.json")
         endereco = f"http://127.0.0.1:{servidor.server_port}"
-        r = subprocess.run(["uv", "run", "--quiet", "comparar.py", PERGUNTA], cwd=pasta, capture_output=True, text=True,
-                           env=ambiente("comparar", endereco, pasta, "claude-de-mentira", False))
+        for comando in comandos:
+            r = subprocess.run(["uv", "run", "--quiet", *comando], cwd=pasta, capture_output=True, text=True,
+                               env=ambiente("", endereco, pasta, "claude-de-mentira", False))
+            if r.returncode:
+                sys.exit(f"Não terminou como esperado:\n{(r.stderr or r.stdout)[-3000:]}")
+            print(r.stdout)
     servidor.shutdown()
-    if r.returncode:
-        sys.exit(f"Não terminou como esperado:\n{(r.stderr or r.stdout)[-3000:]}")
-    print(r.stdout + "\nModelo de mentira: os tokens são uma conta aproximada, sem o texto que a API acrescenta por conta dela.")
+    print("Modelo de mentira: os tokens são uma conta aproximada, sem o texto que a API acrescenta por conta dela.")
 
 
 def simular(ferramenta, provas, enviar):
@@ -390,8 +421,8 @@ for(const[titulo,lista]of RASTROS){nav.append(el('h2',titulo));lista.forEach(t=>
 
 if __name__ == "__main__":
     ferramenta, *opcoes = sys.argv[1:] or [""]
-    if ferramenta == "comparar" and not opcoes:
-        comparar()
+    if ferramenta in ("ptc", "comparar") and not opcoes:
+        na_tela(*([["ptc.py"], ["ptc.py", "--direto"]] if ferramenta == "ptc" else [["comparar.py", PERGUNTA]]))
         sys.exit()
     if ferramenta not in ("langchain", "crewai") or not set(opcoes) <= {"--enviar", "--sem-erro", "--mcp", "--codigo"}:
         sys.exit(__doc__)
