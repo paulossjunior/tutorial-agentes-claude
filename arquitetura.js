@@ -64,7 +64,7 @@ const MSG=[
 ].map(([passo,seta,txt,tipo,corpo,o={}])=>({passo,seta,txt,tipo,corpo,...o,viagem:o.vai?2.6:1.5,dura:(o.vai?2.6:1.5)+Math.min(6.5,2+corpo.length/42)}));
 
 const topo=novo('div','cena-topo'),lado=novo('div','cena-lado',topo),legenda=novo('div','cena-legenda',lado),carta=novo('div','carta',topo),palco=novo('div','cena-palco'),quadro=novo('div','mundo',palco);
-palco.setAttribute('role','img');palco.setAttribute('aria-label','Diagrama de contêineres do servidor da equipe, no estilo C4. Você e o GitHub, o seu servidor com relógio, plantão, memória, equipe e pasta de trabalho, e o Claude. Os passos estão escritos na lista abaixo.');
+quadro.setAttribute('role','img');quadro.setAttribute('aria-label','Diagrama de contêineres do servidor da equipe, no estilo C4. Você e o GitHub, o seu servidor com relógio, plantão, memória, equipe e pasta de trabalho, e o Claude. Os passos estão escritos na lista abaixo.');
 novo('div','c4-titulo',palco,'<b>Servidor da equipe</b> Diagrama de contêineres');
 const piso=novo('div','piso',quadro,'<span><b>Seu servidor</b> [Sistema]</span>');
 const chao=novo('div','chao',quadro);
