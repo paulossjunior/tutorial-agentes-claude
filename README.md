@@ -43,7 +43,7 @@ Antes de usar, troque `multica.example.com`, `SEU-USUARIO` e `SEU-REPO`. Os coma
 
 ## Editar o site
 
-São páginas HTML sem etapa de build. O tutorial começa em `tutorial.html`, segue de `parada-01.html` a `parada-11.html` e termina em `limpeza.html`. Os desenhos animados usam `arquitetura.js` e `arquitetura.css`. As peças e as mensagens de cada um estão em `desenho-equipe.js` (servidor da equipe), `desenho-multica.js` (servidor com o Multica) e `desenho-projeto.js` (projetos com CrewAI e LangChain). O estilo comum está em `site.css`, com valores do [Fluent 2](https://fluent2.microsoft.design) da Microsoft (licença MIT), e o do mapa em `mapa.css`. `site.js` copia comandos, preenche os dados do aluno e guarda o progresso no navegador. As páginas leem os arquivos de `modelos/` na hora; edite só o arquivo.
+São páginas HTML sem etapa de build. O tutorial começa em `tutorial.html`, segue de `parada-01.html` a `parada-11.html` e termina em `limpeza.html`. Os desenhos animados usam `arquitetura.js` e `arquitetura.css`. As peças e as mensagens de cada um estão em `desenho-equipe.js` (servidor da equipe), `desenho-multica.js` (servidor com o Multica) e `desenho-projeto.js` (projetos com CrewAI e LangChain). O estilo comum está em `site.css`, com valores do [Fluent 2](https://fluent2.microsoft.design) da Microsoft (licença MIT), e o do mapa em `mapa.css`. O caminho no topo de cada página (`<nav class="mig">`) é HTML comum e usa os nomes do menu ao lado: página nova ou nome trocado, mude nos dois. `site.js` copia comandos, preenche os dados do aluno e guarda o progresso no navegador. As páginas leem os arquivos de `modelos/` na hora; edite só o arquivo.
 
 Para ver as mudanças, rode na pasta do projeto e abra `http://localhost:4173`:
 
@@ -55,11 +55,25 @@ Conteúdo conferido em 27 de dezembro de 2026. Os programas da equipe foram exec
 
 ## Histórico de mudanças
 
-**Versão atual: 1.4.0.** O número aparece no rodapé do site.
+**Versão atual: 1.5.0.** O número aparece no rodapé do site.
 
 O primeiro número muda quando o caminho do aluno muda e quem já começou precisa refazer algum passo. O segundo, quando entra conteúdo novo. O terceiro, quando só há correções. A 1.0.0 é a primeira versão numerada; as anteriores receberam número depois, a partir dos commits.
 
 Cada item leva ao commit; a [lista completa](https://github.com/paulossjunior/tutorial-agentes-claude/commits/main) está no GitHub.
+
+### 1.5.0: Migalha de pão e correções da auditoria
+
+27 de dezembro de 2026
+
+**Novo**
+
+- Todas as páginas, menos a primeira, mostram no topo o caminho desde o Mapa de estudos. Cada nível é um link
+
+**Corrigido**
+
+- [Leve para o servidor](https://paulossjunior.github.io/tutorial-agentes-claude/servidor.html): quem levava o servidor da equipe parava em `Falta a linha EQUIPE no .env`. A página agora manda escrever as duas linhas de novo e desligar o relógio antes de fazer o pacote
+- [Monte uma equipe](https://paulossjunior.github.io/tutorial-agentes-claude/equipe.html#s4) e o roteiro diziam para concluir as paradas 1 a 8 em qualquer caso. Para CrewAI e LangChain, bastam 1, 2, 3 e 6
+- [Encerre e limpe](https://paulossjunior.github.io/tutorial-agentes-claude/limpeza.html) agora inclui a equipe de agentes, a chave da API e a do LangSmith
 
 ### 1.4.0: Desenhos dos projetos com CrewAI e LangChain
 

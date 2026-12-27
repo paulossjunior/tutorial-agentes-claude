@@ -28,7 +28,7 @@ main>section,.fase{padding-block:clamp(28px,3.4vw,42px);border-bottom:1px solid 
 .foi>circle{fill:var(--c)}.foi .ic{stroke:var(--bg)}.e.foi:hover>circle{fill:var(--c)}
 .aqui3{pointer-events:none}.aqui3 rect,.aqui3 path{fill:var(--ink)}.mapa3 .aqui3 text{fill:var(--bg)}.aqui3[hidden]{display:none}
 @media(max-width:960px){.mapa3.largo{display:none}.alto3{display:block;max-width:520px;margin-inline:auto}}
-.topo .mig{font-size:14px;margin:0 0 14px}.seguir{align-items:center;gap:10px 18px;border:0;padding:0;margin-top:22px}.seguir span{color:var(--soft);font-size:15px}
+.seguir{align-items:center;gap:10px 18px;border:0;padding:0;margin-top:22px}.seguir span{color:var(--soft);font-size:15px}
 .trilho{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px 56px}.trilho>div:first-child{align-self:start;position:sticky;top:calc(var(--barra) + 24px)}.trilho table{margin-top:4px}
 .linha{list-style:none;max-width:none;margin:0 0 8px;padding:0}.trilho h3{margin:22px 0 6px 42px}.trilho>div>h3:first-child{margin-top:4px}.obs{color:var(--soft);font-size:15px;margin:0 0 8px 42px}
 .linha li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:18px;position:relative;margin:0;padding:9px 0}

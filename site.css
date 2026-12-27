@@ -63,7 +63,11 @@ table{border-collapse:collapse;width:100%;margin:0 0 20px;font-size:15px}th,td{t
 .foto{margin:0 0 22px}.foto a{display:block;width:fit-content;max-width:100%}.foto img{display:block;max-width:100%;height:auto;border:1px solid var(--rule);border-radius:6px}.foto figcaption{margin-top:6px;color:var(--soft);font-size:14px;max-width:70ch}
 
 /* tutorial */
-.mig{font-size:14px;color:var(--soft);margin:0 0 14px}.mig a{color:inherit}
+.mig{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;font-size:14px;color:var(--soft);margin:0 0 12px}
+.mig ol{display:flex;flex-wrap:wrap;align-items:center;list-style:none;margin:0 0 0 -6px;padding:0}.mig li{display:flex;align-items:center;margin:0}
+.mig li:not(:last-child)::after{content:"";width:6px;height:6px;margin:0 5px 0 1px;border:solid var(--borda);border-width:1.5px 1.5px 0 0;transform:rotate(45deg);flex:none}
+.mig li>*,.mig li:not(:has(*)){padding:4px 6px;border-radius:4px;line-height:20px}.mig a{color:inherit;text-decoration:none}.mig a:hover{background:var(--hover);color:var(--ink);text-decoration:underline}.mig [aria-current]{color:var(--ink);font-weight:600}.mig>span{white-space:nowrap;padding:4px 0;line-height:20px;flex:none}
+@media(max-width:760px){.mig{gap:12px}.mig li:first-child:nth-last-child(n+3){display:none}.mig li:nth-last-child(2)::after{display:none}.mig li:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 .meta{color:var(--soft);font-size:14px;margin:0 0 10px}
 progress{appearance:none;display:block;width:100%;height:3px;border:0;background:var(--rule);margin:0 0 26px}progress::-webkit-progress-bar{background:var(--rule)}progress::-webkit-progress-value{background:var(--link)}progress::-moz-progress-bar{background:var(--link)}
 .passo h2:not(:first-child),.capa h2{margin-top:36px}
