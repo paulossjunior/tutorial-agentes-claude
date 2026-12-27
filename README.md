@@ -12,7 +12,7 @@ A documentação segue o [Diátaxis](https://diataxis.fr): uma página para cada
 |---|---|
 | [Mapa de estudos](https://paulossjunior.github.io/tutorial-agentes-claude/) | Planejar: sete etapas em 16 semanas, com cursos e documentação oficiais |
 | [Roteiro](https://paulossjunior.github.io/tutorial-agentes-claude/roteiro.html) | Escolher por onde começar: mapa que liga o Tutorial, os Guias e o Avançado, com caminhos por objetivo e progresso |
-| [Tutorial](https://paulossjunior.github.io/tutorial-agentes-claude/tutorial.html) | Aprender fazendo: do servidor vazio ao primeiro pull request, em onze paradas, com uma [preparação](https://paulossjunior.github.io/tutorial-agentes-claude/preparo.html) para quem nunca usou terminal ou GitHub |
+| [Tutorial](https://paulossjunior.github.io/tutorial-agentes-claude/tutorial.html) | Aprender fazendo: de uma máquina virtual no seu computador ao primeiro pull request, em onze paradas, e depois para um [servidor alugado](https://paulossjunior.github.io/tutorial-agentes-claude/servidor.html), com uma [preparação](https://paulossjunior.github.io/tutorial-agentes-claude/preparo.html) para quem nunca usou terminal ou GitHub |
 | [Avançado](https://paulossjunior.github.io/tutorial-agentes-claude/equipe.html) | Ir além: equipe de nove agentes em CrewAI, LangChain ou Multica, explicada para leigos e com todos os prompts; medição e otimização com OpenTelemetry e LangSmith; padrões de projeto, especificação primeiro e boas práticas |
 | [Guias](https://paulossjunior.github.io/tutorial-agentes-claude/guias.html) | Resolver: usar em um projeto seu, escrever issues, corrigir entregas, controlar custos, exigir registro, webhook, pausar, atualizar |
 | [Referência](https://paulossjunior.github.io/tutorial-agentes-claude/referencia.html) | Consultar: requisitos, portas, etiquetas, horários e comandos |
@@ -51,4 +51,4 @@ Para ver as mudanças, rode na pasta do projeto e abra `http://localhost:4173`:
 python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
-Conteúdo conferido em 27 de dezembro de 2026. Os programas da equipe foram executados com respostas simuladas do modelo, do GitHub e do Multica. O fluxo completo ainda não foi executado em um servidor real; confira a documentação oficial de cada ferramenta.
+Conteúdo conferido em 27 de dezembro de 2026. Os programas da equipe foram executados com respostas simuladas do modelo, do GitHub e do Multica. O fluxo completo ainda não foi executado em uma máquina virtual nem em um servidor real; confira a documentação oficial de cada ferramenta.

@@ -21,7 +21,7 @@
 </div></header>
 <section class="in chamada"><h2>Quer montar o servidor de agentes?</h2><p>O roteiro liga o Tutorial, os Guias e o Avançado em um mapa só e mostra por onde começar.</p><a class="botao pri" href="roteiro.html">Ver o roteiro</a></section>
 <nav class="in portas" aria-label="Servidor de agentes">
-<a href="tutorial.html"><b>Monte seu agente</b><span>Tutorial: do servidor vazio ao primeiro pull request, em onze paradas</span></a>
+<a href="tutorial.html"><b>Monte seu agente</b><span>Tutorial: do seu computador ao primeiro pull request, em onze paradas</span></a>
 <a href="equipe.html"><b>Vá além</b><span>Equipe de agentes, do zero, com rastreamento e otimização</span></a>
 <a href="guias.html"><b>Resolva algo</b><span>Guias para usar, proteger e manter</span></a>
 <a href="referencia.html"><b>Consulte</b><span>Requisitos, comandos e etiquetas</span></a>
@@ -43,12 +43,12 @@
 <div class="notas">
 <div><h3>Terminal e GitHub</h3><p>Se branch e pull request são novidade, comece pela <a href="preparo.html">preparação</a>. Leva cerca de 30 minutos.</p></div>
 <div><h3>Python</h3><p>Necessário a partir da etapa 3. Se ainda não domina funções, classes, JSON e ambientes virtuais, estude isso durante as etapas 1 e 2.</p></div>
-<div><h3>Custos</h3><p>O Claude Code pede plano pago ou conta de API. As etapas 3, 4, 5 e 7 consomem API, cobrada por uso: <a href="guias.html#custos">defina um limite de gasto</a> antes. A etapa 6 também pede um <a href="referencia.html#servidor">servidor de 2 vCPU e 8 GB</a>.</p></div>
+<div><h3>Custos</h3><p>O Claude Code pede plano pago ou conta de API. As etapas 3, 4, 5 e 7 consomem API, cobrada por uso: <a href="guias.html#custos">defina um limite de gasto</a> antes. A etapa 6 roda no seu computador; um <a href="servidor.html">servidor alugado</a> só entra se você quiser.</p></div>
 <div><h3>Ritmo semanal</h3><p>Duas sessões de curso e uma de prática. Se atrasar, corte vídeo, não o projeto. Os prazos são uma estimativa deste plano, não dos cursos.</p></div>
 </div>
 </section>
 </main>
-<footer class="rodape"><div class="in"><p>Conferido em 26 de dezembro de 2026. Os comandos vêm da documentação e do código oficiais, mas o fluxo completo ainda não foi executado em um servidor real.</p><p><a href="https://github.com/paulossjunior/tutorial-agentes-claude">Código do site e arquivos de modelo</a></p></div></footer>
+<footer class="rodape"><div class="in"><p>Conferido em 26 de dezembro de 2026. Os comandos vêm da documentação e do código oficiais, mas o fluxo completo ainda não foi executado em uma máquina virtual nem em um servidor real.</p><p><a href="https://github.com/paulossjunior/tutorial-agentes-claude">Código do site e arquivos de modelo</a></p></div></footer>
 <script>
 {
 const A='https://anthropic.skilljar.com/',D='https://code.claude.com/docs/pt/',L='https://academy.langchain.com/courses/',P='https://www.deeplearning.ai/courses/',W='https://docs.crewai.com/pt-BR/',T='https://platform.claude.com/docs/pt-BR/',G='https://docs.langchain.com/oss/python/';
@@ -70,7 +70,7 @@ const F=[
  p:'Crie um assistente que consulta documentos, guarda estado entre conversas e pede sua aprovação antes de agir.',ok:'O agente para, espera aprovação e retoma do ponto certo, mesmo após reiniciar.'},
 {id:'servidor',c:'claude',n:['Servidor','de agentes'],w:'Semanas 13 e 14',why:'Abrir uma issue no GitHub e receber o código pronto para revisão, com registro do que foi feito.',
  k:[['conc','Conceitos principais do Multica','https://multica.ai/docs/pt-BR/concepts','Documentação do Multica, português'],['srv','Instalar o Multica no seu servidor','https://multica.ai/docs/pt-BR/self-host-quickstart','Documentação do Multica, português'],['aut','Automações e webhooks','https://multica.ai/docs/pt-BR/autopilots','Documentação do Multica, português'],['seg','Modelo de segurança','https://multica.ai/docs/pt-BR/security-model','Documentação do Multica, português'],['gha','Claude Code GitHub Actions',D+'github-actions','Alternativa mais simples. Documentação da Anthropic, português']],
- p:'Siga o <a href="tutorial.html">tutorial</a>, com um repositório privado de teste. Depois, <a href="guias.html#projeto">leve o agente para um projeto seu</a>.',ok:'Você etiqueta uma issue e, sem tocar no servidor, recebe um pull request com testes e registro.'},
+ p:'Siga o <a href="tutorial.html">tutorial</a> no seu computador, com um repositório privado de teste. Depois, <a href="guias.html#projeto">leve o agente para um projeto seu</a> e, se precisar dele sempre ligado, <a href="servidor.html">para um servidor</a>.',ok:'Você etiqueta uma issue e, sem tocar no servidor, recebe um pull request com testes e registro.'},
 {id:'projeto-final',c:'claude',n:['Projeto','final'],w:'Semanas 15 e 16',why:'Juntar tudo e medir a qualidade, não só ver funcionar.',
  k:[['crit','Defina critérios de sucesso e crie avaliações',T+'test-and-evaluate/develop-tests','Documentação da Anthropic, português'],['evals','Improving Agents with Evals',L+'improving-agents-with-evals','LangChain Academy, inglês, 2h'],['smith','Intro to LangSmith',L+'intro-to-langsmith','Opcional. LangChain Academy, inglês, 7h30 de vídeo']],
  p:'Resolva um problema real seu com agentes. Monte uma <a href="equipe.html">equipe de agentes</a> com a ferramenta que preferiu, comece pela <a href="especificacao.html">especificação</a> e publique no GitHub.',ok:'Há pelo menos 20 casos de teste, a taxa de acerto está no README e outra pessoa consegue executar.'}];
