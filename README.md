@@ -51,4 +51,4 @@ Para ver as mudanças, rode na pasta do projeto e abra `http://localhost:4173`:
 python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
-Conteúdo conferido em 27 de dezembro de 2026. Os programas da equipe foram executados com respostas simuladas do modelo, do GitHub e do Multica. O fluxo completo ainda não foi executado em uma máquina virtual nem em um servidor real; confira a documentação oficial de cada ferramenta.
+Conteúdo conferido em 27 de dezembro de 2026. Os programas da equipe foram executados com respostas simuladas do modelo, do GitHub e do Multica. A instalação foi testada em uma máquina virtual, em um Mac. A entrega de uma tarefa pelo agente e o servidor alugado ainda não foram testados; confira a documentação oficial de cada ferramenta.
