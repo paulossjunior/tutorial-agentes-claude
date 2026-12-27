@@ -30,7 +30,7 @@ table{border-collapse:collapse;width:100%;margin:0 0 20px;font-size:15px}th,td{t
 .barra a:hover{border-color:var(--rule)}.barra a[aria-current]{border-color:var(--link)}.barra .casa{font-weight:600;font-size:16px}
 #tema{margin-left:auto;border:0;background:none;color:var(--soft);font-size:15px;line-height:1.4;font-family:inherit;min-height:44px;padding:0 4px;cursor:pointer}#tema:hover{color:var(--ink);text-decoration:underline}
 .links{display:contents}#menu{display:none}
-@media(max-width:940px){
+@media(max-width:1060px){
 .com-menu .in{overflow:visible;justify-content:space-between}
 .com-menu #menu{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;padding:0;border:0;border-radius:4px;background:none;color:var(--ink);cursor:pointer}#menu:hover{background:var(--hover)}
 #menu svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
