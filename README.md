@@ -55,11 +55,19 @@ Conteúdo conferido em 27 de dezembro de 2026. Os programas da equipe foram exec
 
 ## Histórico de mudanças
 
-**Versão atual: 1.1.5.** O número aparece no rodapé do site.
+**Versão atual: 1.1.6.** O número aparece no rodapé do site.
 
 O primeiro número muda quando o caminho do aluno muda e quem já começou precisa refazer algum passo. O segundo, quando entra conteúdo novo. O terceiro, quando só há correções. A 1.0.0 é a primeira versão numerada; as anteriores receberam número depois, a partir dos commits.
 
 Cada item leva ao commit; a [lista completa](https://github.com/paulossjunior/tutorial-agentes-claude/commits/main) está no GitHub.
+
+### 1.1.6: Tutoriais oficiais em cada página
+
+27 de dezembro de 2026
+
+**Mudado**
+
+- As equipes com [CrewAI](https://paulossjunior.github.io/tutorial-agentes-claude/equipe-crewai.html#oficiais), [LangChain](https://paulossjunior.github.io/tutorial-agentes-claude/equipe-langchain.html#oficiais) e [Multica](https://paulossjunior.github.io/tutorial-agentes-claude/equipe-multica.html#oficiais), as onze paradas e outras páginas que não tinham agora terminam com os tutoriais oficiais da ferramenta, em português quando existe
 
 ### 1.1.5: Uma página para escolher
 
