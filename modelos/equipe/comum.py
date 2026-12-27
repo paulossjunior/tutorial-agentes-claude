@@ -98,7 +98,7 @@ def publicar(numero, readme, registro, plano):
     (PROJETO / "README.md").write_text(readme + "\n", encoding="utf-8")
     rodar("git", "add", "README.md", "docs/registros", *sorted(PERMITIDOS))
     if not rodar("git", "diff", "--cached", "--name-only"):
-        return "A equipe terminou sem mudar nenhum arquivo. Diga no pull request o que falta."
+        return "A equipe terminou sem mudar nenhum arquivo. Diga na issue o que falta."
     rodar("git", "commit", "--quiet", "--message", f"Issue {numero}: entrega da equipe de agentes")
     rodar("git", "push", "--quiet", "--set-upstream", "origin", branch)
     if pr := pull_request(branch):

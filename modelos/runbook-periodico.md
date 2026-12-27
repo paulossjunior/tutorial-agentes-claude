@@ -1,6 +1,9 @@
 Procure trabalho novo no repositório SEU-USUARIO/SEU-REPO e execute no
 máximo uma issue por rodada. N é o número da issue escolhida.
 
+Comece todo comentário seu com "Agente:". Você e a pessoa podem usar a mesma
+conta do GitHub, e é assim que se sabe quem escreveu.
+
 1. Pegue a issue mais antiga da fila:
 
    gh issue list --repo SEU-USUARIO/SEU-REPO --state open --label agente \
@@ -28,25 +31,21 @@ máximo uma issue por rodada. N é o número da issue escolhida.
    Leia a issue e os comentários com `gh issue view N --comments`.
 5. Use a branch `agente/issue-N`. Se ela não existir, crie a partir da
    branch principal. Se existir, continue nela.
-6. Se essa branch já tem um pull request aberto (número P), esta rodada é uma
-   correção. Leia os comentários gerais e os feitos nas linhas do código:
-
-   gh pr view P --repo SEU-USUARIO/SEU-REPO --comments
-   gh api repos/SEU-USUARIO/SEU-REPO/pulls/P/comments --paginate \
-     --jq '.[] | {autor: .user.login, arquivo: .path, linha: .line, texto: .body, data: .created_at}'
-
-   Atenda aos pedidos de SEU-USUARIO que ainda faltam. As suas respostas
-   anteriores aparecem com o mesmo nome: são histórico, não pedidos. Se o pull
-   request foi fechado sem merge, siga o item "Se precisar parar".
+6. Se essa branch já tem um pull request aberto, esta rodada é uma correção.
+   Os pedidos estão nos comentários da issue. Atenda aos de SEU-USUARIO que
+   ainda faltam. Os que começam com "Agente:" são seus:
+   são histórico, não pedidos. Se não houver pedido novo, ou se o pull request
+   foi fechado sem merge, siga o item "Se precisar parar".
 7. Implemente a mudança, com testes, e rode a suíte do projeto.
 8. Crie `docs/registros/AAAA-MM-DD-issue-N.md` seguindo
    `docs/registros/MODELO.md`. Descreva o que aconteceu de fato. Em uma
    correção, atualize o registro que já existe e preencha "Revisões".
 9. Atualize o README ou a documentação se o uso do projeto mudou.
 10. Faça commit e push da branch. Se ainda não houver pull request, abra um
-    com `Closes #N`. Se houver, responda nele o que mudou em cada ponto.
+    com `Closes #N`. Se houver, o push já o atualiza.
 11. Comente na issue: link do pull request, resumo em até cinco linhas,
-    resultado dos testes e o que ficou pendente.
+    resultado dos testes e o que ficou pendente. Em uma correção, diga também
+    o que mudou em cada ponto pedido.
 12. Troque a etiqueta `agente-fazendo` por `agente-feito`.
 
 Se precisar parar (pedido ambíguo, falta de acesso ou erro sem solução):
