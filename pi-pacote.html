@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crie um pacote para o Pi</title>
+<meta name="description" content="Estenda o Pi com um pacote pequeno: um comando, uma ferramenta para o modelo e um pedido pronto. Com telas.">
+<script>try{if(localStorage.getItem('tema')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="barra"><nav class="in" aria-label="Principal"><a class="casa" href="index.html">Agentes com Claude</a><a href="index.html">Mapa de estudos</a><a href="tutorial.html">Automatize com Multica</a><a href="equipe.html">Equipe de Agentes</a><a href="sdd.html">Especifique com SDD</a><a href="pi.html" aria-current=page>Experimente o Pi</a><button id="tema" type="button">Tema escuro</button></nav></header>
+<nav class="abas" aria-label="Experimente o Pi"><div class="in"><a href="pi.html">Tutorial</a><a href="pi-exemplos.html">Exemplos</a><a href="pi-pacote.html" aria-current=page>Crie um pacote</a></div></nav>
+<header class="topo"><div class="in"><nav class="mig" aria-label="Você está em"><ol><li><a href="index.html">Mapa de estudos</a></li><li><a href="pi.html">Experimente o Pi</a></li><li><span aria-current="page">Crie um pacote</span></li></ol></nav><h1>Crie um pacote para o Pi</h1><p>Ensine ao Pi algo que ele não sabe fazer: contar prazos com exatidão. No fim, você tem um pacote que pode mudar e compartilhar.</p></div></header><div class="in folha"><nav class="lado sec" aria-label="Nesta página"><b>Nesta página</b><ul><li><a href="#ideia">O que você vai fazer</a></li><li><a href="#crie">1. Crie a pasta</a></li><li><a href="#programe">2. Escreva a extensão</a></li><li><a href="#pedido">3. Escreva o pedido pronto</a></li><li><a href="#instale">4. Instale e use o comando</a></li><li><a href="#use">5. Peça ao modelo</a></li><li><a href="#mude">6. Mude e compartilhe</a></li><li><a href="#limpe">Limpe</a></li><li><a href="#oficiais">Tutoriais oficiais</a></li></ul></nav><main><section class="bloco" id="ideia"><header><h2>O que você vai fazer</h2><p>Um pacote junta várias peças em uma pasta, que o Pi instala de uma vez.</p></header><div><p>Modelos de IA podem errar contas de datas. O pacote <b>pi-prazos</b> resolve isso: quem conta os dias é um programa, e o modelo só escreve a resposta. Ele tem três peças:</p><div class="scroll"><table class="stack"><thead><tr><th>Peça</th><th>Quem usa</th><th>O que faz</th></tr></thead><tbody><tr><td>Comando <code>/dias</code></td><td>Você</td><td>Conta os dias até uma data, sem chamar o modelo</td></tr><tr><td>Ferramenta <code>dias_ate</code></td><td>O modelo</td><td>Faz a mesma conta durante um pedido</td></tr><tr><td>Pedido pronto <code>/prazos</code></td><td>Você</td><td>Lê um arquivo e mostra quanto falta para cada prazo</td></tr></tbody></table></div><p>Você precisa do Pi instalado e com um modelo ligado, como nos passos 1 a 3 do <a href="pi.html#instale">tutorial</a>. No Windows, use o Git Bash. Não precisa saber programar: é copiar, colar e conferir.</p></div></section><section class="bloco" id="crie"><header><h2>1. Crie a pasta</h2><p>O Pi reconhece as peças pelo nome das pastas.</p></header><div><figure class="cmd pc"><figcaption>No seu computador</figcaption><pre>mkdir -p ~/pi-prazos/extensions ~/pi-prazos/prompts
+cd ~/pi-prazos
+cat &gt; package.json &lt;&lt;'FIM'
+{
+  "name": "pi-prazos",
+  "version": "1.0.0",
+  "keywords": ["pi-package"]
+}
+FIM</pre></figure><div class="scroll"><table class="stack"><thead><tr><th>Pasta</th><th>O que vai nela</th></tr></thead><tbody><tr><td><code>extensions</code></td><td>Programas que criam comandos e ferramentas</td></tr><tr><td><code>prompts</code></td><td>Pedidos prontos, em texto</td></tr><tr><td><code>skills</code></td><td>Instruções que o modelo lê quando o assunto aparece</td></tr><tr><td><code>themes</code></td><td>Cores da tela</td></tr></tbody></table></div><p>Este pacote usa só as duas primeiras.</p></div></section><section class="bloco" id="programe"><header><h2>2. Escreva a extensão</h2><p>Um arquivo cria o comando e a ferramenta.</p></header><div><figure class="cmd pc"><figcaption>No seu computador</figcaption><pre>cat &gt; extensions/dias.ts &lt;&lt;'FIM'
+import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+import { Type } from "typebox";
+
+// Conta os dias de hoje até a data. A data vem como 2027-03-12.
+function diasAte(data: string): string {
+  const fim = new Date(data + "T00:00:00Z");
+  const valida = !isNaN(fim.getTime()) &amp;&amp; fim.toISOString().startsWith(data);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(data) || !valida) {
+    throw new Error("Use uma data que exista, no formato AAAA-MM-DD.");
+  }
+  const agora = new Date();
+  const hoje = Date.UTC(agora.getFullYear(), agora.getMonth(), agora.getDate());
+  const dias = Math.round((fim.getTime() - hoje) / 86400000);
+  if (dias === 0) return `${data}: é hoje`;
+  return dias &gt; 0 ? `${data}: faltam ${dias} dias` : `${data}: passou há ${-dias} dias`;
+}
+
+export default function (pi: ExtensionAPI) {
+  // Um comando para você: /dias 2027-03-12
+  pi.registerCommand("dias", {
+    description: "Conta quantos dias faltam até uma data",
+    handler: async (args, ctx) =&gt; {
+      try {
+        ctx.ui.notify(diasAte(args.trim()), "info");
+      } catch (erro) {
+        ctx.ui.notify((erro as Error).message, "error");
+      }
+    },
+  });
+
+  // Uma ferramenta para o modelo: dias_ate
+  pi.registerTool({
+    name: "dias_ate",
+    label: "Dias até a data",
+    description: "Conta quantos dias faltam de hoje até uma data. Use em vez de calcular.",
+    parameters: Type.Object({
+      data: Type.String({ description: "Data no formato AAAA-MM-DD" }),
+    }),
+    async execute(_id, { data }) {
+      return { content: [{ type: "text", text: diasAte(data) }], details: {} };
+    },
+  });
+}
+FIM</pre></figure><p>Repare em três trechos:</p><ul><li><code>diasAte</code> faz a conta e recusa datas que não existem.</li><li><code>registerCommand</code> cria o <code>/dias</code>, para você.</li><li><code>registerTool</code> cria a <code>dias_ate</code>, para o modelo. Ele decide se usa pela <code>description</code>, por isso ela diz quando usar.</li></ul></div></section><section class="bloco" id="pedido"><header><h2>3. Escreva o pedido pronto</h2><p>O nome do arquivo vira o comando. <code>$1</code> é o arquivo que você informar.</p></header><div><figure class="cmd pc"><figcaption>No seu computador</figcaption><pre>cat &gt; prompts/prazos.md &lt;&lt;'FIM'
+---
+description: Mostra quanto falta para cada prazo de um arquivo
+argument-hint: "&lt;arquivo&gt;"
+---
+Leia o arquivo $1. Para cada tarefa com data, use a ferramenta dias_ate.
+Responda com uma lista, do prazo mais próximo ao mais distante. Não altere nenhum arquivo.
+FIM</pre></figure><p>Crie também um arquivo de treino:</p><figure class="cmd pc"><figcaption>No seu computador</figcaption><pre>cat &gt; festa.md &lt;&lt;'FIM'
+- Contratar o som: 2027-04-20
+- Fazer o cartaz: 2027-03-12
+- Reservar o salão: 2027-02-05
+FIM</pre></figure></div></section><section class="bloco" id="instale"><header><h2>4. Instale e use o comando</h2></header><div><figure class="cmd pc"><figcaption>No seu computador</figcaption><pre>pi install ~/pi-prazos
+pi list</pre></figure><p>O <code>pi list</code> deve mostrar a pasta <code>pi-prazos</code>. O Pi não faz uma cópia: ele lê desta pasta, então não a mude de lugar.</p><p>Abra o Pi:</p><figure class="cmd pc"><figcaption>No seu computador</figcaption><pre>pi</pre></figure><p>Teste com uma data que existe e outra que não existe:</p><figure class="cmd age"><figcaption>Dentro do Pi</figcaption><pre style="white-space:pre-wrap">/dias 2027-03-12</pre></figure><figure class="cmd age"><figcaption>Dentro do Pi</figcaption><pre style="white-space:pre-wrap">/dias 2027-02-31</pre></figure><figure class="foto"><a href="imagens/pi-pacote-comando.webp"><img src="imagens/pi-pacote-comando.webp" width="811" height="494" loading="lazy" alt="Pi aberto com /prazos em Prompts e dias.ts em Extensions. Abaixo, a resposta 2027-03-12: faltam 74 dias, e o erro Use uma data que exista, no formato AAAA-MM-DD."></a><figcaption>Em <b>Prompts</b> e <b>Extensions</b>, as peças do pacote. Os seus números serão outros: dependem do dia de hoje.</figcaption></figure><p>Esta parte não chama o modelo, então não gasta nada.</p></div></section><section class="bloco" id="use"><header><h2>5. Peça ao modelo</h2><p>Agora as peças trabalham juntas.</p></header><div><figure class="cmd age"><figcaption>Dentro do Pi</figcaption><pre style="white-space:pre-wrap">/prazos festa.md</pre></figure><figure class="foto"><a href="imagens/pi-pacote-prazos.webp"><img src="imagens/pi-pacote-prazos.webp" width="811" height="538" loading="lazy" alt="Pi lê festa.md, usa dias_ate três vezes e responde: reservar o salão, faltam 39 dias; fazer o cartaz, faltam 74 dias; contratar o som, faltam 113 dias."></a><figcaption>O Pi leu o arquivo e usou a <b>dias_ate</b> uma vez para cada data.</figcaption></figure><p>Confira se <code>dias_ate</code> aparece na tela. Se não aparecer, o modelo calculou sozinho: peça para ele usar a ferramenta. A resposta da tela é simulada, mas as contas foram feitas pelo pacote.</p></div></section><section class="bloco" id="mude"><header><h2>6. Mude e compartilhe</h2></header><div><p><b>Para mudar:</b> edite um arquivo da pasta e, no Pi aberto, recarregue:</p><figure class="cmd age"><figcaption>Dentro do Pi</figcaption><pre style="white-space:pre-wrap">/reload</pre></figure><p><b>Para compartilhar:</b> ponha a pasta em um repositório do GitHub, sem senhas nem dados pessoais. Quem quiser usar roda, com o seu usuário no lugar de <code>USUARIO</code>:</p><figure class="cmd pc"><figcaption>No seu computador</figcaption><pre>pi install git:github.com/USUARIO/pi-prazos</pre></figure><div class="alerta"><p><b>Um pacote roda com as mesmas permissões que você.</b> Ele pode ler e apagar os seus arquivos. Antes de instalar o de outra pessoa, leia o código, mesmo que ele esteja na <a href="https://pi.dev/packages">galeria do Pi</a>.</p></div></div></section><section class="bloco" id="limpe"><header><h2>Limpe</h2><p>Primeiro remova do Pi, depois apague a pasta.</p></header><div><p>Saia do Pi:</p><figure class="cmd age"><figcaption>Dentro do Pi</figcaption><pre style="white-space:pre-wrap">/quit</pre></figure><figure class="cmd pc"><figcaption>No seu computador</figcaption><pre>pi remove ~/pi-prazos
+pi list</pre></figure><p>Deve aparecer <code>No packages installed</code>, se este era o seu único pacote. Então apague:</p><figure class="cmd pc"><figcaption>No seu computador</figcaption><pre>cd ~
+rm -r ~/pi-prazos</pre></figure></div></section><section class="bloco" id="oficiais"><header><h2>Tutoriais oficiais</h2><p>Do Pi, em inglês. Não achamos versão em português.</p></header><div><div class="scroll"><table class="stack"><thead><tr><th>Tutorial</th><th>O que ensina</th></tr></thead><tbody><tr><td><a href="https://docs.earendil.com/pi/latest/packages">Pi Packages</a></td><td>Criar, instalar e publicar pacotes</td></tr><tr><td><a href="https://docs.earendil.com/pi/latest/extensions">Extensions</a></td><td>Tudo o que uma extensão pode fazer</td></tr><tr><td><a href="https://docs.earendil.com/pi/latest/prompt-templates">Prompt Templates</a></td><td>Pedidos prontos</td></tr><tr><td><a href="https://docs.earendil.com/pi/latest/skills">Skills</a></td><td>Instruções que o modelo lê quando precisa</td></tr><tr><td><a href="https://pi.dev/packages">Galeria de pacotes</a></td><td>Pacotes publicados por outras pessoas</td></tr></tbody></table></div><div class="vai"><a class="botao" href="pi-exemplos.html">Exemplos com o Pi</a><a class="botao pri" href="index.html">Mapa de estudos</a></div></div></section></main></div>
+<footer class="rodape"><div class="in"><p>Conferido em 28 de dezembro de 2026, na documentação oficial do Pi. O pacote foi criado, instalado, usado e removido no Pi 1.12.0, em um Ubuntu 24.04, com respostas simuladas do modelo. O /reload e a instalação pelo GitHub vêm da documentação e não foram testados. Um modelo de verdade, o Mac e o Windows ainda não foram testados.</p><p><a href="https://github.com/paulossjunior/tutorial-agentes-claude">Código do site e arquivos de modelo</a></p></div></footer>
+<script src="site.js"></script>
+</body>
+</html>
