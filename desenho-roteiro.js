@@ -122,7 +122,8 @@ document.querySelector('.roteiro').addEventListener('change',()=>{const c=docume
 let antes=0;new ResizeObserver(()=>{if(palco.clientWidth!==antes){antes=palco.clientWidth;medir()}}).observe(palco);
 new IntersectionObserver(([e])=>{visivel=e.isIntersecting;acordar()},{threshold:.1}).observe(palco);
 // Começa na próxima estação de quem já tem progresso marcado.
-const proxima=document.querySelector(`.linha a[href="${document.getElementById('seguir').getAttribute('href')}"]`)?.closest('li').querySelector('input').id;
+let proxima=document.querySelector(`.linha a[href="${document.getElementById('seguir').getAttribute('href')}"]`)?.closest('li').querySelector('input').id;
+if(proxima==='okav-srv')proxima='okav-otim1'; // o servidor da equipe está na lista, mas não no mapa
 let l0=LINHAS.findIndex(l=>l[2].includes(proxima));if(l0<0)l0=0;
 linha=l0;medir();trocar(l0,Math.max(0,LINHAS[l0][2].indexOf(proxima)));rotulo();
 }

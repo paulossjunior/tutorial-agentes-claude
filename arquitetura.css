@@ -84,6 +84,8 @@
 .roteiro3d label.obs{display:flex;align-items:center;gap:9px;min-height:30px;color:var(--ink);font-size:14.5px;cursor:pointer}.roteiro3d label.obs input{width:18px;height:18px;margin:0;accent-color:var(--brand)}
 .mapa3 .parou>circle,.mapa3 .parou .pil,.mapa3 circle.parou{fill:#ffc66d;animation:chegou 1.5s ease-out infinite}.mapa3 .parou .ic{stroke:#10243a}.mapa3 .parou .pil~text{fill:#10243a}
 .roteiro3d .percorrida{stroke-width:3.5;stroke-linecap:butt}
-@container(max-width:300px){.mapa3d .carta{height:262px}}
-@container(max-width:620px){.roteiro3d .carta{height:212px}.cena-rotas{align-items:stretch}}
+@container(max-width:900px){.roteiro3d .carta{height:226px}}
+@container(max-width:760px){.mapa3d:not(.roteiro3d) .carta{height:284px}}
+@container(max-width:620px){.mapa3d:not(.roteiro3d) .carta{height:290px}.roteiro3d .carta{height:212px}.cena-rotas{align-items:stretch}}
+@container(max-width:330px){.mapa3d:not(.roteiro3d) .carta{height:350px}.roteiro3d .carta{height:256px}}
 @media(prefers-reduced-motion:reduce){.mapa3 .parou>circle,.mapa3 .parou .pil,.mapa3 circle.parou{animation:none}}
