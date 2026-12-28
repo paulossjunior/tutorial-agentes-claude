@@ -19,7 +19,7 @@ A documentação segue o [Diátaxis](https://diataxis.fr): uma página para cada
 | [Equipe de Agentes](https://paulossjunior.github.io/tutorial-agentes-claude/equipe.html) | Ir além: equipe de nove agentes em CrewAI, LangChain ou Multica, explicada para leigos e com todos os prompts; medição e otimização com OpenTelemetry, LangSmith ou Langfuse, com simulação sem conta e sem custo, e guias do [Langfuse](https://paulossjunior.github.io/tutorial-agentes-claude/langfuse.html) e do [LangSmith](https://paulossjunior.github.io/tutorial-agentes-claude/langsmith.html); um [servidor para CrewAI e LangChain](https://paulossjunior.github.io/tutorial-agentes-claude/servidor-equipe.html) que transforma issues em pull requests, com desenho animado da arquitetura; ferramentas com MCP, Code Mode e PTC; padrões de projeto e boas práticas |
 | Equipe de Agentes: [consulta](https://paulossjunior.github.io/tutorial-agentes-claude/equipe-consulta.html) | Consultar: palavras que a equipe entende, etiquetas, comandos, linhas do `.env`, pastas, portas e limites |
 | [Especifique com SDD](https://paulossjunior.github.io/tutorial-agentes-claude/sdd.html) | Combinar o que construir antes do código, com Spec Kit ou OpenSpec: a ideia, os dois tutoriais, a comparação e outras ferramentas |
-| [Experimente o Pi](https://paulossjunior.github.io/tutorial-agentes-claude/pi.html) | Conhecer uma alternativa ao Claude Code: da anotação de reunião à lista de tarefas, com um comando seu |
+| [Experimente o Pi](https://paulossjunior.github.io/tutorial-agentes-claude/pi.html) | Conhecer uma alternativa ao Claude Code: da anotação de reunião à lista de tarefas, com um comando seu. Há também [cinco exemplos com telas](https://paulossjunior.github.io/tutorial-agentes-claude/pi-exemplos.html) e [um pacote para estender o Pi](https://paulossjunior.github.io/tutorial-agentes-claude/pi-pacote.html) |
 
 Os arquivos usados no servidor ficam em `modelos/`:
 
@@ -59,11 +59,21 @@ Conteúdo conferido em 27 de dezembro de 2026. Os programas da equipe foram exec
 
 ## Histórico de mudanças
 
-**Versão atual: 1.13.2.** O número aparece no rodapé do site.
+**Versão atual: 1.14.0.** O número aparece no rodapé do site.
 
 O primeiro número muda quando o caminho do aluno muda e quem já começou precisa refazer algum passo. O segundo, quando entra conteúdo novo. O terceiro, quando só há correções. A 1.0.0 é a primeira versão numerada; as anteriores receberam número depois, a partir dos commits.
 
 Cada item leva ao commit; a [lista completa](https://github.com/paulossjunior/tutorial-agentes-claude/commits/main) está no GitHub.
+
+### 1.14.0: Exemplos e um pacote para o Pi
+
+28 de dezembro de 2026
+
+**Novo**
+
+- [Exemplos com o Pi](https://paulossjunior.github.io/tutorial-agentes-claude/pi-exemplos.html): cinco usos curtos, cada um com a tela. Perguntar sem deixar mexer em nada, comparar duas planilhas, corrigir um programa com teste, usar sem abrir a tela e fazer o Pi perguntar antes de apagar
+- [Crie um pacote para o Pi](https://paulossjunior.github.io/tutorial-agentes-claude/pi-pacote.html): você monta, instala e remove um pacote pequeno, com um comando, uma ferramenta para o modelo e um pedido pronto
+- A seção do Pi agora tem três abas: Tutorial, Exemplos e Crie um pacote
 
 ### 1.13.2: O plano recusado, e o mural no SDD
 
