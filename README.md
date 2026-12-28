@@ -16,7 +16,7 @@ A documentação segue o [Diátaxis](https://diataxis.fr): uma página para cada
 | Automatize com Multica: [guias](https://paulossjunior.github.io/tutorial-agentes-claude/guias.html) | Resolver: usar em um projeto seu, escrever issues, corrigir entregas, controlar custos, exigir registro, webhook, pausar, atualizar, acompanhar pelo aplicativo do Multica |
 | Automatize com Multica: [referência](https://paulossjunior.github.io/tutorial-agentes-claude/referencia.html) | Consultar: requisitos, portas, etiquetas, horários e comandos |
 | Automatize com Multica: [explicação](https://paulossjunior.github.io/tutorial-agentes-claude/explicacao.html) | Entender: desenho animado da arquitetura, por que funciona assim, segurança e alternativas |
-| [Equipe de Agentes](https://paulossjunior.github.io/tutorial-agentes-claude/equipe.html) | Ir além: equipe de nove agentes em CrewAI, LangChain ou Multica, explicada para leigos e com todos os prompts; medição e otimização com OpenTelemetry, LangSmith ou Langfuse, com simulação sem conta e sem custo, e guias do [Langfuse](https://paulossjunior.github.io/tutorial-agentes-claude/langfuse.html) e do [LangSmith](https://paulossjunior.github.io/tutorial-agentes-claude/langsmith.html); um [servidor para CrewAI e LangChain](https://paulossjunior.github.io/tutorial-agentes-claude/servidor-equipe.html) que transforma issues em pull requests, com desenho animado da arquitetura; ferramentas com MCP, Code Mode e PTC; padrões de projeto, especificação primeiro e boas práticas |
+| [Equipe de Agentes](https://paulossjunior.github.io/tutorial-agentes-claude/equipe.html) | Ir além: equipe de nove agentes em CrewAI, LangChain ou Multica, explicada para leigos e com todos os prompts; medição e otimização com OpenTelemetry, LangSmith ou Langfuse, com simulação sem conta e sem custo, e guias do [Langfuse](https://paulossjunior.github.io/tutorial-agentes-claude/langfuse.html) e do [LangSmith](https://paulossjunior.github.io/tutorial-agentes-claude/langsmith.html); um [servidor para CrewAI e LangChain](https://paulossjunior.github.io/tutorial-agentes-claude/servidor-equipe.html) que transforma issues em pull requests, com desenho animado da arquitetura; ferramentas com MCP, Code Mode e PTC; padrões de projeto e boas práticas; [especificação primeiro](https://paulossjunior.github.io/tutorial-agentes-claude/sdd.html), com Spec Kit, OpenSpec, a comparação entre os dois e outras ferramentas |
 | Equipe de Agentes: [consulta](https://paulossjunior.github.io/tutorial-agentes-claude/equipe-consulta.html) | Consultar: palavras que a equipe entende, etiquetas, comandos, linhas do `.env`, pastas, portas e limites |
 
 Os arquivos usados no servidor ficam em `modelos/`:
@@ -31,6 +31,7 @@ Os arquivos usados no servidor ficam em `modelos/`:
 | [`registro-modelo.md`](modelos/registro-modelo.md) | `docs/registros/MODELO.md`, no seu projeto |
 | [`issue-modelo.md`](modelos/issue-modelo.md) | `.github/ISSUE_TEMPLATE/`, no seu projeto |
 | [`exige-registro.yml`](modelos/exige-registro.yml) | `.github/workflows/`, no seu projeto |
+| [`sdd/`](modelos/sdd) | Mural pequeno em Python, para treinar especificação. Copie para uma pasta sua |
 | [`equipe/`](modelos/equipe) | Equipe de agentes: prompts, programas, exemplos de resposta, medição, avaliação, serviços e contrato do projeto. Copie para `~/equipe`, no servidor |
 
 Antes de usar, troque `multica.example.com`, `SEU-USUARIO` e `SEU-REPO`. Os comandos do site fazem essa troca.
@@ -56,11 +57,31 @@ Conteúdo conferido em 27 de dezembro de 2026. Os programas da equipe foram exec
 
 ## Histórico de mudanças
 
-**Versão atual: 1.10.0.** O número aparece no rodapé do site.
+**Versão atual: 1.11.0.** O número aparece no rodapé do site.
 
 O primeiro número muda quando o caminho do aluno muda e quem já começou precisa refazer algum passo. O segundo, quando entra conteúdo novo. O terceiro, quando só há correções. A 1.0.0 é a primeira versão numerada; as anteriores receberam número depois, a partir dos commits.
 
 Cada item leva ao commit; a [lista completa](https://github.com/paulossjunior/tutorial-agentes-claude/commits/main) está no GitHub.
+
+### 1.11.0: Especificação primeiro, com Spec Kit e OpenSpec
+
+28 de dezembro de 2026
+
+**Novo**
+
+- [Conheça o SDD](https://paulossjunior.github.io/tutorial-agentes-claude/sdd.html): o que é Spec-Driven Development, os três níveis, o que dizem os críticos e quando não usar. Parte do artigo de Birgitta Böckeler, no site do Martin Fowler
+- [OpenSpec, do zero](https://paulossjunior.github.io/tutorial-agentes-claude/sdd-openspec.html): duas mudanças em um projeto pequeno, com o resultado real de cada passo, e como entregar a especificação à equipe
+- [OpenSpec ou Spec Kit?](https://paulossjunior.github.io/tutorial-agentes-claude/sdd-comparar.html): as diferenças, o que cada um gerou para o mesmo pedido e como escolher
+- [Monte com plugins](https://paulossjunior.github.io/tutorial-agentes-claude/sdd-plugins.html): BMad Method por módulos, extensões do Spec Kit, regras do OpenSpec e outras oito ferramentas
+- [Consulta da equipe](https://paulossjunior.github.io/tutorial-agentes-claude/equipe-consulta.html#especificar) e [Padrões de projeto](https://paulossjunior.github.io/tutorial-agentes-claude/padroes.html#sdd) ganharam uma parte sobre especificação
+
+**Mudou**
+
+- "Especificação primeiro" agora é uma série de cinco partes. A página que já existia é a [parte 2](https://paulossjunior.github.io/tutorial-agentes-claude/especificacao.html), no mesmo endereço
+
+**Corrigido**
+
+- O `rastreio.py` não achava os requisitos quando o Spec Kit os numerava em português, como `RF-001`. Se você já copiou esse arquivo, copie de novo: `cd ~/curso && git pull && cp modelos/equipe/rastreio.py ~/equipe/`
 
 ### 1.10.0: Roteiro em 3D e equipes com três ferramentas
 

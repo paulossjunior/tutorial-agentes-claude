@@ -2,14 +2,14 @@
 
 python3 rastreio.py specs/001-mural/spec.md test_app.py
 
-Procura os códigos FR-001 e CA1. Termina com erro se faltar algum nos testes.
+Procura os códigos FR-001, RF-001 e CA1. Termina com erro se faltar algum nos testes.
 """
 
 import re
 import sys
 from pathlib import Path
 
-CODIGO = re.compile(r"\b(?:FR-\d{3}|CA\d+)\b")
+CODIGO = re.compile(r"\b(?:FR-\d{3}|RF-\d{3}|CA\d+)\b")
 
 if len(sys.argv) < 3:
     sys.exit(__doc__)
