@@ -70,8 +70,8 @@
 .cena-rotas{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 18px;border:1px solid var(--rule);border-bottom:0;border-radius:8px 8px 0 0}.cena-rotas span{margin-right:6px;font-weight:600}
 .cena-rotas button{min-height:36px;padding:5px 12px;border:1px solid var(--rule);border-radius:5px;background:var(--bg);color:var(--soft);font:inherit;font-size:14px;cursor:pointer}.cena-rotas b{color:var(--ink)}.cena-rotas button:hover{background:var(--hover)}.cena-rotas [aria-pressed=true]{border-color:var(--sel-ink);background:var(--sel);color:var(--sel-ink)}.cena-rotas [aria-pressed=true] b{color:inherit}
 .mapa3d .cena-legenda b{font-size:18px}.mapa3d .cena-legenda a{display:block;margin-top:6px;font-size:15px}
-.mapa3d .andar:not(.cima){background:light-dark(#fff,#2f363e)}.mapa3d text{fill:var(--ink);font-family:inherit}.mapa3d .fraco{fill:var(--soft)}
-.via{fill:none;stroke-width:10;stroke-linejoin:round;stroke-linecap:round;transition:opacity .3s}.via.claude{stroke:var(--claude)}.via.crew{stroke:var(--crew)}.via.lang{stroke:var(--lang)}.via.atalho{stroke:var(--soft);stroke-width:2.5;stroke-dasharray:7 6;stroke-linecap:butt}.via.longe{opacity:.25}
+.mapa3d .andar:not(.cima){background:light-dark(#fff,#2f363e)}.mapa3d text{fill:var(--ink);font-family:inherit}.mapa3d .fraco{fill:var(--soft)}.zona{fill:color-mix(in srgb,var(--lang) 10%,transparent)}.mapa3d .area{fill:var(--lang);font-weight:600}
+.via{fill:none;stroke-width:10;stroke-linejoin:round;stroke-linecap:round;transition:opacity .3s}.via.claude{stroke:var(--claude)}.via.crew{stroke:var(--crew)}.via.lang{stroke:var(--lang)}.via.atalho{stroke:var(--soft);stroke-width:2.5;stroke-dasharray:7 6;stroke-linecap:butt}.via.longe{opacity:.25}.via.comum.longe{opacity:1;stroke:color-mix(in srgb,var(--claude) 25%,light-dark(#fff,#2f363e))}
 .mapa3d .percorrida{stroke:light-dark(#ffc66d,#ffd899);stroke-width:4;stroke-linecap:round}
 .etapa circle{fill:var(--bg);stroke:var(--c);stroke-width:4.5;transition:fill .25s}.etapa.feita circle{fill:var(--c)}.mapa3d .feita .num{fill:var(--bg)}
 .etapa.longe circle{stroke:color-mix(in srgb,var(--c) 38%,var(--bg))}.etapa.longe .num{opacity:.55}.etapa:hover .nome{text-decoration:underline}.etapa:focus-visible{outline:2px solid var(--link);outline-offset:2px}
@@ -79,3 +79,11 @@
 @container(max-width:900px){.mapa3d .cena-topo{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.mapa3d .carta{height:226px}}
 @container(max-width:620px){.mapa3d .carta{height:252px}.cena-rotas{gap:6px;padding:10px 12px}.cena-rotas span{width:100%}.cena-rotas button{flex:1 1 40%;padding:5px 8px}.cena-rotas b{display:block}}
 @media(prefers-reduced-motion:reduce){.etapa.aqui circle{animation:none}}
+/* O mapa do roteiro: maior que a tela, então a câmera acompanha uma linha por vez. */
+.roteiro3d .mundo{left:50%;top:50%}.roteiro3d .carta{height:166px}.roteiro3d .cena-legenda a{margin-top:4px}
+.roteiro3d label.obs{display:flex;align-items:center;gap:9px;min-height:30px;color:var(--ink);font-size:14.5px;cursor:pointer}.roteiro3d label.obs input{width:18px;height:18px;margin:0;accent-color:var(--brand)}
+.mapa3 .parou>circle,.mapa3 .parou .pil,.mapa3 circle.parou{fill:#ffc66d;animation:chegou 1.5s ease-out infinite}.mapa3 .parou .ic{stroke:#10243a}.mapa3 .parou .pil~text{fill:#10243a}
+.roteiro3d .percorrida{stroke-width:3.5;stroke-linecap:butt}
+@container(max-width:300px){.mapa3d .carta{height:262px}}
+@container(max-width:620px){.roteiro3d .carta{height:212px}.cena-rotas{align-items:stretch}}
+@media(prefers-reduced-motion:reduce){.mapa3 .parou>circle,.mapa3 .parou .pil,.mapa3 circle.parou{animation:none}}
