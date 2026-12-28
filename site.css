@@ -33,7 +33,7 @@ table{border-collapse:collapse;width:100%;margin:0 0 20px;font-size:15px}th,td{t
 /* As quatro partes de Automatize com Multica: tutorial, guias, referência e explicação. */
 .abas{background:var(--wash);border-bottom:1px solid var(--rule)}.abas .in{display:flex;gap:0 clamp(14px,4vw,28px)}
 .abas a{display:flex;align-items:center;min-height:44px;color:var(--ink);font-size:15px;text-decoration:none;border-block:2px solid transparent}.abas a:hover{border-bottom-color:var(--rule)}.abas a[aria-current]{border-bottom-color:var(--link);font-weight:600}
-@media(max-width:880px){
+@media(max-width:1140px){
 .com-menu .in{overflow:visible;justify-content:space-between}
 .com-menu #menu{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;padding:0;border:0;border-radius:4px;background:none;color:var(--ink);cursor:pointer}#menu:hover{background:var(--hover)}
 #menu svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
