@@ -1,0 +1,17 @@
+{
+  "padrao": [
+    { "comando": "sdd-especificar", "arquivo": "especificacao.md", "exige": "requisitos", "fica": true },
+    { "comando": "sdd-arquitetar", "arquivo": "arquitetura.md", "exige": "cobertura", "fica": true },
+    { "comando": "sdd-construir" }
+  ],
+  "completo": [
+    { "comando": "sdd-especificar", "arquivo": "especificacao.md", "exige": "requisitos", "fica": true },
+    { "comando": "sdd-arquitetar", "arquivo": "arquitetura.md", "exige": "cobertura", "fica": true },
+    { "comando": "sdd-tarefas", "arquivo": "tarefas.md", "exige": "cobertura", "marcar": true },
+    { "comando": "sdd-construir" }
+  ],
+  "rapido": [
+    { "comando": "sdd-especificar", "arquivo": "especificacao.md", "exige": "requisitos", "fica": true },
+    { "comando": "sdd-construir" }
+  ]
+}

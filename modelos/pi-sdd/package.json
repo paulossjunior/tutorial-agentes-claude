@@ -1,0 +1,6 @@
+{
+  "name": "pi-sdd",
+  "version": "1.0.0",
+  "description": "SDD com comandos e fluxos definidos por você, só com recursos do Pi",
+  "keywords": ["pi-package"]
+}
