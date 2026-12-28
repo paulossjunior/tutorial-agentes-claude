@@ -59,11 +59,23 @@ Conteúdo conferido em 27 de dezembro de 2026. Os programas da equipe foram exec
 
 ## Histórico de mudanças
 
-**Versão atual: 1.13.1.** O número aparece no rodapé do site.
+**Versão atual: 1.13.2.** O número aparece no rodapé do site.
 
 O primeiro número muda quando o caminho do aluno muda e quem já começou precisa refazer algum passo. O segundo, quando entra conteúdo novo. O terceiro, quando só há correções. A 1.0.0 é a primeira versão numerada; as anteriores receberam número depois, a partir dos commits.
 
 Cada item leva ao commit; a [lista completa](https://github.com/paulossjunior/tutorial-agentes-claude/commits/main) está no GitHub.
+
+### 1.13.2: O mural e o SDD
+
+28 de dezembro de 2026
+
+**Novo**
+
+- [Atenda uma issue](https://paulossjunior.github.io/tutorial-agentes-claude/servidor-equipe-2.html#sdd) explica o que o exemplo do mural tem de SDD e o que falta
+
+**Mudou**
+
+- "Conheça o SDD" e "OpenSpec, do zero" apontam para essa explicação e separam os dois murais do curso
 
 ### 1.13.1: O merge do mural, em fotos
 
