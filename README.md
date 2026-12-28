@@ -17,6 +17,7 @@ A documentação segue o [Diátaxis](https://diataxis.fr): uma página para cada
 | Automatize com Multica: [referência](https://paulossjunior.github.io/tutorial-agentes-claude/referencia.html) | Consultar: requisitos, portas, etiquetas, horários e comandos |
 | Automatize com Multica: [explicação](https://paulossjunior.github.io/tutorial-agentes-claude/explicacao.html) | Entender: desenho animado da arquitetura, por que funciona assim, segurança e alternativas |
 | [Equipe de Agentes](https://paulossjunior.github.io/tutorial-agentes-claude/equipe.html) | Ir além: equipe de nove agentes em CrewAI, LangChain ou Multica, explicada para leigos e com todos os prompts; medição e otimização com OpenTelemetry, LangSmith ou Langfuse, com simulação sem conta e sem custo, e um [guia do Langfuse](https://paulossjunior.github.io/tutorial-agentes-claude/langfuse.html); um [servidor para CrewAI e LangChain](https://paulossjunior.github.io/tutorial-agentes-claude/servidor-equipe.html) que transforma issues em pull requests, com desenho animado da arquitetura; ferramentas com MCP, Code Mode e PTC; padrões de projeto, especificação primeiro e boas práticas |
+| Equipe de Agentes: [consulta](https://paulossjunior.github.io/tutorial-agentes-claude/equipe-consulta.html) | Consultar: palavras que a equipe entende, etiquetas, comandos, linhas do `.env`, pastas, portas e limites |
 
 Os arquivos usados no servidor ficam em `modelos/`:
 
@@ -55,11 +56,20 @@ Conteúdo conferido em 27 de dezembro de 2026. Os programas da equipe foram exec
 
 ## Histórico de mudanças
 
-**Versão atual: 1.6.2.** O número aparece no rodapé do site.
+**Versão atual: 1.7.0.** O número aparece no rodapé do site.
 
 O primeiro número muda quando o caminho do aluno muda e quem já começou precisa refazer algum passo. O segundo, quando entra conteúdo novo. O terceiro, quando só há correções. A 1.0.0 é a primeira versão numerada; as anteriores receberam número depois, a partir dos commits.
 
 Cada item leva ao commit; a [lista completa](https://github.com/paulossjunior/tutorial-agentes-claude/commits/main) está no GitHub.
+
+### 1.7.0: Consulta da equipe
+
+28 de dezembro de 2026
+
+**Novo**
+
+- [Consulta da equipe](https://paulossjunior.github.io/tutorial-agentes-claude/equipe-consulta.html) reúne o que estava espalhado: palavras que a equipe entende, etiquetas, comandos, linhas do `.env`, nomes dos papéis, pastas, portas, limites, colunas do quadro e o significado de cada palavra
+- A página está no menu de Equipe de Agentes, no mapa de estudos e no roteiro
 
 ### 1.6.2: Mapa de estudos mais claro
 
