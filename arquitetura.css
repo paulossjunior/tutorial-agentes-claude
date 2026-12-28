@@ -52,3 +52,16 @@
 @media(max-width:560px){.cena-chave .cena-dica{display:none}}
 @container(max-width:620px){.cena-topo{display:block}.cena-lado{padding:10px 14px}.carta .mono{font-size:12px}.cena-legenda b{margin:0}.cena-legenda span{display:none}.carta{height:276px;padding:10px 12px;border-left:0;border-top:1px solid var(--rule);border-radius:0}.carta-cab{flex-wrap:wrap;gap:4px 8px}}
 @media(prefers-reduced-motion:reduce){.ponteiro{animation:none!important}.mundo.virando{transition:none}}
+/* A linha de metrô do tutorial: o chão, as estações um pouco acima e o trem em relevo. */
+.linha3d{margin:18px 0 0}.linha3d .mundo{top:calc(50% + 12px)}.linha3d .carta{height:218px}
+.linha3d .andar{position:absolute;inset:0;width:100%;height:100%;margin:0!important;max-width:none!important;overflow:visible}
+.linha3d .andar:not(.cima){border-radius:12px;overflow:hidden;box-shadow:0 1px 0 light-dark(#b9cbe0,#11161b),0 2px 0 light-dark(#b9cbe0,#11161b),0 3px 0 light-dark(#b9cbe0,#11161b),0 4px 0 light-dark(#b9cbe0,#11161b),0 22px 34px light-dark(rgb(20 50 90/.20),rgb(0 0 0/.45))}
+.linha3d .cima{transform:translateZ(8px)}
+.percorrida{fill:none;stroke:light-dark(#d9730d,#ffb454);stroke-width:8;stroke-linejoin:round}.e .percorrida{stroke-width:7}
+.parada{cursor:pointer}.parada circle{transition:fill .25s,stroke .25s}.parada.foi circle{stroke:light-dark(#d9730d,#ffb454)}.parada.aqui circle{fill:#ffc66d;stroke:light-dark(#d9730d,#ffb454);animation:chegou 1.5s ease-out infinite}
+@keyframes chegou{0%{filter:drop-shadow(0 0 0 rgb(255 176 46/.9))}60%,100%{filter:drop-shadow(0 0 13px rgb(255 176 46/0))}}
+.vagao{left:0;top:0;transform-style:preserve-3d;pointer-events:none}.vagao>*{position:absolute;inset:0;border-radius:6px}
+.lateral{background:light-dark(#072a45,#8fb4d6)}.teto{display:flex;align-items:center;gap:8%;padding:0 26% 0 9%;background:linear-gradient(90deg,light-dark(#0c3b5e,#cfe4fa) 82%,light-dark(#5b84a6,#8fb4d6) 82%)}.teto s{flex:1;height:42%;border-radius:2px;background:light-dark(#ebf3fc,#0c3b5e)}
+.carga{left:0;top:0;padding:3px 10px;border-radius:6px;background:light-dark(#10243a,#fff);color:light-dark(#fff,#10243a);font-size:13px;white-space:nowrap;pointer-events:none;transition:opacity .25s}.carga.some{opacity:0}
+@container(max-width:620px){.linha3d .carta{height:216px}}
+@media(prefers-reduced-motion:reduce){.parada.aqui circle{animation:none}}

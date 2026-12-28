@@ -44,7 +44,7 @@ Antes de usar, troque `multica.example.com`, `SEU-USUARIO` e `SEU-REPO`. Os coma
 
 ## Editar o site
 
-São páginas HTML sem etapa de build. O tutorial começa em `tutorial.html`, segue de `parada-01.html` a `parada-11.html` e termina em `limpeza.html`. Os desenhos animados usam `arquitetura.js` e `arquitetura.css`. As peças e as mensagens de cada um estão em `desenho-equipe.js` (servidor da equipe), `desenho-multica.js` (servidor com o Multica) e `desenho-projeto.js` (projetos com CrewAI e LangChain). O estilo comum está em `site.css`, com valores do [Fluent 2](https://fluent2.microsoft.design) da Microsoft (licença MIT), e o do mapa em `mapa.css`. O caminho no topo de cada página (`<nav class="mig">`) é HTML comum e usa os nomes do menu ao lado: página nova ou nome trocado, mude nos dois. Toda página de conteúdo termina com a seção "Tutoriais oficiais" (`id="oficiais"`), só com fontes oficiais e em português quando houver. `site.js` copia comandos, preenche os dados do aluno e guarda o progresso no navegador. As páginas leem os arquivos de `modelos/` na hora; edite só o arquivo.
+São páginas HTML sem etapa de build. O tutorial começa em `tutorial.html`, segue de `parada-01.html` a `parada-11.html` e termina em `limpeza.html`. Os desenhos animados usam `arquitetura.js` e `arquitetura.css`. As peças e as mensagens de cada um estão em `desenho-equipe.js` (servidor da equipe), `desenho-multica.js` (servidor com o Multica) e `desenho-projeto.js` (projetos com CrewAI e LangChain). O trem do tutorial é à parte, em `desenho-trem.js`. O estilo comum está em `site.css`, com valores do [Fluent 2](https://fluent2.microsoft.design) da Microsoft (licença MIT), e o do mapa em `mapa.css`. O caminho no topo de cada página (`<nav class="mig">`) é HTML comum e usa os nomes do menu ao lado: página nova ou nome trocado, mude nos dois. Toda página de conteúdo termina com a seção "Tutoriais oficiais" (`id="oficiais"`), só com fontes oficiais e em português quando houver. `site.js` copia comandos, preenche os dados do aluno e guarda o progresso no navegador. As páginas leem os arquivos de `modelos/` na hora; edite só o arquivo.
 
 Para ver as mudanças, rode na pasta do projeto e abra `http://localhost:4173`:
 
@@ -62,7 +62,7 @@ O primeiro número muda quando o caminho do aluno muda e quem já começou preci
 
 Cada item leva ao commit; a [lista completa](https://github.com/paulossjunior/tutorial-agentes-claude/commits/main) está no GitHub.
 
-### 1.7.0: Consulta da equipe
+### 1.7.0: Consulta da equipe e o trem animado
 
 28 de dezembro de 2026
 
@@ -70,6 +70,7 @@ Cada item leva ao commit; a [lista completa](https://github.com/paulossjunior/tu
 
 - [Consulta da equipe](https://paulossjunior.github.io/tutorial-agentes-claude/equipe-consulta.html) reúne o que estava espalhado: palavras que a equipe entende, etiquetas, comandos, linhas do `.env`, nomes dos papéis, pastas, portas, limites, colunas do quadro e o significado de cada palavra
 - A página está no menu de Equipe de Agentes, no mapa de estudos e no roteiro
+- O desenho da linha de metrô, na abertura do [tutorial](https://paulossjunior.github.io/tutorial-agentes-claude/tutorial.html), agora é animado e em 3D: o trem para em cada estação e mostra um exemplo do que acontece ali
 
 ### 1.6.2: Mapa de estudos mais claro
 
