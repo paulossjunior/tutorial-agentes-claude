@@ -1,5 +1,4 @@
-#map{display:block;width:100%;margin-top:22px}#map text{fill:var(--ink);font-family:inherit}#map .fraco{fill:var(--soft)}
-#map a:hover .nome{text-decoration:underline}#map a:focus-visible{outline:2px solid var(--link);outline-offset:4px}
+#map{margin-top:22px;min-height:680px}
 #prog{font-weight:600;margin-top:12px}
 main>section,.fase{padding-block:clamp(28px,3.4vw,42px);border-bottom:1px solid var(--rule)}main>section:last-child{border:0}
 .portas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 48px;padding-block:26px;border-block:1px solid var(--rule)}
