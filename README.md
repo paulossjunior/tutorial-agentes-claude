@@ -72,6 +72,10 @@ Cada item leva ao commit; a [lista completa](https://github.com/paulossjunior/tu
 - A página está no menu de Equipe de Agentes, no mapa de estudos e no roteiro
 - O desenho da linha de metrô, na abertura do [tutorial](https://paulossjunior.github.io/tutorial-agentes-claude/tutorial.html), agora é animado e em 3D: o trem para em cada estação e mostra um exemplo do que acontece ali
 
+**Corrigido**
+
+- Os desenhos animados mantêm o ritmo quando o navegador está lento
+
 ### 1.6.2: Mapa de estudos mais claro
 
 27 de dezembro de 2026

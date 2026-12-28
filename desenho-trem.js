@@ -68,7 +68,7 @@ function desenhar(){
   d.paradas.forEach((e,i)=>{e.classList.toggle('aqui',i===atual&&u>.92);e.classList.toggle('foi',n>=d.onde[i]-1&&!(i===atual&&u>.92))})}
 function andar(agora){
   if(!visivel){ligado=false;return}
-  const dt=Math.min(.05,(agora-ultimo)/1000);ultimo=agora;
+  const dt=Math.min(1,(agora-ultimo)/1000);ultimo=agora;
   if(tocando||t<VIAGEM){t+=dt;if(tocando&&t>dura())ir((atual+1)%PARADAS.length)}
   giro+=(alvo+(quieto||arrasta?0:Math.sin(agora/3800)*1.2)-giro)*Math.min(1,dt*5);virar();desenhar();
   if(!quieto||arrasta||tocando||t<VIAGEM)requestAnimationFrame(andar);else ligado=false}
