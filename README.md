@@ -70,7 +70,7 @@ Cada item leva ao commit; a [lista completa](https://github.com/paulossjunior/tu
 
 **Novo**
 
-- [Experimente o Pi](https://paulossjunior.github.io/tutorial-agentes-claude/pi.html): tutorial curto de um agente de código aberto para o terminal. Você transforma a anotação de uma reunião em lista de tarefas e cria o seu próprio comando. Traz a comparação com o Claude Code e o aviso de que o Pi não pede aprovação a cada ação
+- [Experimente o Pi](https://paulossjunior.github.io/tutorial-agentes-claude/pi.html): tutorial curto de um agente de código aberto para o terminal. Você transforma a anotação de uma reunião em lista de tarefas e cria o seu próprio comando. Traz quatro telas do Pi, a comparação com o Claude Code e o aviso de que o Pi não pede aprovação a cada ação
 - Os [guias do Multica](https://paulossjunior.github.io/tutorial-agentes-claude/guias.html#pi) têm um link para ele, em "Experimentar outro agente"
 
 ### 1.11.1: Especificação primeiro, testada no Linux
