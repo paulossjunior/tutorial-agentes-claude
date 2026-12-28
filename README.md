@@ -14,11 +14,12 @@ A documentação segue o [Diátaxis](https://diataxis.fr): uma página para cada
 | [Roteiro](https://paulossjunior.github.io/tutorial-agentes-claude/roteiro.html) | Escolher por onde começar: mapa que liga Automatize com Multica e Equipe de Agentes, com caminhos por objetivo e progresso |
 | Automatize com Multica: [tutorial](https://paulossjunior.github.io/tutorial-agentes-claude/tutorial.html) | Aprender fazendo: de uma máquina virtual no seu computador ao primeiro pull request, em onze paradas, e depois para um [servidor alugado](https://paulossjunior.github.io/tutorial-agentes-claude/servidor.html), com uma [preparação](https://paulossjunior.github.io/tutorial-agentes-claude/preparo.html) para quem nunca usou terminal ou GitHub |
 | Automatize com Multica: [guias](https://paulossjunior.github.io/tutorial-agentes-claude/guias.html) | Resolver: usar em um projeto seu, escrever issues, corrigir entregas, controlar custos, exigir registro, webhook, pausar, atualizar, acompanhar pelo aplicativo do Multica |
-| [Experimente o Pi](https://paulossjunior.github.io/tutorial-agentes-claude/pi.html) | Conhecer uma alternativa ao Claude Code: da anotação de reunião à lista de tarefas, com um comando seu |
 | Automatize com Multica: [referência](https://paulossjunior.github.io/tutorial-agentes-claude/referencia.html) | Consultar: requisitos, portas, etiquetas, horários e comandos |
 | Automatize com Multica: [explicação](https://paulossjunior.github.io/tutorial-agentes-claude/explicacao.html) | Entender: desenho animado da arquitetura, por que funciona assim, segurança e alternativas |
-| [Equipe de Agentes](https://paulossjunior.github.io/tutorial-agentes-claude/equipe.html) | Ir além: equipe de nove agentes em CrewAI, LangChain ou Multica, explicada para leigos e com todos os prompts; medição e otimização com OpenTelemetry, LangSmith ou Langfuse, com simulação sem conta e sem custo, e guias do [Langfuse](https://paulossjunior.github.io/tutorial-agentes-claude/langfuse.html) e do [LangSmith](https://paulossjunior.github.io/tutorial-agentes-claude/langsmith.html); um [servidor para CrewAI e LangChain](https://paulossjunior.github.io/tutorial-agentes-claude/servidor-equipe.html) que transforma issues em pull requests, com desenho animado da arquitetura; ferramentas com MCP, Code Mode e PTC; padrões de projeto e boas práticas; [especificação primeiro](https://paulossjunior.github.io/tutorial-agentes-claude/sdd.html), com Spec Kit, OpenSpec, a comparação entre os dois e outras ferramentas |
+| [Equipe de Agentes](https://paulossjunior.github.io/tutorial-agentes-claude/equipe.html) | Ir além: equipe de nove agentes em CrewAI, LangChain ou Multica, explicada para leigos e com todos os prompts; medição e otimização com OpenTelemetry, LangSmith ou Langfuse, com simulação sem conta e sem custo, e guias do [Langfuse](https://paulossjunior.github.io/tutorial-agentes-claude/langfuse.html) e do [LangSmith](https://paulossjunior.github.io/tutorial-agentes-claude/langsmith.html); um [servidor para CrewAI e LangChain](https://paulossjunior.github.io/tutorial-agentes-claude/servidor-equipe.html) que transforma issues em pull requests, com desenho animado da arquitetura; ferramentas com MCP, Code Mode e PTC; padrões de projeto e boas práticas |
 | Equipe de Agentes: [consulta](https://paulossjunior.github.io/tutorial-agentes-claude/equipe-consulta.html) | Consultar: palavras que a equipe entende, etiquetas, comandos, linhas do `.env`, pastas, portas e limites |
+| [Especifique com SDD](https://paulossjunior.github.io/tutorial-agentes-claude/sdd.html) | Combinar o que construir antes do código, com Spec Kit ou OpenSpec: a ideia, os dois tutoriais, a comparação e outras ferramentas |
+| [Experimente o Pi](https://paulossjunior.github.io/tutorial-agentes-claude/pi.html) | Conhecer uma alternativa ao Claude Code: da anotação de reunião à lista de tarefas, com um comando seu |
 
 Os arquivos usados no servidor ficam em `modelos/`:
 
@@ -64,7 +65,7 @@ O primeiro número muda quando o caminho do aluno muda e quem já começou preci
 
 Cada item leva ao commit; a [lista completa](https://github.com/paulossjunior/tutorial-agentes-claude/commits/main) está no GitHub.
 
-### 1.13.0: Uma entrega da equipe, em fotos
+### 1.13.0: Uma seção para o SDD e uma entrega em fotos
 
 28 de dezembro de 2026
 
@@ -76,6 +77,15 @@ Cada item leva ao commit; a [lista completa](https://github.com/paulossjunior/tu
 **Mudou**
 
 - [Ligue o relógio da equipe](https://paulossjunior.github.io/tutorial-agentes-claude/servidor-equipe-3.html#s7) conta que a entrega e a correção foram testadas com um repositório de verdade no GitHub. As respostas do Claude ainda são simuladas
+- [Especifique com SDD](https://paulossjunior.github.io/tutorial-agentes-claude/sdd.html) agora é uma seção própria: está no menu do topo de todas as páginas e na página inicial. Antes, chamava-se "Especificação primeiro" e ficava dentro de Equipe de Agentes. Os endereços são os mesmos
+
+### 1.12.1: Uma seção para o Pi
+
+28 de dezembro de 2026
+
+**Mudou**
+
+- [Experimente o Pi](https://paulossjunior.github.io/tutorial-agentes-claude/pi.html) agora é uma seção própria: está no menu do topo de todas as páginas e na página inicial. Antes, ficava dentro dos guias do Multica. O endereço é o mesmo
 
 ### 1.12.0: Experimente o Pi
 
@@ -84,7 +94,6 @@ Cada item leva ao commit; a [lista completa](https://github.com/paulossjunior/tu
 **Novo**
 
 - [Experimente o Pi](https://paulossjunior.github.io/tutorial-agentes-claude/pi.html): tutorial curto de um agente de código aberto para o terminal. Você transforma a anotação de uma reunião em lista de tarefas e cria o seu próprio comando. Traz quatro telas do Pi, a comparação com o Claude Code e o aviso de que o Pi não pede aprovação a cada ação
-- Os [guias do Multica](https://paulossjunior.github.io/tutorial-agentes-claude/guias.html#pi) têm um link para ele, em "Experimentar outro agente"
 
 ### 1.11.1: Especificação primeiro, testada no Linux
 
