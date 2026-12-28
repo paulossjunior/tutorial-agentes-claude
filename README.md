@@ -57,11 +57,23 @@ Conteúdo conferido em 27 de dezembro de 2026. Os programas da equipe foram exec
 
 ## Histórico de mudanças
 
-**Versão atual: 1.11.0.** O número aparece no rodapé do site.
+**Versão atual: 1.11.1.** O número aparece no rodapé do site.
 
 O primeiro número muda quando o caminho do aluno muda e quem já começou precisa refazer algum passo. O segundo, quando entra conteúdo novo. O terceiro, quando só há correções. A 1.0.0 é a primeira versão numerada; as anteriores receberam número depois, a partir dos commits.
 
 Cada item leva ao commit; a [lista completa](https://github.com/paulossjunior/tutorial-agentes-claude/commits/main) está no GitHub.
+
+### 1.11.1: Especificação primeiro, testada no Linux
+
+28 de dezembro de 2026
+
+**Corrigido**
+
+- O projeto de exemplo de [OpenSpec, do zero](https://paulossjunior.github.io/tutorial-agentes-claude/sdd-openspec.html) ganhou um `.gitignore`. Sem ele, a pasta `__pycache__`, criada pelos testes, entrava no commit
+
+**Mudou**
+
+- [OpenSpec, do zero](https://paulossjunior.github.io/tutorial-agentes-claude/sdd-openspec.html#testamos) e [Monte com plugins](https://paulossjunior.github.io/tutorial-agentes-claude/sdd-plugins.html#testamos) dizem o que rodou em um servidor Linux limpo, e o que ainda não
 
 ### 1.11.0: Especificação primeiro, com Spec Kit e OpenSpec
 
