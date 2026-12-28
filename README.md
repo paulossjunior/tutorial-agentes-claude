@@ -65,13 +65,14 @@ O primeiro número muda quando o caminho do aluno muda e quem já começou preci
 
 Cada item leva ao commit; a [lista completa](https://github.com/paulossjunior/tutorial-agentes-claude/commits/main) está no GitHub.
 
-### 1.13.2: O mural e o SDD
+### 1.13.2: O plano recusado, e o mural no SDD
 
 28 de dezembro de 2026
 
 **Novo**
 
 - [Atenda uma issue](https://paulossjunior.github.io/tutorial-agentes-claude/servidor-equipe-2.html#sdd) explica o que o exemplo do mural tem de SDD e o que falta
+- "Responda ao plano nos comentários" mostra, em desenho e fotos, o caminho de quem não aprova: a equipe refaz o plano e pergunta de novo
 
 **Mudou**
 
