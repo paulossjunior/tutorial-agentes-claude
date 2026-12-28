@@ -77,7 +77,7 @@ function desenhar(dt){
 
 function andar(agora){
   if(!visivel){ligado=false;return}
-  const dt=Math.min(.05,(agora-ultimo)/1000);ultimo=agora;
+  const dt=Math.min(1,(agora-ultimo)/1000);ultimo=agora;
   if(tocando||t<MSG[atual].viagem){t+=dt;if(tocando&&t>MSG[atual].dura)ir((atual+1)%MSG.length,true)}
   giro+=(alvo+(quieto||arrasta?0:Math.sin(agora/3800)*1.6)-giro)*Math.min(1,dt*5);
   virar();desenhar(dt);
