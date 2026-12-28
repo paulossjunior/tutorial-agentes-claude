@@ -9,14 +9,15 @@
 <script>try{if(localStorage.getItem('tema')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="mapa.css">
+<link rel="stylesheet" href="arquitetura.css">
 <script>{const r={"tutorial":"tutorial.html","periodico":"tutorial.html","minimo":"referencia.html#servidor","conheca":"explicacao.html#multica","escolha":"explicacao.html#escolha","qual":"explicacao.html#busca","operar":"guias.html#atualizar","p1":"parada-02.html","p2":"parada-04.html","p3":"parada-05.html","p4":"guias.html#aprovacao","p5":"guias.html#webhook","p6":"guias.html#webhook","p7":"guias.html#webhook","b1":"tutorial.html","b2":"referencia.html#etiquetas","b3":"referencia.html#arquivos","b4":"parada-11.html","b5":"parada-09.html","b6":"explicacao.html#registro"},go=()=>{const u=r[location.hash.slice(1)];if(u)location.replace(u)};go();addEventListener("hashchange",go)}</script>
 </head>
 <body>
 <header class="barra"><nav class="in" aria-label="Principal"><a class="casa" href="index.html">Agentes com Claude</a><a href="index.html" aria-current=page>Mapa de estudos</a><a href="tutorial.html">Automatize com Multica</a><a href="equipe.html">Equipe de Agentes</a><button id="tema" type="button">Tema escuro</button></nav></header>
 <header class="topo"><div class="in">
 <h1>De usar o Claude a ter agentes no seu servidor</h1>
-<p>Sete etapas em 16 semanas, cerca de 5 horas por semana, só com fontes oficiais. Cada etapa termina com um projeto. Toque em uma estação para ver os cursos.</p>
-<svg id="map" role="group" aria-label="Mapa das sete etapas: Claude Code, Claude Code avançado, API e MCP, depois CrewAI e LangChain, os dois ou só um, servidor com Multica e projeto final. Há um atalho da etapa 2 para a 6"></svg>
+<p>Sete etapas em 16 semanas, cerca de 5 horas por semana, só com fontes oficiais. Cada etapa termina com um projeto. O trem mostra o que você entrega em cada uma. Toque em uma estação para ver os cursos.</p>
+<div id="map"></div>
 <div id="prog" role="status"></div>
 </div></header>
 <section class="in chamada"><h2>Quer montar o servidor de agentes?</h2><p>O roteiro põe Automatize com Multica e Equipe de Agentes em um mapa só e mostra por onde começar.</p><a class="botao pri" href="roteiro.html">Ver o roteiro</a></section>
@@ -46,6 +47,7 @@
 </section>
 </main>
 <footer class="rodape"><div class="in"><p>Conferido em 27 de dezembro de 2026. Os comandos vêm da documentação e do código oficiais, e a instalação, a entrega de uma tarefa e a correção pela issue foram testadas em uma máquina virtual, em um Mac. O servidor alugado ainda não foi testado.</p><p><a href="https://github.com/paulossjunior/tutorial-agentes-claude">Código do site e arquivos de modelo</a></p></div></footer>
+<script src="desenho-mapa.js"></script>
 <script>
 {
 const A='https://anthropic.skilljar.com/',D='https://code.claude.com/docs/pt/',L='https://academy.langchain.com/courses/',P='https://www.deeplearning.ai/courses/',W='https://docs.crewai.com/pt-BR/',T='https://platform.claude.com/docs/pt-BR/',G='https://docs.langchain.com/oss/python/';
@@ -75,26 +77,9 @@ const K='mapa-estudos-v1',$=i=>document.getElementById(i);let S={};
 try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
 $('fases').innerHTML=F.map((f,i)=>`<section class="fase" id="${f.id}" style="--c:var(--${f.c})"><div><p class="wk">Etapa ${i+1}, ${f.w.toLowerCase()}</p><h2>${f.n.join(' ')}</h2><p class="why">${f.why}</p></div><ul class="cur">${f.k.map(([k,t,u,d])=>`<li><label><input type="checkbox" id="k-${k}" data-k="${k}" aria-label="Concluí: ${t}"></label><div><a href="${u}">${t}</a><small>${d}</small></div></li>`).join('')}</ul><div><h3>Projeto</h3><p>${f.p}</p><h3>Avance quando</h3><p style="margin:0">${f.ok}</p></div></section>`).join('');
 const done=f=>f.k.filter(k=>S[k[0]]).length;
+const mapa=globalThis.desenharMapa?.($('map'),F,done);
 const draw=()=>{
- const s=$('map'),w=s.clientWidth;if(!w)return;
- const v=w<620,z=w<820,mi=w<340,C={claude:'var(--claude)',crew:'var(--crew)',lang:'var(--lang)'},Z=F.length-1;
- const H=v?566:360,X=v?(b=>[b,b,b,b,w*(mi?.54:.56),b,b])(mi?30:36):[.07,.215,.36,.545,.545,.755,.925].map(a=>Math.max(44,a*w)),Y=v?[30,116,202,308,308,414,510]:[193,193,193,98,268,193,193];
- const path=(a,b)=>{const x=X[a],y=Y[a],p=X[b],q=Y[b],g=(p-x)*.24;
-  if(v)return x===p?`M${x} ${y}V${q}`:p>x?`M${x} ${y}V${y+24}L${p} ${q-26}V${q}`:`M${x} ${y}V${y+26}L${p} ${q-24}V${q}`;
-  return y===q?`M${x} ${y}H${p}`:`M${x} ${y}H${x+g}L${p-g} ${q}H${p}`};
- const ln=(a,b,c)=>`<path d="${path(a,b)}" fill="none" style="stroke:${C[c]}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>`;
- // trechos comuns à bifurcação em azul, e o atalho da etapa 2 para a 6
- const tr=d=>`<path d="${d}" fill="none" style="stroke:var(--claude)" stroke-width="7" stroke-linecap="round"/>`,g3=(X[3]-X[2])*.24,g5=(X[5]-X[3])*.24;
- const comum=v?tr(`M${X[2]} ${Y[2]}v24`)+tr(`M${X[5]} ${Y[5]}v-24`):tr(`M${X[2]} ${Y[2]}h${g3}`)+tr(`M${X[5]} ${Y[5]}h${-g5}`);
- const at=v?`M${X[1]} ${Y[1]}H18Q8 ${Y[1]} 8 ${Y[1]+10}V${Y[5]-10}Q8 ${Y[5]} 18 ${Y[5]}H${X[5]}`:`M${X[1]} ${Y[1]}V46Q${X[1]} 34 ${X[1]+12} 34H${X[5]-12}Q${X[5]} 34 ${X[5]} 46V${Y[5]}`;
- const nota=(x,y,a,q)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${mi?12:14}" class="fraco">${q}</text>`;
- const notas=v?nota(64,165,'start','Tracejado: atalho só para o servidor')+nota(Math.min(w-2,X[4]+170),250,'end','Faça os dois ou escolha um'):nota((X[1]+X[3])/2,24,'middle','Atalho: só o servidor')+nota(X[3],195,'middle','Faça os dois')+nota(X[3],213,'middle','ou escolha um');
- s.setAttribute('height',H);s.setAttribute('viewBox',`0 0 ${w} ${H}`);
- s.innerHTML=`<path d="${at}" fill="none" style="stroke:var(--soft)" stroke-width="2.5" stroke-dasharray="7 6"/>`+ln(2,4,'lang')+ln(4,5,'lang')+ln(2,3,'crew')+ln(3,5,'crew')+comum+ln(0,1,'claude')+ln(1,2,'claude')+ln(5,6,'claude')+notas+F.map((f,i)=>{
-  const x=X[i],y=Y[i],n=done(f),t=f.k.length,e=i===Z,r=e?20:16,col=e?'var(--ink)':C[f.c],m=f.m||f.n,fs=mi?15:!v&&z?16:17;
-  const tx=v?x+28:x,ty=v?y-(m.length>1?10:2):y+(e?46:42),an=v?'start':'middle';
-  const lab=m.map((q,j)=>`<text x="${tx}" y="${ty+j*19}" text-anchor="${an}" font-size="${fs}" font-weight="600" class="nome">${q}</text>`).join('');
-  return `<a href="#${f.id}" aria-label="Etapa ${i+1}: ${f.n.join(' ')}, ${n} de ${t} concluídos"><rect x="${v?x-22:x-46}" y="${y-24}" width="${v?(i===3||i===4?w*.46:w-10):92}" height="${v?56:112}" fill="transparent"/><circle cx="${x}" cy="${y}" r="${r}" style="fill:${n===t?col:'var(--bg)'};stroke:${col}" stroke-width="4"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="15" font-weight="600" style="fill:${n===t?'var(--bg)':'var(--ink)'}">${i+1}</text>${lab}<text x="${tx}" y="${ty+m.length*19}" text-anchor="${an}" font-size="${mi?12:!v&&z?13:14}" class="fraco">${f.w}</text></a>`}).join('');
+ mapa?.pintar();
  const n=F.reduce((a,f)=>a+done(f),0),t=F.reduce((a,f)=>a+f.k.length,0);
  const nx=F.find(f=>done(f)<f.k.length);
  $('prog').textContent=nx?`${n} de ${t} itens concluídos. Próximo: ${nx.k.find(k=>!S[k[0]])[1]}.`:`Todos os ${t} itens concluídos.`;
@@ -104,7 +89,7 @@ document.querySelectorAll('[data-k]').forEach(e=>{
  e.checked=!!S[e.dataset.k];set();
  e.addEventListener('change',()=>{S[e.dataset.k]=e.checked;set();try{localStorage.setItem(K,JSON.stringify(S))}catch(x){}draw()});
 });
-draw();let lw=0;const ro=new ResizeObserver(()=>{const w=$('map').clientWidth;if(w!==lw){lw=w;draw()}});ro.observe($('map'));
+draw();
 }
 </script>
 <script src="site.js"></script>
