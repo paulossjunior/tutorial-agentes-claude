@@ -16,7 +16,7 @@ A documentação segue o [Diátaxis](https://diataxis.fr): uma página para cada
 | Automatize com Multica: [guias](https://paulossjunior.github.io/tutorial-agentes-claude/guias.html) | Resolver: usar em um projeto seu, escrever issues, corrigir entregas, controlar custos, exigir registro, webhook, pausar, atualizar, acompanhar pelo aplicativo do Multica |
 | Automatize com Multica: [referência](https://paulossjunior.github.io/tutorial-agentes-claude/referencia.html) | Consultar: requisitos, portas, etiquetas, horários e comandos |
 | Automatize com Multica: [explicação](https://paulossjunior.github.io/tutorial-agentes-claude/explicacao.html) | Entender: desenho animado da arquitetura, por que funciona assim, segurança e alternativas |
-| [Equipe de Agentes](https://paulossjunior.github.io/tutorial-agentes-claude/equipe.html) | Ir além: equipe de nove agentes em CrewAI, LangChain ou Multica, explicada para leigos e com todos os prompts; medição e otimização com OpenTelemetry, LangSmith ou Langfuse, com simulação sem conta e sem custo, e um [guia do Langfuse](https://paulossjunior.github.io/tutorial-agentes-claude/langfuse.html); um [servidor para CrewAI e LangChain](https://paulossjunior.github.io/tutorial-agentes-claude/servidor-equipe.html) que transforma issues em pull requests, com desenho animado da arquitetura; ferramentas com MCP, Code Mode e PTC; padrões de projeto, especificação primeiro e boas práticas |
+| [Equipe de Agentes](https://paulossjunior.github.io/tutorial-agentes-claude/equipe.html) | Ir além: equipe de nove agentes em CrewAI, LangChain ou Multica, explicada para leigos e com todos os prompts; medição e otimização com OpenTelemetry, LangSmith ou Langfuse, com simulação sem conta e sem custo, e guias do [Langfuse](https://paulossjunior.github.io/tutorial-agentes-claude/langfuse.html) e do [LangSmith](https://paulossjunior.github.io/tutorial-agentes-claude/langsmith.html); um [servidor para CrewAI e LangChain](https://paulossjunior.github.io/tutorial-agentes-claude/servidor-equipe.html) que transforma issues em pull requests, com desenho animado da arquitetura; ferramentas com MCP, Code Mode e PTC; padrões de projeto, especificação primeiro e boas práticas |
 | Equipe de Agentes: [consulta](https://paulossjunior.github.io/tutorial-agentes-claude/equipe-consulta.html) | Consultar: palavras que a equipe entende, etiquetas, comandos, linhas do `.env`, pastas, portas e limites |
 
 Os arquivos usados no servidor ficam em `modelos/`:
@@ -44,7 +44,7 @@ Antes de usar, troque `multica.example.com`, `SEU-USUARIO` e `SEU-REPO`. Os coma
 
 ## Editar o site
 
-São páginas HTML sem etapa de build. O tutorial começa em `tutorial.html`, segue de `parada-01.html` a `parada-11.html` e termina em `limpeza.html`. Os desenhos animados usam `arquitetura.js` e `arquitetura.css`. As peças e as mensagens de cada um estão em `desenho-equipe.js` (servidor da equipe), `desenho-multica.js` (servidor com o Multica) e `desenho-projeto.js` (projetos com CrewAI e LangChain). O trem do tutorial é à parte, em `desenho-trem.js`. O estilo comum está em `site.css`, com valores do [Fluent 2](https://fluent2.microsoft.design) da Microsoft (licença MIT), e o do mapa em `mapa.css`. O caminho no topo de cada página (`<nav class="mig">`) é HTML comum e usa os nomes do menu ao lado: página nova ou nome trocado, mude nos dois. Toda página de conteúdo termina com a seção "Tutoriais oficiais" (`id="oficiais"`), só com fontes oficiais e em português quando houver. `site.js` copia comandos, preenche os dados do aluno e guarda o progresso no navegador. As páginas leem os arquivos de `modelos/` na hora; edite só o arquivo.
+São páginas HTML sem etapa de build. O tutorial começa em `tutorial.html`, segue de `parada-01.html` a `parada-11.html` e termina em `limpeza.html`. Os desenhos animados usam `arquitetura.js` e `arquitetura.css`. As peças e as mensagens de cada um estão em `desenho-equipe.js` (servidor da equipe), `desenho-multica.js` (servidor com o Multica) e `desenho-projeto.js` (projetos com CrewAI e LangChain). O trem do tutorial é à parte, em `desenho-trem.js`. O estilo comum está em `site.css`, com valores do [Fluent 2](https://fluent2.microsoft.design) da Microsoft (licença MIT), e o do mapa em `mapa.css`. O caminho no topo de cada página (`<nav class="mig">`) é HTML comum e usa os nomes do menu ao lado: página nova ou nome trocado, mude nos dois. Toda página de conteúdo termina com a seção "Tutoriais oficiais" (`id="oficiais"`), só com fontes oficiais e em português quando houver. `site.js` copia comandos, preenche os dados do aluno e guarda o progresso no navegador. As páginas leem os arquivos de `modelos/` na hora; edite só o arquivo. Nas páginas de MCP, o número da parte não é o do arquivo: `mcp-ligar.html` é a parte 2, e `mcp-2.html`, a parte 3. Os nomes ficaram para não quebrar links de fora.
 
 Para ver as mudanças, rode na pasta do projeto e abra `http://localhost:4173`:
 
@@ -56,11 +56,26 @@ Conteúdo conferido em 27 de dezembro de 2026. Os programas da equipe foram exec
 
 ## Histórico de mudanças
 
-**Versão atual: 1.7.0.** O número aparece no rodapé do site.
+**Versão atual: 1.8.0.** O número aparece no rodapé do site.
 
 O primeiro número muda quando o caminho do aluno muda e quem já começou precisa refazer algum passo. O segundo, quando entra conteúdo novo. O terceiro, quando só há correções. A 1.0.0 é a primeira versão numerada; as anteriores receberam número depois, a partir dos commits.
 
 Cada item leva ao commit; a [lista completa](https://github.com/paulossjunior/tutorial-agentes-claude/commits/main) está no GitHub.
+
+### 1.8.0: Páginas mais curtas de MCP e de rastros
+
+28 de dezembro de 2026
+
+**Novo**
+
+- [Ligue o MCP à sua equipe](https://paulossjunior.github.io/tutorial-agentes-claude/mcp-ligar.html): a segurança vem primeiro, e você lê só a parte da sua ferramenta. [Conheça o MCP](https://paulossjunior.github.io/tutorial-agentes-claude/mcp.html) ficou com o que é, quando usar e o teste sem custo
+- [Guia: rastros com o LangSmith](https://paulossjunior.github.io/tutorial-agentes-claude/langsmith.html), irmão do guia do Langfuse
+- [Rastreie problemas](https://paulossjunior.github.io/tutorial-agentes-claude/otimizar-2.html) mostra um rastro sem conta, ajuda a escolher entre Langfuse, LangSmith e o quadro do Multica, e ensina a achar a causa. Agora serve para qualquer um deles
+
+**Mudou**
+
+- MCP passou de cinco para seis partes. Nenhum passo mudou: quem já fez não precisa refazer
+- Links antigos para as seções que mudaram de página levam ao lugar novo
 
 ### 1.7.0: Consulta da equipe e o trem animado
 
