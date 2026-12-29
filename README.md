@@ -19,6 +19,7 @@ A documentação segue o [Diátaxis](https://diataxis.fr): uma página para cada
 | [Equipe de Agentes](https://paulossjunior.github.io/tutorial-agentes-claude/equipe.html) | Ir além: equipe de nove agentes em CrewAI, LangChain ou Multica, explicada para leigos e com todos os prompts; medição e otimização com OpenTelemetry, LangSmith ou Langfuse, com simulação sem conta e sem custo, e guias do [Langfuse](https://paulossjunior.github.io/tutorial-agentes-claude/langfuse.html) e do [LangSmith](https://paulossjunior.github.io/tutorial-agentes-claude/langsmith.html); um [servidor para CrewAI e LangChain](https://paulossjunior.github.io/tutorial-agentes-claude/servidor-equipe.html) que transforma issues em pull requests, com desenho animado da arquitetura; ferramentas com MCP, Code Mode e PTC; padrões de projeto e boas práticas |
 | Equipe de Agentes: [consulta](https://paulossjunior.github.io/tutorial-agentes-claude/equipe-consulta.html) | Consultar: palavras que a equipe entende, etiquetas, comandos, linhas do `.env`, pastas, portas e limites |
 | [Especifique com SDD](https://paulossjunior.github.io/tutorial-agentes-claude/sdd.html) | Combinar o que construir antes do código, com Spec Kit ou OpenSpec: a ideia, os dois tutoriais, a comparação e outras ferramentas |
+| [Domine os agentes](https://paulossjunior.github.io/tutorial-agentes-claude/orquestrar.html) | Decidir com medida: um agente ou vários, em [paralelo](https://paulossjunior.github.io/tutorial-agentes-claude/orquestrar-2.html), o [modelo certo por tarefa](https://paulossjunior.github.io/tutorial-agentes-claude/escolher-modelo.html), [avaliação](https://paulossjunior.github.io/tutorial-agentes-claude/avaliar.html), [segurança](https://paulossjunior.github.io/tutorial-agentes-claude/seguranca.html), [contexto e memória](https://paulossjunior.github.io/tutorial-agentes-claude/contexto.html), [ganchos e subagentes](https://paulossjunior.github.io/tutorial-agentes-claude/ganchos.html), [consulta a documentos](https://paulossjunior.github.io/tutorial-agentes-claude/documentos.html) e [A2A](https://paulossjunior.github.io/tutorial-agentes-claude/a2a.html) |
 | [Experimente o Pi](https://paulossjunior.github.io/tutorial-agentes-claude/pi.html) | Conhecer uma alternativa ao Claude Code: da anotação de reunião à lista de tarefas, com um comando seu. Há também [cinco exemplos com telas](https://paulossjunior.github.io/tutorial-agentes-claude/pi-exemplos.html), [um pacote pronto da galeria](https://paulossjunior.github.io/tutorial-agentes-claude/pi-galeria.html), [um pacote para você criar](https://paulossjunior.github.io/tutorial-agentes-claude/pi-pacote.html) e [SDD só com o Pi](https://paulossjunior.github.io/tutorial-agentes-claude/pi-sdd.html) |
 
 Os arquivos usados no servidor ficam em `modelos/`:
@@ -35,6 +36,8 @@ Os arquivos usados no servidor ficam em `modelos/`:
 | [`exige-registro.yml`](modelos/exige-registro.yml) | `.github/workflows/`, no seu projeto |
 | [`sdd/`](modelos/sdd) | Mural pequeno em Python, para treinar especificação. Copie para uma pasta sua |
 | [`pi-sdd/`](modelos/pi-sdd) | Pacote do Pi: especificação e arquitetura antes do código, com fluxos que você define. Instale com `pi install` |
+| [`orquestra/`](modelos/orquestra) | Três tarefas para comparar um agente, dois ou uma equipe, e um modelo com outro. Copie para `~/orquestra` |
+| [`avalia/`](modelos/avalia), [`seguranca/`](modelos/seguranca), [`contexto/`](modelos/contexto), [`ganchos/`](modelos/ganchos), [`documentos/`](modelos/documentos), [`a2a/`](modelos/a2a) | Um exercício para cada parte de Domine os agentes |
 | [`equipe/`](modelos/equipe) | Equipe de agentes: prompts, programas, exemplos de resposta, medição, avaliação, serviços e contrato do projeto. Copie para `~/equipe`, no servidor |
 
 Antes de usar, troque `multica.example.com`, `SEU-USUARIO` e `SEU-REPO`. Os comandos do site fazem essa troca.
@@ -60,11 +63,26 @@ Conteúdo conferido em 27 de dezembro de 2026. Os programas da equipe foram exec
 
 ## Histórico de mudanças
 
-**Versão atual: 1.16.0.** O número aparece no rodapé do site.
+**Versão atual: 1.17.0.** O número aparece no rodapé do site.
 
 O primeiro número muda quando o caminho do aluno muda e quem já começou precisa refazer algum passo. O segundo, quando entra conteúdo novo. O terceiro, quando só há correções. A 1.0.0 é a primeira versão numerada; as anteriores receberam número depois, a partir dos commits.
 
 Cada item leva ao commit; a [lista completa](https://github.com/paulossjunior/tutorial-agentes-claude/commits/main) está no GitHub.
+
+### 1.17.0: Domine os agentes
+
+29 de dezembro de 2026
+
+**Novo**
+
+- Seção [Domine os agentes](https://paulossjunior.github.io/tutorial-agentes-claude/orquestrar.html), em nove partes. Cada uma tem um exercício que roda só com o Claude Code e mostra o que medimos
+- Orquestração: a mesma tarefa com um agente, com dois e com uma equipe, e [vários ao mesmo tempo](https://paulossjunior.github.io/tutorial-agentes-claude/orquestrar-2.html), com uma fila que continua de onde parou
+- [Escolha do modelo pelo tipo de tarefa](https://paulossjunior.github.io/tutorial-agentes-claude/escolher-modelo.html), com Haiku, Sonnet e Opus comparados
+- [Avaliação](https://paulossjunior.github.io/tutorial-agentes-claude/avaliar.html), [segurança](https://paulossjunior.github.io/tutorial-agentes-claude/seguranca.html), [contexto e memória](https://paulossjunior.github.io/tutorial-agentes-claude/contexto.html), [ganchos e subagentes](https://paulossjunior.github.io/tutorial-agentes-claude/ganchos.html), [consulta a documentos](https://paulossjunior.github.io/tutorial-agentes-claude/documentos.html) e [A2A](https://paulossjunior.github.io/tutorial-agentes-claude/a2a.html)
+
+**Corrigido**
+
+- LangGraph: depois de uma pausa, ele recomeça o passo inteiro, e não a partir da linha do `interrupt`
 
 ### 1.16.0: SDD com o Pi
 
