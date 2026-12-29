@@ -25,15 +25,15 @@ table{border-collapse:collapse;width:100%;margin:0 0 20px;font-size:15px}th,td{t
 
 /* topo: fica visível ao rolar; em telas estreitas, o botão abre os links em lista. Sem JavaScript, eles rolam de lado */
 .barra{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--rule)}
-.barra .in{display:flex;align-items:center;gap:0 26px;min-height:calc(var(--barra) - 1px);padding-block:4px;overflow-x:auto;scrollbar-width:thin}.barra .in>*{flex:none}
-.barra a{color:var(--ink);text-decoration:none;font-size:15px;padding-block:10px 8px;border-bottom:2px solid transparent}
+.barra .in{display:flex;align-items:center;gap:0 18px;min-height:calc(var(--barra) - 1px);padding-block:4px;overflow-x:auto;scrollbar-width:thin}.barra .in>*{flex:none}
+.barra a,#tema{white-space:nowrap}.barra a{color:var(--ink);text-decoration:none;font-size:15px;padding-block:10px 8px;border-bottom:2px solid transparent}
 .barra a:hover{border-color:var(--rule)}.barra a[aria-current]{border-color:var(--link)}.barra .casa{font-weight:600;font-size:16px}
 #tema{margin-left:auto;border:0;background:none;color:var(--soft);font-size:15px;line-height:1.4;font-family:inherit;min-height:44px;padding:0 4px;cursor:pointer}#tema:hover{color:var(--ink);text-decoration:underline}
 .links{display:contents}#menu{display:none}
 /* As quatro partes de Automatize com Multica: tutorial, guias, referência e explicação. */
 .abas{background:var(--wash);border-bottom:1px solid var(--rule)}.abas .in{display:flex;gap:0 clamp(14px,4vw,28px)}
 .abas a{display:flex;align-items:center;min-height:44px;color:var(--ink);font-size:15px;text-decoration:none;border-block:2px solid transparent}.abas a:hover{border-bottom-color:var(--rule)}.abas a[aria-current]{border-bottom-color:var(--link);font-weight:600}
-@media(max-width:1140px){
+@media(max-width:1260px){
 .com-menu .in{overflow:visible;justify-content:space-between}
 .com-menu #menu{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;padding:0;border:0;border-radius:4px;background:none;color:var(--ink);cursor:pointer}#menu:hover{background:var(--hover)}
 #menu svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
