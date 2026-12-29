@@ -15,13 +15,16 @@
 cd ~/bazar-paralelo
 git init -b main
 git add -A &amp;&amp; git commit -m "Começo"</pre></figure></li><li><p>Peça duas partes ao mesmo tempo. O <code>&amp;</code> no fim manda o comando trabalhar em segundo plano, e o <code>wait</code> espera os dois:</p><figure class="cmd pc"><figcaption>No terminal</figcaption><pre>for parte in precos agenda; do
-  claude -p --worktree $parte "Leia o PEDIDO.md e escreva só o arquivo $parte.py. Confira com python3 -c e faça o commit." \
+  claude -p --worktree $parte "Leia o PEDIDO.md e escreva só o arquivo $parte.py. Confira com python3 -c. Não faça commit." \
     --max-budget-usd 1 --permission-mode dontAsk \
-    --allowedTools "Read,Edit,Write,Bash(python3 *),Bash(git add *),Bash(git commit *)" &lt; /dev/null &amp;
+    --allowedTools "Read,Edit,Write,Bash(python3 *)" &lt; /dev/null &amp;
 done
-wait</pre></figure><div class="veja"><b>Você deve ver</b><p>Os dois relatos, cada um com o nome da sua branch: <code>worktree-precos</code> e <code>worktree-agenda</code>.</p></div></li><li><p>Veja as cópias:</p><figure class="cmd pc"><figcaption>No terminal</figcaption><pre>git worktree list
-git log --oneline --all --graph</pre></figure><div class="veja"><b>Você deve ver</b><p>Três pastas e duas branches que saem do mesmo ponto:</p><pre>* 8931c72 Implementa horarios em agenda.py
-| * 39ccd2a Implementa total() em precos.py
+wait</pre></figure><div class="veja"><b>Você deve ver</b><p>Dois relatos, um de cada agente. Cada um trabalhou na sua pasta, em <code>.claude/worktrees</code>.</p></div></li><li><p>Guarde o trabalho de cada um com um commit na branch dele, e veja o desenho:</p><figure class="cmd pc"><figcaption>No terminal</figcaption><pre>for parte in precos agenda; do
+  git -C .claude/worktrees/$parte add $parte.py
+  git -C .claude/worktrees/$parte commit -m "Escreve $parte.py"
+done</pre></figure><figure class="cmd pc"><figcaption>No terminal</figcaption><pre>git worktree list
+git log --oneline --all --graph</pre></figure><div class="veja"><b>Você deve ver</b><p>Três pastas e duas branches que saem do mesmo ponto:</p><pre>* 8931c72 Escreve agenda.py
+| * 39ccd2a Escreve precos.py
 |/
 * ba5ece7 Começo</pre></div></li></ol><p>Prefere a tela do Claude Code? Abra um terminal para cada agente e rode <code>claude --worktree precos</code> em um e <code>claude --worktree agenda</code> no outro.</p>
 <h2 id="s2">Junte e limpe</h2><p>Leia as mudanças antes de juntar. Depois, traga as duas para a branch principal:</p><figure class="cmd pc"><figcaption>No terminal</figcaption><pre>git diff main...worktree-precos
