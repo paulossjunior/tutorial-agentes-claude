@@ -17,7 +17,7 @@ git init -b main
 git add -A &amp;&amp; git commit -m "Começo"</pre></figure></li><li><p>Peça duas partes ao mesmo tempo. O <code>&amp;</code> no fim manda o comando trabalhar em segundo plano, e o <code>wait</code> espera os dois:</p><figure class="cmd pc"><figcaption>No terminal</figcaption><pre>for parte in precos agenda; do
   claude -p --worktree $parte "Leia o PEDIDO.md e escreva só o arquivo $parte.py. Confira com python3 -c e faça o commit." \
     --max-budget-usd 1 --permission-mode dontAsk \
-    --allowedTools "Read,Edit,Bash(python3 *),Bash(git add *),Bash(git commit *)" &lt; /dev/null &amp;
+    --allowedTools "Read,Edit,Write,Bash(python3 *),Bash(git add *),Bash(git commit *)" &lt; /dev/null &amp;
 done
 wait</pre></figure><div class="veja"><b>Você deve ver</b><p>Os dois relatos, cada um com o nome da sua branch: <code>worktree-precos</code> e <code>worktree-agenda</code>.</p></div></li><li><p>Veja as cópias:</p><figure class="cmd pc"><figcaption>No terminal</figcaption><pre>git worktree list
 git log --oneline --all --graph</pre></figure><div class="veja"><b>Você deve ver</b><p>Três pastas e duas branches que saem do mesmo ponto:</p><pre>* 8931c72 Implementa horarios em agenda.py

@@ -65,7 +65,7 @@ def rodar(forma):
     if ler:
         achou, faltou, inventou = atas.conferir(pasta, certas)
         pontos, maximo = achou - len(inventou), len(certas)
-        print(f"Achou {achou} de {maximo}. Faltaram {faltou or 'nenhuma'}. Inventou {inventou or 'nenhuma'}.")
+        print(f"Achou {achou} de {maximo}. Faltaram: {faltou or 'nenhuma'}. Inventadas: {inventou or 'nenhuma'}.")
     elif forma == "escala":
         problemas, maximo = escala.conferir(pasta), len(escala.TURNOS)
         pontos = maximo - len(problemas)

@@ -32,7 +32,7 @@ def pedir(parte):
         [os.environ.get("CLAUDE", "claude"), "-p", f"Leia o PEDIDO.md e escreva só o arquivo {parte}.py. Confira com python3 -c.",
          "--model", os.environ.get("MODELO", "sonnet"), "--max-budget-usd", "1", "--output-format", "json",
          "--setting-sources", "project", "--permission-mode", "dontAsk",
-         "--allowedTools", f"Read,Edit(/{parte}.py),Bash(python3 *)", "--disallowedTools", "Agent"],
+         "--allowedTools", f"Read,Edit(/{parte}.py),Write(/{parte}.py),Bash(python3 *)", "--disallowedTools", "Agent"],
         capture_output=True, text=True, stdin=subprocess.DEVNULL)
     try:
         return json.loads(feito.stdout).get("total_cost_usd", 0)
