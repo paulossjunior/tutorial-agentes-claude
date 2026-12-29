@@ -68,7 +68,7 @@ Cada item leva ao commit; a [lista completa](https://github.com/paulossjunior/tu
 
 ### 1.16.0: SDD com o Pi
 
-28 de dezembro de 2026
+29 de dezembro de 2026
 
 **Novo**
 
