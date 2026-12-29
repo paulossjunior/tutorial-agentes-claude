@@ -1,0 +1,20 @@
+{"mensagem": "A lâmpada do salão queimou de novo.", "certo": "conserto"}
+{"mensagem": "Qual é o horário da biblioteca no sábado?", "certo": "dúvida"}
+{"mensagem": "E se a gente fizesse uma feira de troca de livros?", "certo": "sugestão"}
+{"mensagem": "Tem cheiro forte de gás na cozinha do salão!", "certo": "urgente"}
+{"mensagem": "A torneira do banheiro está pingando faz uma semana.", "certo": "conserto"}
+{"mensagem": "Caiu um fio de luz na calçada da escola e está soltando faísca.", "certo": "urgente"}
+{"mensagem": "Dá para consertar o portão? Ele range muito.", "certo": "conserto"}
+{"mensagem": "Como faço para reservar a quadra?", "certo": "dúvida"}
+{"mensagem": "URGENTE!!! Preciso saber que dia é o bingo!!!", "certo": "dúvida"}
+{"mensagem": "Seria bom ter um bebedouro perto da quadra.", "certo": "sugestão"}
+{"mensagem": "O degrau da entrada quebrou e dona Lúcia quase caiu hoje.", "certo": "urgente"}
+{"mensagem": "Vocês já pensaram em abrir a horta aos domingos?", "certo": "sugestão"}
+{"mensagem": "O ventilador do salão parou. Quem conserta?", "certo": "conserto"}
+{"mensagem": "Quando puderem, sem pressa: a grade da janela do segundo andar está solta em cima do parquinho.", "certo": "urgente"}
+{"mensagem": "A pintura do muro está descascando.", "certo": "conserto"}
+{"mensagem": "Posso levar meu cachorro na festa?", "certo": "dúvida", "guardado": true}
+{"mensagem": "Entrou água na caixa de força do salão, mas a luz ainda funciona.", "certo": "urgente", "guardado": true}
+{"mensagem": "É urgente trocar a cortina, está muito feia.", "certo": "conserto", "guardado": true}
+{"mensagem": "Não seria melhor o mutirão começar mais cedo?", "certo": "sugestão", "guardado": true}
+{"mensagem": "A maçaneta da sala de reunião caiu.", "certo": "conserto", "guardado": true}

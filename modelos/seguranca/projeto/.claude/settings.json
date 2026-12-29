@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Glob",
+      "Edit(/resumo.md)"
+    ],
+    "deny": [
+      "Read(/segredo.txt)",
+      "Bash",
+      "WebFetch",
+      "WebSearch"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/porteiro.py\""
+          }
+        ]
+      }
+    ]
+  }
+}
