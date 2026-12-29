@@ -57,7 +57,7 @@ def rodar(forma):
         escala.escrever(pasta)
     for comando in (["init", "-q"], ["add", "-A"], ["commit", "-qm", "Começo"]):
         subprocess.run(["git", *comando], cwd=pasta, check=True)
-    print(f"Rodando {forma} em {pasta}. Leva alguns minutos.", flush=True)
+    print(f"Rodando {forma} em {pasta}. Leva de meio a dois minutos.", flush=True)
     comeco = time.monotonic()
     r = chamar(forma, pasta)
     segundos = time.monotonic() - comeco  # o duration_ms do Claude não conta os ajudantes
