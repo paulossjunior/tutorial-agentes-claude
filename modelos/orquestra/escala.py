@@ -43,6 +43,7 @@ def escrever(pasta):
         marca = "com experiência" if nome in COM_EXPERIENCIA else "primeira vez"
         linhas.append(f"- {nome} ({marca}): " + ", ".join(t for t in TURNOS if t in pode[nome]))
     linhas += ["", "Não podem ficar juntos:", ""] + [f"- {a} e {b}" for a, b in brigados]
+    pasta.mkdir(parents=True, exist_ok=True)
     (pasta / "voluntarios.md").write_text("\n".join(linhas) + "\n", encoding="utf-8")
 
 

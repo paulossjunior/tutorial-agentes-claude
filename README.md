@@ -63,11 +63,25 @@ Conteúdo conferido em 27 de dezembro de 2026. Os programas da equipe foram exec
 
 ## Histórico de mudanças
 
-**Versão atual: 1.17.0.** O número aparece no rodapé do site.
+**Versão atual: 1.17.1.** O número aparece no rodapé do site.
 
 O primeiro número muda quando o caminho do aluno muda e quem já começou precisa refazer algum passo. O segundo, quando entra conteúdo novo. O terceiro, quando só há correções. A 1.0.0 é a primeira versão numerada; as anteriores receberam número depois, a partir dos commits.
 
 Cada item leva ao commit; a [lista completa](https://github.com/paulossjunior/tutorial-agentes-claude/commits/main) está no GitHub.
+
+### 1.17.1: Domine os agentes no Linux
+
+30 de dezembro de 2026
+
+**Corrigido**
+
+- `rodar.py` não quebra mais em uma máquina em que o `git` ainda não sabe o seu nome
+- As páginas com commit mostram como dizer o nome ao `git`
+- A2A: com o servidor desligado, o cliente avisa em uma frase, em vez de mostrar um erro longo
+
+**Testado**
+
+- Os programas da seção rodaram no Ubuntu 24.04, com respostas simuladas no lugar do modelo. O A2A, que não usa modelo, rodou por inteiro
 
 ### 1.17.0: Domine os agentes
 

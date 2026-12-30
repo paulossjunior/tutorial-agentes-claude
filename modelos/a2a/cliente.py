@@ -8,6 +8,7 @@ import sys
 
 import httpx
 from a2a.client import A2ACardResolver, ClientConfig, create_client
+from a2a.client.errors import AgentCardResolutionError
 from a2a.helpers import get_artifact_text, get_message_text, new_text_message
 from a2a.types import Role, SendMessageRequest, TaskState
 
@@ -34,4 +35,7 @@ async def main(pedido):
 if __name__ == "__main__":
     if len(sys.argv) != 2:
         sys.exit(__doc__)
-    asyncio.run(main(sys.argv[1]))
+    try:
+        asyncio.run(main(sys.argv[1]))
+    except AgentCardResolutionError:
+        sys.exit("Não achei o agente em http://127.0.0.1:9999. O servidor está ligado no outro terminal?")

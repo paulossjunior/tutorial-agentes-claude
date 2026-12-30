@@ -56,7 +56,7 @@ def rodar(forma):
     if forma == "escala":
         escala.escrever(pasta)
     for comando in (["init", "-q"], ["add", "-A"], ["commit", "-qm", "Começo"]):
-        subprocess.run(["git", *comando], cwd=pasta, check=True)
+        subprocess.run(["git", "-c", "user.name=curso", "-c", "user.email=curso@localhost", *comando], cwd=pasta, check=True)
     print(f"Rodando {forma} em {pasta}. Leva de meio a dois minutos.", flush=True)
     comeco = time.monotonic()
     r = chamar(forma, pasta)
