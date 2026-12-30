@@ -63,11 +63,23 @@ Conteúdo conferido em 27 de dezembro de 2026. Os programas da equipe foram exec
 
 ## Histórico de mudanças
 
-**Versão atual: 1.17.1.** O número aparece no rodapé do site.
+**Versão atual: 1.18.0.** O número aparece no rodapé do site.
 
 O primeiro número muda quando o caminho do aluno muda e quem já começou precisa refazer algum passo. O segundo, quando entra conteúdo novo. O terceiro, quando só há correções. A 1.0.0 é a primeira versão numerada; as anteriores receberam número depois, a partir dos commits.
 
 Cada item leva ao commit; a [lista completa](https://github.com/paulossjunior/tutorial-agentes-claude/commits/main) está no GitHub.
+
+### 1.18.0: fotos, desenhos 3D e economia por modelo
+
+30 de dezembro de 2026
+
+**Novo**
+
+- Onze fotos do terminal em Domine os agentes, de execuções nossas, com os mesmos comandos das páginas
+- Dois desenhos 3D animados: [a equipe por dentro](https://paulossjunior.github.io/tutorial-agentes-claude/orquestrar.html#desenho) e [cada agente com o seu modelo](https://paulossjunior.github.io/tutorial-agentes-claude/escolher-modelo.html#agentes), com as mensagens trocadas nos nossos testes
+- [Quando usar Haiku, Sonnet, Opus e Fable](https://paulossjunior.github.io/tutorial-agentes-claude/escolher-modelo.html#dicas), quando evitar cada um e uma dica para cada
+- [Um modelo para cada agente](https://paulossjunior.github.io/tutorial-agentes-claude/escolher-modelo.html#agentes), no Claude Code, no CrewAI, no LangChain e no Multica
+- [A conta da economia](https://paulossjunior.github.io/tutorial-agentes-claude/escolher-modelo.html#economia): a mesma tarefa com cinco combinações de modelos, de US$ 0,99 a US$ 0,03
 
 ### 1.17.1: Domine os agentes no Linux
 
