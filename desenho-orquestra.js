@@ -6,7 +6,7 @@ sistema:'Seu computador',legendaDentro:'Contêiner: programa, agente ou pasta no
 agentes:['Preço','Estoque','Recibo','Agenda'],
 
 // Lugar de cada peça: [x, y, largura, altura] na tela larga (l) e na estreita (e).
-quadro:{l:[935,625],e:[360,580]},piso:{l:[0,218,935,407],e:[0,118,360,452]},
+quadro:{l:[935,625],e:[360,642]},piso:{l:[0,218,935,407],e:[0,118,360,514]},
 pecas:{
   voce:{cor:'pessoa',icone:'pessoa',nome:'Você',tipo:'Pessoa',faz:'Escolhe a forma e lê o placar',l:[28,0,185,128],e:[10,0,130,76]},
   claude:{cor:'fora',icone:'faisca',nome:'Claude',tipo:'Sistema externo: Anthropic',faz:'Pensa e escreve por cada agente',l:[705,0,215,128],e:[160,0,190,76]},

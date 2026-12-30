@@ -6,7 +6,7 @@ sistema:'Seu computador',legendaDentro:'Contêiner: programa, agente ou pasta no
 agentes:['Leitor 1','Leitor 2','Leitor 3','Leitor 4','Leitor 5','Leitor 6'],
 
 // Lugar de cada peça: [x, y, largura, altura] na tela larga (l) e na estreita (e).
-quadro:{l:[935,625],e:[360,580]},piso:{l:[0,218,935,407],e:[0,118,360,452]},
+quadro:{l:[935,625],e:[360,642]},piso:{l:[0,218,935,407],e:[0,118,360,514]},
 pecas:{
   voce:{cor:'pessoa',icone:'pessoa',nome:'Você',tipo:'Pessoa',faz:'Escolhe o modelo de cada agente',l:[28,0,185,128],e:[10,0,130,76]},
   claude:{cor:'fora',icone:'faisca',nome:'Claude',tipo:'Sistema externo',faz:'Cobra pelo modelo que responde',l:[665,0,255,128],e:[160,0,190,76],fichas:['Opus','Haiku']},

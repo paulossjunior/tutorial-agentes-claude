@@ -27,6 +27,8 @@ def provar(trabalhar, nome="", *arquivos):
             if requisitar is None:
                 sys.exit("A aplicação não respondeu em /saude. Prove antes o desenvolvedor.")
             resposta = trabalhar(nome, mensagem, formato, [requisitar])
+            if not requisitar.respostas:
+                print("\nAtenção: o agente não testou nada. Não confie neste parecer e rode de novo.")
     else:
         resposta = trabalhar(nome, mensagem, formato)
 

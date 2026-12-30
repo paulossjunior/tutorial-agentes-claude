@@ -108,7 +108,8 @@ class Equipe(Flow[Estado]):
             if requisitar is None:
                 self.state.problemas.append("A aplicação não respondeu em /saude.")
                 return
-            parecer = trabalhar(nome, comum.entrada(**partes), Parecer, [requisitar])
+            pedir = lambda mensagem: trabalhar(nome, mensagem, Parecer, [requisitar])
+            parecer = comum.pedir_parecer(pedir, comum.entrada(**partes), requisitar)
         self.state.pareceres += "\n\n" + comum.entrada(**{nome: parecer.relatorio})
         if not parecer.aprovado:
             self.state.problemas += parecer.problemas or [parecer.relatorio]

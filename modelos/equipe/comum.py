@@ -179,13 +179,34 @@ def copia_de_teste(limite=30):
                 status, cabecalhos, texto = buscar(porta, metodo.upper(), caminho, corpo)
             except (OSError, ValueError, http.client.HTTPException) as erro:
                 return f"Sem resposta: {type(erro).__name__}"
+            requisitar.respostas += 1
             return f"{status}\n{json.dumps(cabecalhos, ensure_ascii=False)}\n\n{texto}"
 
+        requisitar.respostas = 0
         try:
             yield requisitar if saudavel(porta) else None
         finally:
             processo.kill()
             processo.wait()
+
+
+SEM_TESTE = """
+
+Atenção: o seu parecer anterior foi recusado, porque nenhuma requisição chegou à cópia de teste.
+Chame a ferramenta requisitar agora, leia as respostas e só então escreva o parecer."""
+
+
+def pedir_parecer(pedir, mensagem, requisitar):
+    """Só aceita o parecer de quem usou a cópia. Se ninguém testou, avisa, pede mais uma vez e depois reprova."""
+    for aviso in ("", SEM_TESTE):
+        parecer = pedir(mensagem + aviso)
+        if requisitar.respostas:
+            return parecer
+        print("O parecer veio sem nenhum teste.")
+    parecer.aprovado = False
+    parecer.problemas = ["Ninguém testou a cópia: o parecer veio sem nenhuma requisição. O código pode estar certo."]
+    parecer.relatorio = "Parecer recusado pelo programa: nenhuma requisição chegou à cópia de teste."
+    return parecer
 
 
 # No ar: implantar e vigiar
