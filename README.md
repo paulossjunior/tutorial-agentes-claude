@@ -63,11 +63,22 @@ Conteúdo conferido em 27 de dezembro de 2026. Os programas da equipe foram exec
 
 ## Histórico de mudanças
 
-**Versão atual: 1.19.0.** O número aparece no rodapé do site.
+**Versão atual: 1.19.1.** O número aparece no rodapé do site.
 
 O primeiro número muda quando o caminho do aluno muda e quem já começou precisa refazer algum passo. O segundo, quando entra conteúdo novo. O terceiro, quando só há correções. A 1.0.0 é a primeira versão numerada; as anteriores receberam número depois, a partir dos commits.
 
 Cada item leva ao commit; a [lista completa](https://github.com/paulossjunior/tutorial-agentes-claude/commits/main) está no GitHub.
+
+### 1.19.1: correções da auditoria
+
+30 de dezembro de 2026
+
+**Corrigido**
+
+- Equipe com CrewAI e com LangChain: o programa recusa o parecer de um tester que não testou nada. Já montou a equipe? Copie de novo os arquivos `comum.py`, `provar.py`, `equipe_crewai.py` e `equipe_langgraph.py`
+- Sete páginas de Domine os agentes e OpenSpec, do zero: mostram como baixar a pasta `~/curso`, para quem chega direto nelas
+- OpenSpec, do zero: deixa claro que dá para fazer no próprio computador, com Mac ou Linux
+- Desenhos 3D: o nome "Seu computador" voltou a aparecer, a palavra "aprovado" não fica mais atrás do bloco, e as fichas vazias da mesa ficaram legíveis
 
 ### 1.19.0: o grafo do LangChain e o fluxo do CrewAI em 3D
 

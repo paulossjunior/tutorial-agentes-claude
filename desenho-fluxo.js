@@ -45,7 +45,7 @@ setas:{
   parecer2:seta('pentester','decidir','M352 313H408','M126 303H108'),
   corrigir:seta('decidir','desenvolvedor','M500 276V212','M85 276V257H150V238','problemas',[500,243]),
   chega:seta('decidir','parar','M425 276V260H40V212','M40 276V238','3 tentativas',[340,260]),
-  documentar:seta('decidir','documentador','M556 313H612','M40 330V368','aprovado',[584,299])},
+  documentar:seta('decidir','documentador','M556 313H612','M40 330V368','aprovado',[584,262])},
 
 // [passo, seta, texto do pacote, tipo, corpo, opções: poe = o que quem sai deixou na mesa, le = o que quem chega pega, obs]
 mensagens:[

@@ -93,7 +93,8 @@ def conferir(e, nome, **partes):
         if requisitar is None:
             parecer = Parecer(aprovado=False, problemas=["A aplicação não respondeu em /saude."], relatorio="Não rodou.")
         else:
-            parecer = trabalhar(nome, comum.entrada(**partes), Parecer, [requisitar])
+            pedir = lambda mensagem: trabalhar(nome, mensagem, Parecer, [requisitar])
+            parecer = comum.pedir_parecer(pedir, comum.entrada(**partes), requisitar)
     return {"pareceres": [{"rodada": e["rodada"], "nome": nome, **parecer.model_dump()}]}
 
 
