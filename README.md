@@ -63,11 +63,21 @@ Conteúdo conferido em 27 de dezembro de 2026. Os programas da equipe foram exec
 
 ## Histórico de mudanças
 
-**Versão atual: 1.18.0.** O número aparece no rodapé do site.
+**Versão atual: 1.19.0.** O número aparece no rodapé do site.
 
 O primeiro número muda quando o caminho do aluno muda e quem já começou precisa refazer algum passo. O segundo, quando entra conteúdo novo. O terceiro, quando só há correções. A 1.0.0 é a primeira versão numerada; as anteriores receberam número depois, a partir dos commits.
 
 Cada item leva ao commit; a [lista completa](https://github.com/paulossjunior/tutorial-agentes-claude/commits/main) está no GitHub.
+
+### 1.19.0: o grafo do LangChain e o fluxo do CrewAI em 3D
+
+30 de dezembro de 2026
+
+**Novo**
+
+- [O grafo da equipe no LangGraph](https://paulossjunior.github.io/tutorial-agentes-claude/equipe-langchain-3.html#desenho), em 3D e animado, com os doze passos e todos os desvios
+- [O fluxo da equipe no CrewAI](https://paulossjunior.github.io/tutorial-agentes-claude/equipe-crewai-3.html#desenho), com os mesmos passos e as diferenças
+- Nos dois, a mesa da equipe mostra o que cada agente deixa e o que o próximo pega: é assim que eles conversam
 
 ### 1.18.0: fotos, desenhos 3D e economia por modelo
 

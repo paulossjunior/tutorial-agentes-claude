@@ -17,12 +17,12 @@ const ICONE={
   lupa:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>',
   banco:'<ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/>'};
 // Cada página traz as suas peças, setas e mensagens em um arquivo desenho-*.js, carregado antes deste.
-const {titulo,descricao,sistema='Seu servidor',legendaDentro='Contêiner: programa ou pasta no seu servidor',atividades,corte=700,fila,folga:FOLGA=46,quadro:QUADRO={l:[935,625],e:[360,700]},piso:PISO={l:[0,218,935,407],e:[0,118,360,488]},agentes:AGENTES,pecas:PECAS,setas:SETAS}=window.DESENHO,MSG=window.DESENHO.mensagens.map(([passo,seta,txt,tipo,corpo,o={}])=>({passo,seta,txt,tipo,corpo,...o,viagem:o.vai?2.6:1.5,dura:(o.vai?2.6:1.5)+Math.min(6.5,2+corpo.length/42)}));
+const {titulo,descricao,sistema='Seu servidor',legendaDentro='Contêiner: programa ou pasta no seu servidor',subtitulo='Diagrama de contêineres',unidade='Sistema',legenda:LEGENDA=[['pessoa','Pessoa'],['dentro',legendaDentro],['fora','Sistema de outra empresa']],legendaSeta='Quem chama quem',compacto,atividades,corte=700,fila,folga:FOLGA=46,quadro:QUADRO={l:[935,625],e:[360,700]},piso:PISO={l:[0,218,935,407],e:[0,118,360,488]},agentes:AGENTES,pecas:PECAS,setas:SETAS}=window.DESENHO,MSG=window.DESENHO.mensagens.map(([passo,seta,txt,tipo,corpo,o={}])=>({passo,seta,txt,tipo,corpo,...o,viagem:o.vai?2.6:1.5,dura:(o.vai?2.6:1.5)+Math.min(6.5,2+corpo.length/42)}));
 
 const topo=novo('div','cena-topo'),lado=novo('div','cena-lado',topo),legenda=novo('div','cena-legenda',lado),carta=novo('div','carta',topo),palco=novo('div','cena-palco'),quadro=novo('div','mundo',palco);
-quadro.setAttribute('role','img');quadro.setAttribute('aria-label',descricao);
-novo('div','c4-titulo',palco,`<b>${titulo}</b> Diagrama de contêineres`);
-const piso=novo('div','piso',quadro,`<span><b>${sistema}</b> [Sistema]</span>`);
+palco.classList.toggle('compacto',!!compacto);quadro.setAttribute('role','img');quadro.setAttribute('aria-label',descricao);
+novo('div','c4-titulo',palco,`<b>${titulo}</b> ${subtitulo}`);
+const piso=novo('div','piso',quadro,`<span><b>${sistema}</b> [${unidade}]</span>`);
 const chao=novo('div','chao',quadro);
 const cor=c=>`<marker id="ponta-${c}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ponta ${c}" d="M0 0L10 5L0 10z"/></marker>`;
 chao.innerHTML=`<svg><defs>${cor('calma')}${cor('viva')}</defs>${Object.keys(SETAS).map(k=>`<path class="seta" data-k="${k}"/>`).join('')}</svg>`;
@@ -66,7 +66,8 @@ function desenhar(dt){
     p.g.style.transform=`translateZ(${p.agora.toFixed(1)}px)`;p.g.classList.toggle('acesa',on);
     p.sombra.style.transform=`translate3d(${(p.agora*.28).toFixed(1)}px,${(p.agora*.5).toFixed(1)}px,1px)`;
     if(p.agentes)p.partes.forEach((e,i)=>e.classList.toggle('on',m.a===i));
-    if(p.fichas){const qual=m.ficha??(m.seta==='entrega'||m.txt==='merge'?2:m.tipo==='Comentário'?1:0);p.partes.forEach((e,i)=>e.classList.toggle('on',on&&i===qual))}}
+    if(p.mesa){const antes=MSG.slice(0,atual).flatMap(x=>x.poe||[]);p.partes.forEach((e,i)=>{const f=p.fichas[i];e.classList.toggle('on',!!m.poe?.includes(f));e.classList.toggle('pega',!!m.le?.includes(f));e.classList.toggle('tem',antes.includes(f))})}
+    else if(p.fichas){const qual=m.ficha??(m.seta==='entrega'||m.txt==='merge'?2:m.tipo==='Comentário'?1:0);p.partes.forEach((e,i)=>e.classList.toggle('on',on&&i===qual))}}
   for(const k in SETAS){SETAS[k].p.classList.toggle('viva',k===m.seta);SETAS[k].t.classList.toggle('viva',k===m.seta)}
   // O pacote vai, ou vai com a pergunta e volta com a resposta, e então espera a leitura.
   const parado=quieto&&!tocando,meio=m.vai&&t<m.viagem/2&&!parado,volta=m.volta||m.vai&&!meio,txt=meio?m.vai:m.txt;
@@ -93,6 +94,7 @@ function ir(n,segue){
   novo('span','rota',cab).textContent=m.volta||m.vai?`${outro} → ${quem}`:`${quem} → ${outro}`;
   novo('span','conta',cab).textContent=`${n+1} de ${MSG.length}`;
   novo('div',LETRA[m.tipo]?'corpo mono':'corpo',carta).textContent=m.corpo;
+  if(m.poe?.length||m.le?.length)novo('p','obs troca',carta).textContent=[m.poe?.length&&`${quem} deixa na mesa: ${m.poe.join(', ')}.`,m.le?.length&&`${outro} pega: ${m.le.join(', ')}.`].filter(Boolean).join(' ');
   if(m.obs)novo('p','obs',carta).textContent=m.obs;
   if(!segue)desenhar(0);acordar()}
 const pular=n=>{ir((n+MSG.length)%MSG.length);if(tocando){tocando=false;rotulo()}};
@@ -105,7 +107,7 @@ const toca=botao('Animar',()=>{tocando=!tocando;rotulo();acordar()});
 botao('Próximo',()=>pular(atual+1));
 const olhar=novo('button','olhar',palco,'Ver de frente');olhar.type='button';olhar.addEventListener('pointerdown',e=>e.stopPropagation());
 olhar.addEventListener('click',()=>{frente=!frente;olhar.textContent=frente?'Ver em 3D':'Ver de frente';const de=quadro.style.transform;medir();const para=quadro.style.transform;quadro.style.transform=de;quadro.offsetWidth;quadro.classList.add('virando');quadro.style.transform=para;setTimeout(()=>quadro.classList.remove('virando'),500)});
-const chave=novo('p','cena-chave',null,[['pessoa','Pessoa'],['dentro',legendaDentro],['fora','Sistema de outra empresa']].map(([c,n])=>`<span><i class="${c}"></i>${n}</span>`).join('')+'<span><i class="linha"></i>Quem chama quem</span><span class="cena-dica">Arraste o desenho para girar</span>');
+const chave=novo('p','cena-chave',null,LEGENDA.map(([c,n])=>`<span><i class="${c}"></i>${n}</span>`).join('')+`<span><i class="linha"></i>${legendaSeta}</span><span class="cena-dica">Arraste o desenho para girar</span>`);
 passos.forEach((l,i)=>{const b=document.createElement('button');b.type='button';b.append(...l.childNodes);l.append(b);b.addEventListener('click',()=>pular(MSG.findIndex(m=>m.passo===i)))});
 cena.prepend(topo,palco,chave);
 
