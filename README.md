@@ -20,6 +20,7 @@ A documentação segue o [Diátaxis](https://diataxis.fr): uma página para cada
 | Equipe de Agentes: [consulta](https://paulossjunior.github.io/tutorial-agentes-claude/equipe-consulta.html) | Consultar: palavras que a equipe entende, etiquetas, comandos, linhas do `.env`, pastas, portas e limites |
 | [Especifique com SDD](https://paulossjunior.github.io/tutorial-agentes-claude/sdd.html) | Combinar o que construir antes do código, com Spec Kit ou OpenSpec: a ideia, os dois tutoriais, a comparação e outras ferramentas |
 | [Domine os agentes](https://paulossjunior.github.io/tutorial-agentes-claude/orquestrar.html) | Decidir com medida: um agente ou vários, em [paralelo](https://paulossjunior.github.io/tutorial-agentes-claude/orquestrar-2.html), o [modelo certo por tarefa](https://paulossjunior.github.io/tutorial-agentes-claude/escolher-modelo.html), [avaliação](https://paulossjunior.github.io/tutorial-agentes-claude/avaliar.html), [segurança](https://paulossjunior.github.io/tutorial-agentes-claude/seguranca.html), [contexto e memória](https://paulossjunior.github.io/tutorial-agentes-claude/contexto.html), [ganchos e subagentes](https://paulossjunior.github.io/tutorial-agentes-claude/ganchos.html), [consulta a documentos](https://paulossjunior.github.io/tutorial-agentes-claude/documentos.html) e [A2A](https://paulossjunior.github.io/tutorial-agentes-claude/a2a.html) |
+| Domine os agentes: [consulta dos modelos](https://paulossjunior.github.io/tutorial-agentes-claude/consulta-modelos.html) | Consultar: preços de cada modelo, quando usar, onde trocar e níveis de esforço |
 | [Experimente o Pi](https://paulossjunior.github.io/tutorial-agentes-claude/pi.html) | Conhecer uma alternativa ao Claude Code: da anotação de reunião à lista de tarefas, com um comando seu. Há também [cinco exemplos com telas](https://paulossjunior.github.io/tutorial-agentes-claude/pi-exemplos.html), [um pacote pronto da galeria](https://paulossjunior.github.io/tutorial-agentes-claude/pi-galeria.html), [um pacote para você criar](https://paulossjunior.github.io/tutorial-agentes-claude/pi-pacote.html) e [SDD só com o Pi](https://paulossjunior.github.io/tutorial-agentes-claude/pi-sdd.html) |
 
 Os arquivos usados no servidor ficam em `modelos/`:
@@ -63,11 +64,24 @@ Conteúdo conferido em 27 de dezembro de 2026. Os programas da equipe foram exec
 
 ## Histórico de mudanças
 
-**Versão atual: 1.20.1.** O número aparece no rodapé do site.
+**Versão atual: 1.21.0.** O número aparece no rodapé do site.
 
 O primeiro número muda quando o caminho do aluno muda e quem já começou precisa refazer algum passo. O segundo, quando entra conteúdo novo. O terceiro, quando só há correções. A 1.0.0 é a primeira versão numerada; as anteriores receberam número depois, a partir dos commits.
 
 Cada item leva ao commit; a [lista completa](https://github.com/paulossjunior/tutorial-agentes-claude/commits/main) está no GitHub.
+
+### 1.21.0: uma consulta para os modelos
+
+31 de dezembro de 2026
+
+**Entrou**
+
+- [Consulta dos modelos](https://paulossjunior.github.io/tutorial-agentes-claude/consulta-modelos.html): preços, nome completo, quando usar cada um, onde trocar e, agora, para que serve cada nível de esforço
+
+**Mudou**
+
+- [Escolha o modelo pelo tipo de tarefa](https://paulossjunior.github.io/tutorial-agentes-claude/escolher-modelo.html) ficou só com o caminho: escolher, testar, dar um modelo a cada agente e fazer a conta. Uma tabela de recomendação no lugar de duas
+- "O que testamos" dessa página virou uma tabela, com o que não testamos em separado
 
 ### 1.20.1: cada assunto no seu lugar
 
@@ -126,7 +140,7 @@ Cada item leva ao commit; a [lista completa](https://github.com/paulossjunior/tu
 
 - Onze fotos do terminal em Domine os agentes, de execuções nossas, com os mesmos comandos das páginas
 - Dois desenhos 3D animados: [a equipe por dentro](https://paulossjunior.github.io/tutorial-agentes-claude/orquestrar.html#desenho) e [cada agente com o seu modelo](https://paulossjunior.github.io/tutorial-agentes-claude/escolher-modelo.html#agentes), com as mensagens trocadas nos nossos testes
-- [Quando usar Haiku, Sonnet, Opus e Fable](https://paulossjunior.github.io/tutorial-agentes-claude/escolher-modelo.html#dicas), quando evitar cada um e uma dica para cada
+- [Quando usar Haiku, Sonnet, Opus e Fable](https://paulossjunior.github.io/tutorial-agentes-claude/consulta-modelos.html#uso), quando evitar cada um e uma dica para cada
 - [Um modelo para cada agente](https://paulossjunior.github.io/tutorial-agentes-claude/escolher-modelo.html#agentes), no Claude Code, no CrewAI, no LangChain e no Multica
 - [A conta da economia](https://paulossjunior.github.io/tutorial-agentes-claude/escolher-modelo.html#economia): a mesma tarefa com cinco combinações de modelos, de US$ 0,99 a US$ 0,03
 
