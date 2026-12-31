@@ -4,7 +4,7 @@
 --brand:light-dark(#0f6cbd,#115ea3);--link:light-dark(#0f6cbd,#62abf5);--sel:light-dark(#ebf3fc,#082338);--sel-ink:light-dark(#0c3b5e,#b4d6fa);
 --bom:light-dark(#f1faf1,#052505);--bom-ink:light-dark(#0b5a08,#9fd89f);--bom-rule:light-dark(#9fd89f,#107c10);
 --adm:light-dark(#fdf3f4,#3b0509);--adm-ink:light-dark(#960b18,#eeacb2);--pc:light-dark(#fff9e5,#3a2b00);--pc-ink:light-dark(#6b4c00,#fce6a0);
---claude:light-dark(#0f6cbd,#62abf5);--crew:light-dark(#038387,#4cb4b7);--lang:light-dark(#7750a8,#b99bdc);--barra:55px}
+--claude:light-dark(#0f6cbd,#62abf5);--crew:light-dark(#038387,#4cb4b7);--lang:light-dark(#7750a8,#b99bdc);--sdd:light-dark(#b0286b,#f192bd);--dom:light-dark(#a3480b,#f0a471);--pi:light-dark(#55626c,#aeb9c2);--barra:55px}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:calc(var(--barra) + 32px)}

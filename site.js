@@ -6,6 +6,8 @@ let S={v:{},p:{}};
 try{const o=JSON.parse(localStorage.getItem(K));if(o)S={v:o.v||{},p:o.p||{},n:o.n}}catch(e){}
 // O tutorial tinha dez paradas, e a décima era a que hoje é a décima primeira.
 if(S.n!==11){if(S.p.ok10){S.p.ok11=true;delete S.p.ok10}S.n=11}
+// O SDD era uma estação só, na linha da equipe. Virou uma linha de cinco.
+if(S.p['okav-espec']){for(let i=1;i<6;i++)S.p['okesp'+i]=true;delete S.p['okav-espec']}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const good=x=>/^[\w.@+:-]{1,80}$/.test(x);
 const re=new RegExp(Object.keys(T).map(k=>k.replace(/\./g,'\\.')).join('|'),'g');
@@ -83,7 +85,7 @@ if(barra){
   barra.addEventListener('keydown',e=>{if(e.key==='Escape'&&barra.classList.contains('aberto')){abrir(false);b.focus()}})}
 
 // O número da versão no rodapé. Ao publicar uma versão, mude aqui e no histórico do README.
-const VERSAO='1.19.1',pe=document.querySelector('footer .in');
+const VERSAO='1.20.0',pe=document.querySelector('footer .in');
 if(pe){const v=document.createElement('p');v.innerHTML=`Versão ${VERSAO}. <a href="https://github.com/paulossjunior/tutorial-agentes-claude#histórico-de-mudanças">Veja o que mudou</a>`;pe.append(v)}
 
 const bt=document.getElementById('tema'),raiz=document.documentElement;

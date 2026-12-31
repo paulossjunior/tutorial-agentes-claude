@@ -11,7 +11,7 @@ A documentação segue o [Diátaxis](https://diataxis.fr): uma página para cada
 | Página | Para quando você quer |
 |---|---|
 | [Mapa de estudos](https://paulossjunior.github.io/tutorial-agentes-claude/) | Planejar: sete etapas em 16 semanas, com cursos e documentação oficiais |
-| [Roteiro](https://paulossjunior.github.io/tutorial-agentes-claude/roteiro.html) | Escolher por onde começar: mapa que liga Automatize com Multica e Equipe de Agentes, com caminhos por objetivo e progresso |
+| [Roteiro](https://paulossjunior.github.io/tutorial-agentes-claude/roteiro.html) | Escolher por onde começar: mapa com as sete linhas do curso, com caminhos por objetivo e progresso |
 | Automatize com Multica: [tutorial](https://paulossjunior.github.io/tutorial-agentes-claude/tutorial.html) | Aprender fazendo: de uma máquina virtual no seu computador ao primeiro pull request, em onze paradas, e depois para um [servidor alugado](https://paulossjunior.github.io/tutorial-agentes-claude/servidor.html), com uma [preparação](https://paulossjunior.github.io/tutorial-agentes-claude/preparo.html) para quem nunca usou terminal ou GitHub |
 | Automatize com Multica: [guias](https://paulossjunior.github.io/tutorial-agentes-claude/guias.html) | Resolver: usar em um projeto seu, escrever issues, corrigir entregas, controlar custos, exigir registro, webhook, pausar, atualizar, acompanhar pelo aplicativo do Multica |
 | Automatize com Multica: [referência](https://paulossjunior.github.io/tutorial-agentes-claude/referencia.html) | Consultar: requisitos, portas, etiquetas, horários e comandos |
@@ -63,11 +63,28 @@ Conteúdo conferido em 27 de dezembro de 2026. Os programas da equipe foram exec
 
 ## Histórico de mudanças
 
-**Versão atual: 1.19.1.** O número aparece no rodapé do site.
+**Versão atual: 1.20.0.** O número aparece no rodapé do site.
 
 O primeiro número muda quando o caminho do aluno muda e quem já começou precisa refazer algum passo. O segundo, quando entra conteúdo novo. O terceiro, quando só há correções. A 1.0.0 é a primeira versão numerada; as anteriores receberam número depois, a partir dos commits.
 
 Cada item leva ao commit; a [lista completa](https://github.com/paulossjunior/tutorial-agentes-claude/commits/main) está no GitHub.
+
+### 1.20.0: o roteiro com o curso inteiro
+
+31 de dezembro de 2026
+
+**Novo**
+
+- [Roteiro](https://paulossjunior.github.io/tutorial-agentes-claude/roteiro.html): três linhas novas no mapa 3D e na lista, Especifique com SDD, Domine os agentes e Experimente o Pi. Cada uma diz o que ter antes e quando você chegou
+- O mapa mostra quais linhas não dependem do Multica e podem ser a primeira
+- Dois caminhos novos por objetivo: responder pelos seus documentos e conhecer outro agente
+
+**Mudou**
+
+- O servidor da equipe entrou no mapa. Antes, estava só na lista
+- O SDD era uma estação da Equipe de Agentes e virou uma linha. Quem já tinha marcado a estação continua com ela concluída
+- O botão "Continuar" segue a linha que você começou, e a contagem é por linha
+- "Voltar ao roteiro" leva à linha de onde você veio
 
 ### 1.19.1: correções da auditoria
 
