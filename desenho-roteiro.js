@@ -7,8 +7,11 @@ const SVG='http://www.w3.org/2000/svg',quieto=matchMedia('(prefers-reduced-motio
 const LINHAS=[
 ['Automatize com Multica','11 paradas',['okprep','ok1','ok2','ok3','ok4','ok5','ok6','ok7','ok8','ok9','ok10','ok11','fim'],['o preparo','a máquina virtual','os programas','a conta do agente','o quadro de tarefas','o Claude Code','o projeto de teste','a conexão','o agente','o primeiro pull request','a correção','o agente no horário']],
 ['Guias do Multica','abra quando precisar',['custos','aprovacao','projeto','issue','corrigir','pausar','webhook','atualizar','problemas'],[]],
-['Equipe de Agentes','do pedido ao ar',['okav-base','okav-equipe','okav-tool','okav-otim1','okav-otim2','okav-otim3','okav-mcp','okav-padroes','okav-espec','okav-praticas'],['os conceitos','os nove papéis','a equipe montada','as medidas','a causa do problema','o prompt melhor','as ferramentas','o padrão','a especificação']],
-['Leve para o servidor','4 etapas',['oksrv1','oksrv2','oksrv3','oksrv4'],['a máquina alugada','a instalação','a equipe']]];
+['Equipe de Agentes','do pedido ao ar',['okav-base','okav-equipe','okav-tool','okav-srv','okav-otim1','okav-otim2','okav-otim3','okav-mcp','okav-padroes','okav-praticas'],['os conceitos','os nove papéis','a equipe montada','o servidor da equipe','as medidas','a causa do problema','o prompt melhor','as ferramentas','o padrão']],
+['Leve para o servidor','4 etapas',['oksrv1','oksrv2','oksrv3','oksrv4'],['a máquina alugada','a instalação','a equipe']],
+['Especifique com SDD','5 partes',['okesp1','okesp2','okesp3','okesp4','okesp5'],['a ideia','o acordo com a equipe','a função especificada','a ferramenta escolhida']],
+['Domine os agentes','9 partes',['okdom1','okdom2','okdom3','okdom4','okdom5','okdom6','okdom7','okdom8','okdom9'],['a medida','a fila que continua','o modelo certo','a nota do agente','as travas','o contexto enxuto','o teste automático','a resposta com fonte']],
+['Experimente o Pi','5 partes, à parte',['okpi1','okpi2','okpi3','okpi4','okpi5'],['o seu comando','os exemplos','o pacote instalado','o seu pacote']]];
 const FERRAMENTAS=['crewai','langchain','multica'];
 const novo=(tag,classe,pai,html)=>{const e=document.createElement(tag);if(classe)e.className=classe;if(html!=null)e.innerHTML=html;if(pai)pai.append(e);return e};
 const botao=(classe,pai,txt,f)=>{const b=novo('button',classe,pai,txt);b.type='button';b.addEventListener('click',f);return b};
@@ -43,7 +46,7 @@ const montar=svg=>{
       let m=1e9;for(let i=de;i<=1600;i++){const q=Math.hypot(P[i].x-x,P[i].y-y);if(q<m){m=q;de=i}}
       return{e:a,x,y,m,n:n*de/1600}});
     return{e,n,paradas}};
-  const trilhos=[[trilho(v[0],LINHAS[0][2])],[trilho(guias,LINHAS[1][2])],ramos.map((d,i)=>trilho(d,LINHAS[2][2],i)),[trilho(servidor,LINHAS[3][2])]];
+  const trilhos=[[trilho(v[0],LINHAS[0][2])],[trilho(guias,LINHAS[1][2])],ramos.map((d,i)=>trilho(d,LINHAS[2][2],i)),[trilho(servidor,LINHAS[3][2])],...v.slice(-3).map((d,i)=>[trilho(d,LINHAS[4+i][2])])]; // as três últimas linhas são os três últimos trilhos dos dois desenhos
   return{w,h,andares:[svg,cima],trilhos}};
 const D=[montar(largo),montar(alto)];
 
@@ -99,7 +102,7 @@ function ir(n){
 const pular=n=>{const q=LINHAS[linha][2].length;ir((n+q)%q);tocando=false;rotulo()};
 function trocar(l,n=0){limpar();linha=l;[...rotas.querySelectorAll('button')].forEach((b,i)=>b.setAttribute('aria-pressed',i===l));ir(n)}
 
-LINHAS.forEach(([nome,tem],i)=>botao('',rotas,`<b>${nome}</b> ${tem}`,()=>{trocar(i);tocando=!quieto;rotulo();acordar()}));
+LINHAS.forEach(([nome,tem],i)=>botao('',rotas,`<b>${nome}</b> <small>${tem}</small>`,()=>{trocar(i);tocando=!quieto;rotulo();acordar()}));
 const barra=novo('div','cena-barra',lado);
 botao('botao',barra,'Anterior',()=>pular(atual-1));
 const toca=botao('botao',barra,'',()=>{tocando=!tocando;rotulo();acordar()});
@@ -109,7 +112,7 @@ const olhar=botao('olhar',palco,'Ver o mapa inteiro',()=>{tudo=!tudo;olhar.textC
 
 // Quem anda pelo teclado chega a estações fora da tela: a câmera vai até a linha delas.
 palco.addEventListener('focusin',e=>{palco.scrollTop=palco.scrollLeft=0;if(tudo||!e.target.matches?.('.e')||!e.target.matches(':focus-visible'))return;
-  for(let l=0;l<4;l++)for(const o of D[pe].trilhos[l]){const n=o.paradas.findIndex(x=>x.e===e.target);if(n>=0){if(l===2&&n===2)ramo=D[pe].trilhos[2].indexOf(o);if(l!==linha||n!==atual){trocar(l,n);tocando=false;rotulo()}return}}});
+  for(let l=0;l<LINHAS.length;l++)for(const o of D[pe].trilhos[l]){const n=o.paradas.findIndex(x=>x.e===e.target);if(n>=0){if(l===2&&n===2)ramo=D[pe].trilhos[2].indexOf(o);if(l!==linha||n!==atual){trocar(l,n);tocando=false;rotulo()}return}}});
 palco.addEventListener('scroll',()=>{palco.scrollTop=palco.scrollLeft=0});
 palco.addEventListener('dragstart',e=>e.preventDefault());
 palco.addEventListener('pointerdown',e=>{if(!tudo)arrasta={x:e.clientX,g:alvo,id:e.pointerId}});
@@ -122,8 +125,7 @@ document.querySelector('.roteiro').addEventListener('change',()=>{const c=docume
 let antes=0;new ResizeObserver(()=>{if(palco.clientWidth!==antes){antes=palco.clientWidth;medir()}}).observe(palco);
 new IntersectionObserver(([e])=>{visivel=e.isIntersecting;acordar()},{threshold:.1}).observe(palco);
 // Começa na próxima estação de quem já tem progresso marcado.
-let proxima=document.querySelector(`.linha a[href="${document.getElementById('seguir').getAttribute('href')}"]`)?.closest('li').querySelector('input').id;
-if(proxima==='okav-srv')proxima='okav-otim1'; // o servidor da equipe está na lista, mas não no mapa
+const proxima=document.querySelector(`.linha a[href="${document.getElementById('seguir').getAttribute('href')}"]`)?.closest('li').querySelector('input').id;
 let l0=LINHAS.findIndex(l=>l[2].includes(proxima));if(l0<0)l0=0;
 linha=l0;medir();trocar(l0,Math.max(0,LINHAS[l0][2].indexOf(proxima)));rotulo();
 }

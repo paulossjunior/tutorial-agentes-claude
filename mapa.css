@@ -17,10 +17,10 @@ main>section,.fase{padding-block:clamp(28px,3.4vw,42px);border-bottom:1px solid 
 .chamada{padding-block:6px 26px}.chamada p{color:var(--soft);margin:0 0 14px}
 /* roteiro */
 .mapa3{display:block;width:100%;height:auto}.quadro{margin-top:20px}.mapa3 text{fill:var(--ink);font-family:inherit}.mapa3 .fraco{fill:var(--soft)}.alto3{display:none}
-.mapa3 [class^=via-]{fill:none;stroke-linecap:round;stroke-linejoin:round}.via-claude{stroke:var(--claude)}.via-crew{stroke:var(--crew)}.via-lang{stroke:var(--lang)}
-.zona-claude{fill:color-mix(in srgb,var(--claude) 9%,var(--bg))}.zona-crew{fill:color-mix(in srgb,var(--crew) 10%,var(--bg))}.zona-lang{fill:color-mix(in srgb,var(--lang) 10%,var(--bg))}
-.mapa3 .tinta-claude{fill:var(--claude)}.mapa3 .tinta-crew{fill:var(--crew)}.mapa3 .tinta-lang{fill:var(--lang)}
-.e-claude{--c:var(--claude)}.e-crew{--c:var(--crew)}.e-lang{--c:var(--lang)}
+.mapa3 [class^=via-]{fill:none;stroke-linecap:round;stroke-linejoin:round}.via-claude{stroke:var(--claude)}.via-crew{stroke:var(--crew)}.via-lang{stroke:var(--lang)}.via-sdd{stroke:var(--sdd)}.via-dom{stroke:var(--dom)}.via-pi{stroke:var(--pi)}
+.zona-claude{fill:color-mix(in srgb,var(--claude) 9%,var(--bg))}.zona-crew{fill:color-mix(in srgb,var(--crew) 10%,var(--bg))}.zona-lang{fill:color-mix(in srgb,var(--lang) 10%,var(--bg))}.zona-sdd{fill:color-mix(in srgb,var(--sdd) 10%,var(--bg))}.zona-dom{fill:color-mix(in srgb,var(--dom) 10%,var(--bg))}.zona-pi{fill:color-mix(in srgb,var(--pi) 10%,var(--bg))}
+.mapa3 .tinta-claude{fill:var(--claude)}.mapa3 .tinta-crew{fill:var(--crew)}.mapa3 .tinta-lang{fill:var(--lang)}.mapa3 .tinta-sdd{fill:var(--sdd)}.mapa3 .tinta-dom{fill:var(--dom)}.mapa3 .tinta-pi{fill:var(--pi)}
+.e-claude{--c:var(--claude)}.e-crew{--c:var(--crew)}.e-lang{--c:var(--lang)}.e-sdd{--c:var(--sdd)}.e-dom{--c:var(--dom)}.e-pi{--c:var(--pi)}
 .e>circle,.pil{fill:var(--bg);stroke:var(--c)}.baldeia{fill:var(--bg);stroke:var(--ink)}.ic{fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .e:hover>circle,.e:hover .pil{fill:var(--sel)}.e:hover .nome{text-decoration:underline}.e:focus-visible{outline:2px solid var(--link);outline-offset:3px}
 .visto{display:none}.foi .visto{display:block}.visto circle{fill:var(--bom-ink);stroke:var(--bg);stroke-width:2}.visto path{fill:none;stroke:var(--bg);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}

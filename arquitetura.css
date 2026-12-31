@@ -73,7 +73,7 @@
 /* O mapa das sete etapas, na página inicial: as linhas têm cor própria, e o trecho percorrido vai por dentro delas. */
 .mapa3d{margin:0}.mapa3d .cena-topo{grid-template-columns:minmax(0,400px) minmax(0,1fr);border-radius:0}.mapa3d .carta{height:196px;border-radius:0}
 .cena-rotas{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 18px;border:1px solid var(--rule);border-bottom:0;border-radius:8px 8px 0 0}.cena-rotas span{margin-right:6px;font-weight:600}
-.cena-rotas button{min-height:36px;padding:5px 12px;border:1px solid var(--rule);border-radius:5px;background:var(--bg);color:var(--soft);font:inherit;font-size:14px;cursor:pointer}.cena-rotas b{color:var(--ink)}.cena-rotas button:hover{background:var(--hover)}.cena-rotas [aria-pressed=true]{border-color:var(--sel-ink);background:var(--sel);color:var(--sel-ink)}.cena-rotas [aria-pressed=true] b{color:inherit}
+.cena-rotas button{min-height:36px;padding:5px 12px;border:1px solid var(--rule);border-radius:5px;background:var(--bg);color:var(--soft);font:inherit;font-size:14px;cursor:pointer}.cena-rotas b{color:var(--ink)}.cena-rotas small{font-size:inherit}.cena-rotas button:hover{background:var(--hover)}.cena-rotas [aria-pressed=true]{border-color:var(--sel-ink);background:var(--sel);color:var(--sel-ink)}.cena-rotas [aria-pressed=true] b{color:inherit}
 .mapa3d .cena-legenda b{font-size:18px}.mapa3d .cena-legenda a{display:block;margin-top:6px;font-size:15px}
 .mapa3d .andar:not(.cima){background:light-dark(#fff,#2f363e)}.mapa3d text{fill:var(--ink);font-family:inherit}.mapa3d .fraco{fill:var(--soft)}.zona{fill:color-mix(in srgb,var(--lang) 10%,transparent)}.mapa3d .area{fill:var(--lang);font-weight:600}
 .via{fill:none;stroke-width:10;stroke-linejoin:round;stroke-linecap:round;transition:opacity .3s}.via.claude{stroke:var(--claude)}.via.crew{stroke:var(--crew)}.via.lang{stroke:var(--lang)}.via.atalho{stroke:var(--soft);stroke-width:2.5;stroke-dasharray:7 6;stroke-linecap:butt}.via.longe{opacity:.25}.via.comum.longe{opacity:1;stroke:color-mix(in srgb,var(--claude) 25%,light-dark(#fff,#2f363e))}
@@ -91,6 +91,6 @@
 .roteiro3d .percorrida{stroke-width:3.5;stroke-linecap:butt}
 @container(max-width:900px){.roteiro3d .carta{height:226px}}
 @container(max-width:760px){.mapa3d:not(.roteiro3d) .carta{height:284px}}
-@container(max-width:620px){.mapa3d:not(.roteiro3d) .carta{height:290px}.roteiro3d .carta{height:212px}.cena-rotas{align-items:stretch}}
+@container(max-width:620px){.mapa3d:not(.roteiro3d) .carta{height:290px}.roteiro3d .carta{height:212px}.cena-rotas{align-items:stretch}.roteiro3d .cena-rotas small{display:none}.roteiro3d .cena-rotas button{min-height:44px;padding:4px 6px;font-size:13.5px;line-height:1.25}}
 @container(max-width:330px){.mapa3d:not(.roteiro3d) .carta{height:350px}.roteiro3d .carta{height:256px}}
 @media(prefers-reduced-motion:reduce){.mapa3 .parou>circle,.mapa3 .parou .pil,.mapa3 circle.parou{animation:none}}
