@@ -64,11 +64,26 @@ Conteúdo conferido em 27 de dezembro de 2026. Os programas da equipe foram exec
 
 ## Histórico de mudanças
 
-**Versão atual: 1.21.0.** O número aparece no rodapé do site.
+**Versão atual: 1.21.1.** O número aparece no rodapé do site.
 
 O primeiro número muda quando o caminho do aluno muda e quem já começou precisa refazer algum passo. O segundo, quando entra conteúdo novo. O terceiro, quando só há correções. A 1.0.0 é a primeira versão numerada; as anteriores receberam número depois, a partir dos commits.
 
 Cada item leva ao commit; a [lista completa](https://github.com/paulossjunior/tutorial-agentes-claude/commits/main) está no GitHub.
+
+### 1.21.1: o OpenSpec com a equipe, testado
+
+31 de dezembro de 2026
+
+**Corrigido**
+
+- Equipe com CrewAI e com LangChain: o tester agora envia cookies e consegue agir como dois navegadores. Antes, ele podia dizer que testou sem ter como. Abrir só o `/saude` também não conta mais como teste
+- O Product Owner mantém os códigos da especificação, como FR-001, em vez de criar outros
+- Equipe com LangChain: quando a entrega para no meio, a mensagem diz como recomeçar
+- Já montou a equipe? Copie de novo `comum.py` e `papeis/po.md`. Com Multica, envie o `po.md` novo ao Product Owner
+
+**Mudou**
+
+- [Faça o mesmo com o OpenSpec](https://paulossjunior.github.io/tutorial-agentes-claude/especificacao.html#openspec): o pedido certo para o mural da web, o que conferir no plano e o resultado do teste
 
 ### 1.21.0: uma consulta para os modelos
 
