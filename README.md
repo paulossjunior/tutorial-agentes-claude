@@ -63,11 +63,22 @@ Conteúdo conferido em 27 de dezembro de 2026. Os programas da equipe foram exec
 
 ## Histórico de mudanças
 
-**Versão atual: 1.20.0.** O número aparece no rodapé do site.
+**Versão atual: 1.20.1.** O número aparece no rodapé do site.
 
 O primeiro número muda quando o caminho do aluno muda e quem já começou precisa refazer algum passo. O segundo, quando entra conteúdo novo. O terceiro, quando só há correções. A 1.0.0 é a primeira versão numerada; as anteriores receberam número depois, a partir dos commits.
 
 Cada item leva ao commit; a [lista completa](https://github.com/paulossjunior/tutorial-agentes-claude/commits/main) está no GitHub.
+
+### 1.20.1: cada assunto no seu lugar
+
+31 de dezembro de 2026
+
+**Mudou**
+
+- "Este exemplo é SDD?" saiu do passo a passo do servidor da equipe e foi para [Conheça o SDD](https://paulossjunior.github.io/tutorial-agentes-claude/sdd.html#mural)
+- Usar o OpenSpec com a equipe agora fica em [Spec Kit, com a equipe](https://paulossjunior.github.io/tutorial-agentes-claude/especificacao.html#openspec), a página de quem já montou a equipe
+- SDD com o Pi: a lista de todos os comandos foi para o fim da página
+- Boas práticas e a referência do Multica: a lista de links agora se chama "Tutoriais oficiais", como no resto do site
 
 ### 1.20.0: o roteiro com o curso inteiro
 
