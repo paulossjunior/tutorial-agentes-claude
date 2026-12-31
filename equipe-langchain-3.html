@@ -117,7 +117,7 @@ def conferir(e, nome, **partes):
     return {"pareceres": [{"rodada": e["rodada"], "nome": nome, **parecer.model_dump()}]}
 
 
-EOF</pre></figure><p><b>O que cada linha faz:</b></p><table class="stack"><thead><tr><th>Linha</th><th>O que faz</th></tr></thead><tbody><tr><td><code>comum.gravar(codigo)</code></td><td>Grava os arquivos. Recusa qualquer nome fora do contrato</td></tr><tr><td><code>"rodada": e["rodada"] + 1</code></td><td>Conta mais uma tentativa</td></tr><tr><td><code>passou, saida = comum.testar()</code></td><td>Roda os testes de verdade</td></tr><tr><td><code>goto=["tester", "pentester"]</code></td><td>Com dois nomes, os dois começam juntos</td></tr><tr><td><code>def nova_rodada(e)</code></td><td>O freio: depois de três tentativas, para, em vez de gastar sem fim</td></tr><tr><td><code>with comum.copia_de_teste() as requisitar:</code></td><td>Liga a cópia, usa e desliga no fim, mesmo se der erro</td></tr><tr><td><code>comum.pedir_parecer(…)</code></td><td>Conta os pedidos que chegaram à cópia. Se o agente deu o parecer sem testar nada, avisa e pede de novo. Na segunda vez, reprova. Em um teste nosso, um tester inventou o resultado: por isso a conferência é do programa</td></tr></tbody></table>
+EOF</pre></figure><p><b>O que cada linha faz:</b></p><table class="stack"><thead><tr><th>Linha</th><th>O que faz</th></tr></thead><tbody><tr><td><code>comum.gravar(codigo)</code></td><td>Grava os arquivos. Recusa qualquer nome fora do contrato</td></tr><tr><td><code>"rodada": e["rodada"] + 1</code></td><td>Conta mais uma tentativa</td></tr><tr><td><code>passou, saida = comum.testar()</code></td><td>Roda os testes de verdade</td></tr><tr><td><code>goto=["tester", "pentester"]</code></td><td>Com dois nomes, os dois começam juntos</td></tr><tr><td><code>def nova_rodada(e)</code></td><td>O freio: depois de três tentativas, para, em vez de gastar sem fim</td></tr><tr><td><code>with comum.copia_de_teste() as requisitar:</code></td><td>Liga a cópia, usa e desliga no fim, mesmo se der erro</td></tr><tr><td><code>comum.pedir_parecer(…)</code></td><td>Conta os pedidos que chegaram à cópia. Se o agente deu o parecer sem testar nada, avisa e pede de novo. Abrir só o <code>/saude</code> não conta. Na segunda vez, reprova. Em um teste nosso, um tester inventou o resultado: por isso a conferência é do programa</td></tr></tbody></table>
 <h2 id="s4">Escreva os testers</h2><p>Cada um tem a própria cópia de teste. Depois, <code>decidir</code> lê os dois pareceres:</p><figure class="cmd age"><figcaption>No servidor, como multica</figcaption><pre>cat &gt;&gt; equipe_langgraph.py &lt;&lt;'EOF'
 def tester(e):
     return conferir(e, "tester", plano=plano(e))
@@ -178,7 +178,7 @@ def executar(numero, resposta=None):
         equipe = montar(memoria)
         esperando = "aprovacao" in equipe.get_state(config).next
         if resposta and not esperando:
-            sys.exit(f"A issue {numero} não está esperando aprovação.")
+            sys.exit(f"A issue {numero} não está esperando aprovação. A entrega parou no meio? Repita o comando só com o número.")
         if esperando and not resposta:
             sys.exit(f"A issue {numero} já tem um plano. Responda aprovar, ou diga o que mudar.")
         if resposta:

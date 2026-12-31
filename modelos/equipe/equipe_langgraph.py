@@ -151,7 +151,7 @@ def executar(numero, resposta=None):
         equipe = montar(memoria)
         esperando = "aprovacao" in equipe.get_state(config).next
         if resposta and not esperando:
-            sys.exit(f"A issue {numero} não está esperando aprovação.")
+            sys.exit(f"A issue {numero} não está esperando aprovação. A entrega parou no meio? Repita o comando só com o número.")
         if esperando and not resposta:
             sys.exit(f"A issue {numero} já tem um plano. Responda aprovar, ou diga o que mudar.")
         if resposta:

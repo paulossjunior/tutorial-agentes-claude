@@ -137,10 +137,11 @@ def testar(pasta=None):
     return r.returncode == 0 and "Ran 0 tests" not in saida, saida
 
 
-def buscar(porta, metodo, caminho, corpo="", tipo="application/x-www-form-urlencoded"):
+def buscar(porta, metodo, caminho, corpo="", tipo="application/x-www-form-urlencoded", cookie=""):
+    cabecalhos = {**({"Content-Type": tipo} if corpo else {}), **({"Cookie": cookie} if cookie else {})}
     conexao = http.client.HTTPConnection("127.0.0.1", porta, timeout=5)
     try:
-        conexao.request(metodo, caminho, corpo.encode() or None, {"Content-Type": tipo} if corpo else {})
+        conexao.request(metodo, caminho, corpo.encode() or None, cabecalhos)
         r = conexao.getresponse()
         return r.status, dict(r.getheaders()), r.read(3000).decode("utf-8", "replace")
     finally:
@@ -167,8 +168,12 @@ def copia_de_teste(limite=30):
                                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         feitas = 0
 
-        def requisitar(metodo: str, caminho: str, corpo: str = "") -> str:
-            """Envia uma requisição à cópia de teste. O caminho começa com /. O corpo é um formulário."""
+        def requisitar(metodo: str, caminho: str, corpo: str = "", cookie: str = "") -> str:
+            """Envia uma requisição à cópia de teste. O caminho começa com /. O corpo é um formulário.
+
+            Nada fica guardado entre as requisições. Para agir como o mesmo navegador, repita em cookie
+            o nome=valor que veio em Set-Cookie. Para agir como outro, deixe vazio.
+            """
             nonlocal feitas
             feitas += 1
             if feitas > limite:
@@ -176,10 +181,10 @@ def copia_de_teste(limite=30):
             if not caminho.startswith("/"):
                 return "O caminho precisa começar com /."
             try:
-                status, cabecalhos, texto = buscar(porta, metodo.upper(), caminho, corpo)
+                status, cabecalhos, texto = buscar(porta, metodo.upper(), caminho, corpo, cookie=cookie)
             except (OSError, ValueError, http.client.HTTPException) as erro:
                 return f"Sem resposta: {type(erro).__name__}"
-            requisitar.respostas += 1
+            requisitar.respostas += caminho.split("?")[0] != "/saude"  # ver se está ligada não é testar
             return f"{status}\n{json.dumps(cabecalhos, ensure_ascii=False)}\n\n{texto}"
 
         requisitar.respostas = 0
@@ -192,7 +197,7 @@ def copia_de_teste(limite=30):
 
 SEM_TESTE = """
 
-Atenção: o seu parecer anterior foi recusado, porque nenhuma requisição chegou à cópia de teste.
+Atenção: o seu parecer anterior foi recusado, porque nenhuma requisição testou o sistema. Abrir /saude não conta.
 Chame a ferramenta requisitar agora, leia as respostas e só então escreva o parecer."""
 
 
@@ -204,8 +209,8 @@ def pedir_parecer(pedir, mensagem, requisitar):
             return parecer
         print("O parecer veio sem nenhum teste.")
     parecer.aprovado = False
-    parecer.problemas = ["Ninguém testou a cópia: o parecer veio sem nenhuma requisição. O código pode estar certo."]
-    parecer.relatorio = "Parecer recusado pelo programa: nenhuma requisição chegou à cópia de teste."
+    parecer.problemas = ["Ninguém testou a cópia: o parecer veio sem nenhuma requisição, fora /saude. O código pode estar certo."]
+    parecer.relatorio = "Parecer recusado pelo programa: nenhuma requisição testou o sistema."
     return parecer
 
 
